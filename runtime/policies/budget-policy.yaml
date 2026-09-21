@@ -1,0 +1,11 @@
+policy: budget/v1
+defaults:
+  max_stage_attempts: 3
+  max_workflow_transitions: 20
+  max_backtracks: 3
+  max_tool_calls: 100
+  token_budget: null
+  cost_budget: null
+on_exhaustion:
+  deterministic_success_already_proven: complete_if_all_terminal_gates_pass
+  otherwise: human_gate_or_fail

@@ -1,0 +1,33 @@
+schema: agent-skill-os/run-state/v1
+run:
+  id: run_example_001
+  workflow: build_and_review
+  status: running
+  goal:
+    objective: ""
+    acceptance_criteria: []
+    constraints: []
+    permissions: []
+    out_of_scope: []
+  current_stage: implementation
+  stages:
+    implementation:
+      status: running
+      attempts: 1
+      artifact_ids: []
+      last_evaluation_id: null
+    review:
+      status: pending
+      attempts: 0
+      artifact_ids: []
+      last_evaluation_id: null
+  counters:
+    transitions: 0
+    retries: 0
+    backtracks: 0
+    tool_calls: 0
+  blockers: []
+  pending_human_decisions: []
+  event_ids: []
+  created_at: ""
+  updated_at: ""

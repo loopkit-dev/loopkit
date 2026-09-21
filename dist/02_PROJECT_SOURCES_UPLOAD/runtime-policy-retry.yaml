@@ -1,0 +1,20 @@
+policy: retry/v1
+defaults:
+  stage_max_attempts: 3
+  same_failure_max: 2
+  workflow_max_retries: 8
+  workflow_max_backtracks: 3
+rules:
+  retry_requires:
+    - failure_reason
+    - failure_evidence
+    - changed_strategy
+  do_not_retry_when:
+    - permission_missing
+    - destructive_action_requires_human
+    - requirements_conflict_requires_human
+    - retry_budget_exhausted
+  escalate_when:
+    - same_failure_repeats
+    - no_new_strategy_available
+    - upstream_artifact_is_root_cause

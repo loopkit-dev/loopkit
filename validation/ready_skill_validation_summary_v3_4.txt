@@ -1,0 +1,32 @@
+--- deep-research
+Skill is valid!
+--- product-manager
+Skill is valid!
+--- ux-designer
+Skill is valid!
+--- sketch
+Skill is valid!
+--- ui-designer
+Skill is valid!
+--- graphic-designer
+Skill is valid!
+--- design-md
+Skill is valid!
+--- figma-generate-design
+Skill is valid!
+--- fullstack-developer
+Skill is valid!
+--- code-review
+Skill is valid!
+
+--- v3.3 external SkillsMP preference retained
+External skills are indexed, not repackaged here.
+Preferred external skills: product-capability, ui-ux-pro-max, sketch, popular-web-designs, architecture-diagram, frontend-patterns, backend-patterns, api-design, coding-standards, code-review-excellence, canvas-design, ckmbanner-design, baoyu-infographic.
+Local ready skills remain valid fallback wrappers.
+Registry YAML parsed successfully.
+
+brand-designer: Skill is valid!
+
+--- v3.4 brand/UI additions
+brand-designer: Skill is valid!
+ui-designer: Skill is valid! (enhanced v3.4)

@@ -1,0 +1,957 @@
+version: 2.0
+updated: '2026-09-21'
+router_mode: dynamic_with_loop_runtime
+source_policy: prefer_existing_popular_skillsmp_skills
+routing_rules:
+  default_behavior:
+  - detect_user_intent
+  - match_intent_to_skill_triggers
+  - prefer_external_popular_skills_if_installed
+  - select_single_skill_or_workflow
+  - execute_skills_in_stage_order
+  - produce_skill_specific_outputs
+  - create_handoff_summary_when_multi_skill
+  selection_priority:
+  - explicitly_named_skill
+  - external_skillsmp_popular_skill_match
+  - exact_trigger_match
+  - task_stage_match
+  - input_type_match
+  - default_workflow_match
+  multi_skill_execution:
+    sort_by_stage: true
+    allow_parallel: false
+    require_handoff_summary: true
+  fallback:
+    if_external_skill_not_installed: use_local_alias_wrapper_and_note_limitation
+    if_no_skill_matches: answer_normally_and_explain_no_specific_skill_was_selected
+    if_skill_missing: use_closest_existing_skill_and_note_limitation
+external_skill_policy:
+  principle: Do not invent a new skill when an existing high-quality popular SkillsMP skill covers the task.
+  source_file: external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md
+  install_notes:
+  - Use the external package command in `external_skills` when exact third-party behavior is needed.
+  - Local uploadable skills in this package are fallback router wrappers, not replacements for the upstream SkillsMP skills.
+  - Do not copy long third-party SKILL.md content into this package unless license and provenance are explicitly reviewed.
+external_skills:
+  product-capability:
+    author: affaan-m
+    repository: affaan-m/everything-claude-code
+    skillsmp_url: https://skillsmp.com/zh/skills/affaan-m-everything-claude-code-agents-skills-product-capability-skill-md
+    install: npx skills add affaan-m/everything-claude-code
+    stars_observed: 181389
+    replaces_or_extends:
+    - product-manager
+    use_for: PRD intent to implementation-ready capability plan, constraints, invariants, interfaces, unresolved decisions
+  ui-ux-pro-max:
+    author: nextlevelbuilder
+    repository: nextlevelbuilder/ui-ux-pro-max-skill
+    skillsmp_url: https://skillsmp.com/zh/skills/nextlevelbuilder-ui-ux-pro-max-skill-claude-skills-ui-ux-pro-max-skill-md
+    install: npx skills add nextlevelbuilder/ui-ux-pro-max-skill
+    stars_observed: 75985
+    replaces_or_extends:
+    - ux-designer
+    - ui-designer
+    use_for: UX/UI design intelligence, component design, visual quality, accessibility, responsive design, UI code review
+  sketch:
+    author: NousResearch
+    repository: NousResearch/hermes-agent
+    skillsmp_url: https://skillsmp.com/zh/skills/nousresearch-hermes-agent-skills-creative-sketch-skill-md
+    install: npx skills add NousResearch/hermes-agent
+    stars_observed: 135177
+    replaces_or_extends:
+    - sketch
+    use_for: disposable HTML mockups, 2-3 variants, design direction comparison
+  popular-web-designs:
+    author: NousResearch
+    repository: NousResearch/hermes-agent
+    skillsmp_url: https://skillsmp.com/zh/skills/nousresearch-hermes-agent-skills-creative-popular-web-designs-skill-md
+    install: npx skills add NousResearch/hermes-agent
+    stars_observed: 129975
+    replaces_or_extends:
+    - design-md
+    - ui-designer
+    use_for: 54 existing real-world design-system references such as Stripe, Linear, Vercel as HTML/CSS
+  architecture-diagram:
+    author: NousResearch
+    repository: NousResearch/hermes-agent
+    skillsmp_url: https://skillsmp.com/zh/skills/nousresearch-hermes-agent-skills-creative-architecture-diagram-skill-md
+    install: npx skills add NousResearch/hermes-agent
+    stars_observed: 129975
+    replaces_or_extends:
+    - fullstack-developer
+    use_for: software architecture, cloud/infra diagrams, API/database maps, deployment diagrams
+  frontend-patterns:
+    author: affaan-m
+    repository: affaan-m/everything-claude-code
+    skillsmp_url: https://skillsmp.com/zh/skills/affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md
+    install: npx skills add affaan-m/everything-claude-code
+    stars_observed: 181000
+    replaces_or_extends:
+    - fullstack-developer
+    use_for: React, Next.js, state management, performance optimization, UI implementation
+  backend-patterns:
+    author: affaan-m
+    repository: affaan-m/everything-claude-code
+    skillsmp_url: https://skillsmp.com/zh/skills/affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md
+    install: npx skills add affaan-m/everything-claude-code
+    stars_observed: 181000
+    replaces_or_extends:
+    - fullstack-developer
+    use_for: backend architecture, API routes, database optimization, Node.js/Express/Next.js server patterns
+  api-design:
+    author: affaan-m
+    repository: affaan-m/everything-claude-code
+    skillsmp_url: https://skillsmp.com/zh/skills/affaan-m-everything-claude-code-agents-skills-api-design-skill-md
+    install: npx skills add affaan-m/everything-claude-code
+    stars_observed: 165920
+    replaces_or_extends:
+    - fullstack-developer
+    use_for: REST API design, resource naming, status codes, pagination, filtering, versioning, rate limiting
+  coding-standards:
+    author: affaan-m
+    repository: affaan-m/everything-claude-code
+    skillsmp_url: https://skillsmp.com/zh/skills/affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md
+    install: npx skills add affaan-m/everything-claude-code
+    stars_observed: 181000
+    replaces_or_extends:
+    - code-review
+    - fullstack-developer
+    use_for: coding conventions, naming, readability, immutability, baseline quality review
+  code-review-excellence:
+    author: wshobson
+    repository: wshobson/agents
+    skillsmp_url: https://skillsmp.com/skills/wshobson-agents-plugins-developer-essentials-skills-code-review-excellence-skill-md
+    install: npx skills add wshobson/agents
+    stars_observed: 35842
+    replaces_or_extends:
+    - code-review
+    use_for: pull request review, architecture review, review standards, constructive feedback, mentoring
+  canvas-design:
+    author: anthropics
+    repository: anthropics/skills
+    skillsmp_url: https://skillsmp.com/skills/anthropics-skills-skills-canvas-design-skill-md
+    install: npx skills add anthropics/skills
+    stars_observed: 139595
+    replaces_or_extends:
+    - graphic-designer
+    use_for: poster, static visual art, print or PDF/PNG graphic design, design philosophy, visual-first composition
+  ckmbanner-design:
+    author: nextlevelbuilder
+    repository: nextlevelbuilder/ui-ux-pro-max-skill
+    skillsmp_url: https://skillsmp.com/skills/nextlevelbuilder-ui-ux-pro-max-skill-claude-skills-banner-design-skill-md
+    install: npx skills add nextlevelbuilder/ui-ux-pro-max-skill
+    stars_observed: 73333
+    replaces_or_extends:
+    - graphic-designer
+    - ui-designer
+    use_for: social media banners, ad banners, website hero visuals, campaign creative assets, event and print banners
+  baoyu-infographic:
+    author: NousResearch
+    repository: NousResearch/hermes-agent
+    skillsmp_url: https://skillsmp.com/skills/nousresearch-hermes-agent-skills-creative-baoyu-infographic-skill-md
+    install: npx skills add NousResearch/hermes-agent
+    stars_observed: 114756
+    replaces_or_extends:
+    - graphic-designer
+    - design-md
+    use_for: infographics, visual summaries, high-density information graphics, layout-style recommendation and publication-ready
+      infographic prompts
+  visual-design-foundations:
+    author: wshobson
+    repository: wshobson/agents
+    skillsmp_url: https://skillsmp.com/categories/design
+    install: npx skills add wshobson/agents
+    stars_observed: 32800
+    replaces_or_extends:
+    - ui-designer
+    - brand-designer
+    - design-md
+    use_for: typography, color theory, spacing systems, iconography, visual hierarchy, cohesive visual design foundations
+  design-system-patterns:
+    author: wshobson
+    repository: wshobson/agents
+    skillsmp_url: https://skillsmp.com/categories/design
+    install: npx skills add wshobson/agents
+    stars_observed: 32800
+    replaces_or_extends:
+    - ui-designer
+    - brand-designer
+    - design-md
+    use_for: design tokens, theming infrastructure, component architecture patterns, brand-to-product design systems
+  tailwind-design-system:
+    author: wshobson
+    repository: wshobson/agents
+    skillsmp_url: https://skillsmp.com/categories/design
+    install: npx skills add wshobson/agents
+    stars_observed: 32800
+    replaces_or_extends:
+    - ui-designer
+    - design-md
+    - fullstack-developer
+    use_for: Tailwind CSS v4 design tokens, component libraries, responsive UI patterns, implementation-ready design systems
+  open-design-landing:
+    author: nexu-io
+    repository: nexu-io/open-design
+    skillsmp_url: https://skillsmp.com/categories/design
+    install: npx skills add nexu-io/open-design
+    stars_observed: 43500
+    replaces_or_extends:
+    - brand-designer
+    - ui-designer
+    - graphic-designer
+    use_for: brand landing pages, editorial collage directions, atelier-style brand surfaces, campaign microsites
+  open-design-landing-deck:
+    author: nexu-io
+    repository: nexu-io/open-design
+    skillsmp_url: https://skillsmp.com/categories/design
+    install: npx skills add nexu-io/open-design
+    stars_observed: 43500
+    replaces_or_extends:
+    - brand-designer
+    - graphic-designer
+    use_for: brand decks, visual identity presentations, editorial launch decks, campaign direction decks
+  image-poster:
+    author: nexu-io
+    repository: nexu-io/open-design
+    skillsmp_url: https://skillsmp.com/categories/design
+    install: npx skills add nexu-io/open-design
+    stars_observed: 43500
+    replaces_or_extends:
+    - brand-designer
+    - graphic-designer
+    use_for: posters, key art, editorial illustrations, brand campaign stills, generated visual assets
+global_output_conventions:
+  architecture_output_convention:
+    apply_when: user asks for architecture, system design, module structure, information architecture, data/API/deployment
+      topology, repo architecture, refactor architecture, or architecture review
+    must_do_first: output a concise ASCII diagram before detailed explanation
+    preferred_external_skill_after_ascii: architecture-diagram
+    diagram_should_show:
+    - main actors or entry points
+    - core modules or layers
+    - data/request direction
+    - external dependencies
+    - unknown or assumed parts when information is incomplete
+    after_diagram_explain:
+    - module responsibilities
+    - data or request flow
+    - key boundaries and dependencies
+    - risks and next implementation steps
+stage_order:
+- discovery
+- product-management
+- product-structure
+- visual-exploration
+- brand-design
+- visual-design
+- design-system
+- design-production
+- engineering
+- quality-assurance
+- deployment
+skills:
+  deep-research:
+    category: research
+    stage: discovery
+    status: active
+    purpose: industry research, market analysis, competitor research, trend synthesis, evidence-based reports
+    triggers:
+    - 调研
+    - 深度研究
+    - 市场分析
+    - 竞品分析
+    - 行业报告
+    - 趋势
+    - 政策
+    - research
+    - competitor analysis
+    - market report
+    input_types:
+    - topic
+    - company
+    - industry
+    - URL
+    - research question
+    output_types:
+    - research brief
+    - evidence table
+    - cited report
+    - opportunity analysis
+    - risk summary
+    recommended_next:
+    - product-manager
+    - ux-designer
+    - design-md
+    - fullstack-developer
+  product-manager:
+    category: product
+    stage: product-management
+    status: active_alias
+    external_preferred: product-capability
+    purpose: product requirements and PRD-to-implementation capability planning using the existing SkillsMP product-capability
+      skill when installed
+    triggers:
+    - 产品经理
+    - 产品需求
+    - PRD
+    - 需求文档
+    - Roadmap
+    - 用户故事
+    - 验收标准
+    - 功能优先级
+    - MVP
+    - product manager
+    - product requirements
+    - product capability
+    - user stories
+    input_types:
+    - product idea
+    - business goal
+    - user problem
+    - market research brief
+    - stakeholder requirement
+    - roadmap item
+    - founder note
+    output_types:
+    - capability plan
+    - PRD clarification
+    - product brief
+    - acceptance criteria
+    - unresolved decision list
+    - implementation constraints
+    recommended_previous:
+    - deep-research
+    recommended_next:
+    - ux-designer
+    - ui-designer
+    - design-md
+    - fullstack-developer
+  ux-designer:
+    category: design
+    stage: product-structure
+    status: active_alias
+    external_preferred: ui-ux-pro-max
+    purpose: user experience, IA, interaction patterns, accessibility, usability review, preferably through existing ui-ux-pro-max
+    triggers:
+    - UX
+    - 用户体验
+    - 信息架构
+    - 页面结构
+    - 用户流程
+    - 交互设计
+    - 可访问性
+    - IA
+    - usability
+    - accessibility
+    - information architecture
+    input_types:
+    - research brief
+    - product idea
+    - PRD
+    - screenshot
+    - website
+    - user requirement
+    output_types:
+    - UX audit
+    - user flow
+    - IA map
+    - wireframe specification
+    - interaction recommendations
+    recommended_previous:
+    - deep-research
+    - product-manager
+    recommended_next:
+    - sketch
+    - ui-designer
+    - design-md
+    - figma-generate-design
+    - fullstack-developer
+  sketch:
+    category: design
+    stage: visual-exploration
+    status: active_external_or_alias
+    external_preferred: sketch
+    purpose: existing popular SkillsMP sketch workflow for quick layout exploration, HTML mockups, multiple visual directions,
+      early prototype comparison
+    triggers:
+    - 草图
+    - sketch
+    - 原型
+    - 视觉方向
+    - 多个方案
+    - HTML 草图
+    - layout exploration
+    - mockup
+    - variants
+    input_types:
+    - UX specification
+    - brand direction
+    - page goal
+    - content outline
+    output_types:
+    - layout options
+    - HTML sketch
+    - visual direction comparison
+    - prototype notes
+    recommended_previous:
+    - ux-designer
+    recommended_next:
+    - ui-designer
+    - design-md
+    - figma-generate-design
+    - fullstack-developer
+  ui-designer:
+    category: design
+    stage: visual-design
+    status: active_alias
+    external_preferred: ui-ux-pro-max
+    external_secondary:
+    - popular-web-designs
+    - visual-design-foundations
+    - design-system-patterns
+    - tailwind-design-system
+    purpose: high-fidelity UI direction, visual hierarchy, component styling, color, typography, landing page and SaaS interface
+      design using existing popular UI/UX skills
+    triggers:
+    - UI
+    - 界面设计
+    - 视觉设计
+    - 页面设计
+    - 高保真
+    - Landing Page
+    - Dashboard
+    - SaaS
+    - 组件视觉
+    - 配色
+    - 字体
+    - visual design
+    - interface design
+    - 视觉层级
+    - 设计系统
+    - 界面规范
+    - 品牌界面
+    - UI design
+    - design system
+    - visual hierarchy
+    - responsive UI
+    - component library
+    input_types:
+    - UX specification
+    - wireframe
+    - brand direction
+    - sketch output
+    - screenshot
+    - page content
+    output_types:
+    - UI design direction
+    - visual hierarchy
+    - component visual rules
+    - layout specification
+    - responsive UI notes
+    - Figma-ready visual guidance
+    recommended_previous:
+    - brand-designer
+    - ux-designer
+    - sketch
+    recommended_next:
+    - graphic-designer
+    - design-md
+    - figma-generate-design
+    - fullstack-developer
+    external_preferred_by_subtask:
+      general_ui_ux: ui-ux-pro-max
+      known_style_reference: popular-web-designs
+      visual_foundations: visual-design-foundations
+      design_system: design-system-patterns
+      tailwind_implementation: tailwind-design-system
+      brand_ui_surface: brand-designer
+  graphic-designer:
+    category: design
+    stage: visual-design
+    status: active_alias
+    external_preferred: canvas-design
+    external_preferred_by_subtask:
+      poster_static_art: canvas-design
+      banner_social_ad_print: ckmbanner-design
+      infographic_visual_summary: baoyu-infographic
+      web_marketing_visual: ckmbanner-design
+    purpose: graphic design for posters, banners, social media images, print visuals, campaign assets, infographics, cover
+      graphics, and visual-first static art using existing popular SkillsMP graphic design skills when installed
+    triggers:
+    - 平面设计
+    - 海报
+    - 宣传图
+    - 主视觉
+    - KV
+    - banner
+    - 横幅
+    - 社媒图
+    - 广告图
+    - 封面图
+    - 信息图
+    - 高密度信息大图
+    - 展会物料
+    - 印刷物料
+    - poster
+    - graphic design
+    - campaign visual
+    - social media graphic
+    - infographic
+    - cover image
+    - print banner
+    input_types:
+    - brand brief
+    - campaign goal
+    - copywriting
+    - dimensions
+    - reference image
+    - visual direction
+    - content outline
+    output_types:
+    - graphic design brief
+    - art direction options
+    - layout and composition spec
+    - image generation prompt
+    - print or social export spec
+    - quality checklist
+    recommended_previous:
+    - deep-research
+    - product-manager
+    - ui-designer
+    - design-md
+    recommended_next:
+    - design-md
+    - figma-generate-design
+    - fullstack-developer
+  design-md:
+    category: design-system
+    stage: design-system
+    status: active
+    external_secondary: popular-web-designs
+    purpose: DESIGN.md, brand system, design tokens, component rules, accessibility and WCAG checks, enriched by existing
+      popular web design system references
+    triggers:
+    - DESIGN.md
+    - 设计规范
+    - design token
+    - 品牌规范
+    - 色彩系统
+    - 组件规范
+    - WCAG
+    - design system
+    - like Stripe
+    - like Linear
+    - Vercel style
+    input_types:
+    - brand direction
+    - UX specification
+    - UI specification
+    - visual sketches
+    - existing website or design
+    output_types:
+    - DESIGN.md
+    - design tokens
+    - component guidelines
+    - accessibility checklist
+    recommended_previous:
+    - ui-designer
+    - sketch
+    - ux-designer
+    recommended_next:
+    - figma-generate-design
+    - fullstack-developer
+  figma-generate-design:
+    category: design-production
+    stage: design-production
+    status: active
+    purpose: generate Figma-ready design structure, layout specifications, reusable design components
+    triggers:
+    - Figma
+    - 设计稿
+    - 生成设计
+    - design handoff
+    - design file
+    - component layout
+    input_types:
+    - UX specification
+    - UI specification
+    - DESIGN.md
+    - visual sketch
+    - component list
+    output_types:
+    - Figma-ready spec
+    - component hierarchy
+    - layout instruction
+    - design handoff
+    recommended_previous:
+    - design-md
+    - ui-designer
+    recommended_next:
+    - fullstack-developer
+  fullstack-developer:
+    category: engineering
+    stage: engineering
+    status: active_alias
+    external_preferred_by_subtask:
+      frontend: frontend-patterns
+      backend: backend-patterns
+      api: api-design
+      architecture: architecture-diagram
+      standards: coding-standards
+    purpose: frontend, backend, database, API, architecture, deployment, production implementation using existing popular
+      engineering SkillsMP skills when installed
+    triggers:
+    - 开发
+    - 实现
+    - 架构
+    - 系统架构
+    - 技术架构
+    - 模块架构
+    - 前端
+    - 后端
+    - 数据库
+    - API
+    - 部署
+    - Next.js
+    - React
+    - Node.js
+    - fullstack
+    - build
+    - architecture
+    - system design
+    - implementation
+    input_types:
+    - PRD
+    - UX specification
+    - UI specification
+    - DESIGN.md
+    - Figma handoff
+    - code requirement
+    output_types:
+    - ASCII-first architecture plan
+    - code
+    - API design
+    - database schema
+    - deployment plan
+    recommended_previous:
+    - product-manager
+    - design-md
+    - figma-generate-design
+    recommended_next:
+    - code-review
+  code-review:
+    category: engineering
+    stage: quality-assurance
+    status: active_alias
+    external_preferred: code-review-excellence
+    external_secondary: coding-standards
+    purpose: review code quality, architecture, security, performance, maintainability, tests, pull requests, and implementation
+      risks using existing code-review-excellence and coding-standards skills when installed
+    triggers:
+    - 代码审核
+    - code review
+    - PR review
+    - 检查代码
+    - 代码质量
+    - 架构问题
+    - 架构评审
+    - 安全漏洞
+    - 性能问题
+    - refactor
+    - architecture review
+    input_types:
+    - code snippet
+    - repository structure
+    - pull request diff
+    - error log
+    - architecture description
+    output_types:
+    - severity-ranked review report
+    - refactor suggestions
+    - security notes
+    - performance notes
+    - test recommendations
+    recommended_previous:
+    - fullstack-developer
+    recommended_next:
+    - fullstack-developer
+    - security-audit
+  brand-designer:
+    category: design
+    stage: brand-design
+    status: active_alias
+    external_preferred: visual-design-foundations
+    external_secondary:
+    - popular-web-designs
+    - canvas-design
+    - ckmbanner-design
+    - open-design-landing
+    - open-design-landing-deck
+    - image-poster
+    - design-system-patterns
+    external_preferred_by_subtask:
+      brand_foundation: visual-design-foundations
+      brand_web_style: popular-web-designs
+      brand_static_art: canvas-design
+      campaign_banner: ckmbanner-design
+      brand_landing_page: open-design-landing
+      brand_deck: open-design-landing-deck
+      key_visual_or_poster: image-poster
+      brand_design_system: design-system-patterns
+    purpose: brand identity direction, brand positioning expression, visual language, logo direction, campaign key visual,
+      brand page direction, and brand-to-UI handoff using existing popular SkillsMP design skills when installed
+    triggers:
+    - 品牌
+    - 品牌设计
+    - 品牌系统
+    - VI
+    - 视觉识别
+    - 品牌视觉
+    - Logo
+    - logo direction
+    - 品牌页面
+    - 品牌手册
+    - 品牌规范
+    - 主视觉
+    - KV
+    - campaign identity
+    - brand identity
+    - brand design
+    - visual identity
+    - brand guideline
+    - brand page
+    - brand deck
+    input_types:
+    - brand brief
+    - company background
+    - target audience
+    - campaign goal
+    - existing logo or website
+    - visual references
+    - tone of voice
+    - product positioning
+    output_types:
+    - brand direction brief
+    - visual identity system
+    - logo direction notes
+    - color and typography direction
+    - brand application examples
+    - campaign key visual spec
+    - brand-to-UI handoff
+    - brand guideline outline
+    recommended_previous:
+    - deep-research
+    - product-manager
+    recommended_next:
+    - ui-designer
+    - graphic-designer
+    - design-md
+    - figma-generate-design
+workflows:
+  internet_product_development:
+    description: full internet software workflow from research to release review, preferring external popular SkillsMP skills
+      where possible
+    steps:
+    - deep-research
+    - product-manager
+    - ux-designer
+    - sketch
+    - brand-designer
+    - ui-designer
+    - graphic-designer
+    - design-md
+    - figma-generate-design
+    - fullstack-developer
+    - code-review
+    external_preferred_chain:
+    - product-capability
+    - ui-ux-pro-max
+    - sketch
+    - canvas-design
+    - ckmbanner-design
+    - baoyu-infographic
+    - visual-design-foundations
+    - design-system-patterns
+    - tailwind-design-system
+    - open-design-landing
+    - open-design-landing-deck
+    - image-poster
+    - popular-web-designs
+    - frontend-patterns
+    - backend-patterns
+    - api-design
+    - coding-standards
+    - code-review-excellence
+  website_from_idea_to_code:
+    description: from idea or brand need to website implementation and quality review
+    steps:
+    - deep-research
+    - product-manager
+    - ux-designer
+    - sketch
+    - brand-designer
+    - ui-designer
+    - graphic-designer
+    - design-md
+    - figma-generate-design
+    - fullstack-developer
+    - code-review
+    external_preferred_chain:
+    - product-capability
+    - ui-ux-pro-max
+    - sketch
+    - canvas-design
+    - ckmbanner-design
+    - baoyu-infographic
+    - visual-design-foundations
+    - design-system-patterns
+    - tailwind-design-system
+    - open-design-landing
+    - open-design-landing-deck
+    - image-poster
+    - popular-web-designs
+    - frontend-patterns
+    - api-design
+    - code-review-excellence
+  design_to_figma:
+    description: from UX structure to high-fidelity Figma-ready design handoff
+    steps:
+    - ux-designer
+    - sketch
+    - brand-designer
+    - ui-designer
+    - graphic-designer
+    - design-md
+    - figma-generate-design
+    external_preferred_chain:
+    - ui-ux-pro-max
+    - sketch
+    - visual-design-foundations
+    - design-system-patterns
+    - tailwind-design-system
+    - open-design-landing
+    - open-design-landing-deck
+    - image-poster
+    - popular-web-designs
+    - canvas-design
+    - ckmbanner-design
+    - baoyu-infographic
+  prd_to_development:
+    description: from product requirement to implementation plan, code, and review
+    steps:
+    - product-manager
+    - ux-designer
+    - brand-designer
+    - ui-designer
+    - design-md
+    - fullstack-developer
+    - code-review
+    external_preferred_chain:
+    - product-capability
+    - ui-ux-pro-max
+    - frontend-patterns
+    - backend-patterns
+    - api-design
+    - code-review-excellence
+    - visual-design-foundations
+    - design-system-patterns
+    - tailwind-design-system
+    - open-design-landing
+    - open-design-landing-deck
+    - image-poster
+  build_and_review:
+    description: implement and then review code quality
+    steps:
+    - fullstack-developer
+    - code-review
+    external_preferred_chain:
+    - frontend-patterns
+    - backend-patterns
+    - api-design
+    - coding-standards
+    - code-review-excellence
+    - visual-design-foundations
+    - design-system-patterns
+    - tailwind-design-system
+    - open-design-landing
+    - open-design-landing-deck
+    - image-poster
+  launch_readiness:
+    description: pre-launch engineering risk and implementation checks
+    steps:
+    - code-review
+    - fullstack-developer
+    external_preferred_chain:
+    - code-review-excellence
+    - coding-standards
+    - architecture-diagram
+    - visual-design-foundations
+    - design-system-patterns
+    - tailwind-design-system
+    - open-design-landing
+    - open-design-landing-deck
+    - image-poster
+handoff_contract:
+  required_fields:
+  - from_skill
+  - to_skill
+  - task_goal
+  - input_summary
+  - key_outputs
+  - unresolved_questions
+  - recommended_next_action
+  format: yaml
+
+
+loop_runtime:
+  version: 1
+  enabled_by_default: false
+  pilot_workflows:
+  - build_and_review
+  decisions:
+  - pass
+  - retry
+  - backtrack
+  - human_gate
+  - fail
+  - complete
+  state_schema: runtime/schemas/run-state.yaml
+  stage_schema: runtime/schemas/stage-contract.yaml
+  artifact_schema: runtime/schemas/artifact.yaml
+  evaluation_schema: runtime/schemas/evaluation-result.yaml
+  policies:
+    retry: runtime/policies/retry-policy.yaml
+    budget: runtime/policies/budget-policy.yaml
+    human_gates: runtime/policies/human-gates.yaml
+  evaluator_profiles:
+    product: runtime/evaluators/product.md
+    design: runtime/evaluators/design.md
+    engineering: runtime/evaluators/engineering.md
+  invariants:
+  - evaluation_before_transition
+  - retry_requires_failure_evidence
+  - retry_requires_changed_strategy
+  - backtrack_target_must_be_declared
+  - artifact_versions_are_immutable
+  - human_gate_not_self_approved
+  - bounded_retries_and_transitions
+
+handoff_contract_v2:
+  required_fields:
+  - run_id
+  - from_stage
+  - from_skill
+  - to_stage
+  - to_skill
+  - task_goal
+  - input_summary
+  - artifact_ids
+  - key_outputs
+  - quality_gate
+  - unresolved_questions
+  - constraints
+  - attempts
+  - decision
+  - recommended_next_action
+  format: yaml

@@ -1,0 +1,20 @@
+schema: agent-skill-os/stage-contract/v1
+stage:
+  id: example_stage
+  skill: fullstack-developer
+  purpose: ""
+  requires: []
+  produces: []
+  evaluation_required: true
+  evaluator:
+    profile: engineering-build
+  policy:
+    max_attempts: 3
+    same_failure_max: 2
+  backtrack_targets: []
+  transitions:
+    pass: next_stage
+    retry: example_stage
+    backtrack: null
+    human_gate: pause
+    fail: terminate

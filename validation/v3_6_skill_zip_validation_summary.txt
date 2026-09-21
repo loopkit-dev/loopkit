@@ -1,0 +1,11 @@
+brand-designer-skill.zip: OK - SKILL.md=1, agents/openai.yaml=1
+code-review-skill.zip: OK - SKILL.md=1, agents/openai.yaml=1
+deep-research-skill.zip: OK - SKILL.md=1, agents/openai.yaml=1
+design-md-skill.zip: OK - SKILL.md=1, agents/openai.yaml=1
+figma-generate-design-skill.zip: OK - SKILL.md=1, agents/openai.yaml=1
+fullstack-developer-skill.zip: OK - SKILL.md=1, agents/openai.yaml=1
+graphic-designer-skill.zip: OK - SKILL.md=1, agents/openai.yaml=1
+product-manager-skill.zip: OK - SKILL.md=1, agents/openai.yaml=1
+sketch-skill.zip: OK - SKILL.md=1, agents/openai.yaml=1
+ui-designer-skill.zip: OK - SKILL.md=1, agents/openai.yaml=1
+ux-designer-skill.zip: OK - SKILL.md=1, agents/openai.yaml=1

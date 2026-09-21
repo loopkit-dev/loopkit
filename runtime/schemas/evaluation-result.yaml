@@ -1,0 +1,18 @@
+schema: agent-skill-os/evaluation-result/v1
+evaluation:
+  id: eval_example_001
+  stage: implementation
+  artifact_ids: []
+  status: fail
+  checks:
+    - id: typecheck
+      status: fail
+      evidence: ""
+      deterministic: true
+  summary: ""
+  failure_signature: ""
+  recommended_decision: retry
+  retry_guidance:
+    changed_strategy_required: true
+    suggested_strategy: ""
+  created_at: ""

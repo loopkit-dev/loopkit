@@ -1,0 +1,46 @@
+schema: agent-skill-os/workflow/v1
+workflow:
+  id: example_workflow
+  loop_enabled: true
+  entry_stage: first_stage
+  goal_contract:
+    acceptance_required: true
+  runtime:
+    retry_policy: retry/v1
+    budget_policy: budget/v1
+    human_gate_policy: human-gates/v1
+  stages:
+    - id: first_stage
+      skill: product-manager
+      requires: []
+      produces:
+        - product_brief
+      evaluator:
+        profile: product
+      policy:
+        max_attempts: 3
+      backtrack_targets: []
+      transitions:
+        pass: second_stage
+        retry: first_stage
+        backtrack: null
+        human_gate: pause
+        fail: terminate
+    - id: second_stage
+      skill: fullstack-developer
+      requires:
+        - product_brief
+      produces:
+        - implementation
+      evaluator:
+        profile: engineering-build
+      policy:
+        max_attempts: 3
+      backtrack_targets:
+        - first_stage
+      transitions:
+        pass: complete
+        retry: second_stage
+        backtrack: first_stage
+        human_gate: pause
+        fail: terminate

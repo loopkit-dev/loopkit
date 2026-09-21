@@ -1,0 +1,25 @@
+policy: human-gates/v1
+default_gates:
+  - id: product_scope_change
+    reason: Material product scope or acceptance criteria change.
+  - id: brand_direction_change
+    reason: Material subjective brand direction change after approval.
+  - id: destructive_action
+    reason: Destructive filesystem, data, or repository operation.
+  - id: destructive_database_migration
+    reason: Destructive or irreversible schema/data migration.
+  - id: production_deployment
+    reason: Production deployment or release action.
+  - id: external_publication_or_send
+    reason: External publication, message sending, or irreversible submission.
+  - id: permission_escalation
+    reason: Additional account, system, or secret access is required.
+  - id: business_policy_conflict
+    reason: Conflicting requirements require a human policy decision.
+human_decision_schema:
+  gate_id: ""
+  question: ""
+  allowed_options: []
+  selected_option: null
+  decided_by: null
+  decided_at: null

@@ -1,0 +1,15 @@
+schema: agent-skill-os/artifact/v1
+artifact:
+  id: artifact_example_v1
+  type: implementation
+  produced_by:
+    stage: implementation
+    skill: fullstack-developer
+  version: 1
+  status: candidate
+  location: ""
+  content_hash: null
+  input_artifact_ids: []
+  supersedes: null
+  evaluation_id: null
+  created_at: ""
