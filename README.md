@@ -121,3 +121,7 @@ Loop Runtime is not another domain stage. It wraps loop-enabled workflows as a c
 ## Important boundary
 
 The included `loop-engineering` Skill defines orchestration behavior and control contracts. Continuous autonomous execution, crash recovery, scheduled workers, distributed execution, and durable state require a real host runtime such as CI, a worker service, or an agent harness.
+
+## License
+
+[MIT](LICENSE)
