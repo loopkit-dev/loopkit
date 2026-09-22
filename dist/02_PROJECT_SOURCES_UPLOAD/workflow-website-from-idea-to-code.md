@@ -1,6 +1,6 @@
 # Website from Idea to Code v3.4
 
-适用于官网、落地页、品牌站、SaaS 产品页和活动页。
+For marketing sites, landing pages, brand sites, SaaS product pages, and campaign pages.
 
 ```yaml
 workflow: website_from_idea_to_code
@@ -10,7 +10,7 @@ external_first_steps:
   - ui-ux-pro-max / ux-designer
   - sketch
   - ui-ux-pro-max / ui-designer
-  - canvas-design / ckmbanner-design / baoyu-infographic / graphic-designer（当需要海报、Banner、社媒图、信息图等平面视觉资产时）
+  - canvas-design / ckmbanner-design / baoyu-infographic / graphic-designer (when posters, banners, social images, infographics, or other graphic assets are needed)
   - popular-web-designs + design-md
   - figma-generate-design
   - frontend-patterns + api-design / fullstack-developer
@@ -19,18 +19,18 @@ external_first_steps:
 
 ## Notes
 
-- UI/UX 优先使用 `ui-ux-pro-max`。
-- 如果用户说“做成 Stripe / Linear / Vercel 这类感觉”，优先参考 `popular-web-designs`。
-- 如果进入工程实现，前端用 `frontend-patterns`，API 用 `api-design`。
+- Prefer `ui-ux-pro-max` for UI and UX.
+- When the user asks for something "like Stripe / Linear / Vercel", reference `popular-web-designs` first.
+- Once implementation starts, use `frontend-patterns` for the frontend and `api-design` for the API.
 
 ## Architecture Output Convention
 
-涉及架构、技术方案、模块划分、部署、数据库/API、信息架构或代码结构时，先输出 ASCII 架构图，再展开说明。
+For architecture, technical approach, module breakdown, deployment, database/API, information architecture, or code structure, lead with an ASCII architecture diagram and explain afterwards.
 
 
 ## Graphic Design Routing
 
-需要平面设计时：海报/静态视觉优先 `canvas-design`；Banner/社媒/广告/印刷横幅优先 `ckmbanner-design`；信息图/视觉摘要优先 `baoyu-infographic`。未安装外部 Skill 时，使用本地 `graphic-designer` 兜底。
+For graphic design work: prefer `canvas-design` for posters and static art, `ckmbanner-design` for banners, social images, ads, and print banners, and `baoyu-infographic` for infographics and visual summaries. When the external skill is not installed, fall back to the local `graphic-designer` alias.
 
 
 ## v3.4 Brand Designer

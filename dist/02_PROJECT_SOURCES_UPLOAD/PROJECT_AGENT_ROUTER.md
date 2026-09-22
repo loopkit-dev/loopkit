@@ -1,12 +1,13 @@
 ---
 document_type: project_agent_router
 version: 2.0.0
-language: zh-CN
-project: 彭绍祖
-purpose: 让 AI Agent 在本项目内稳定选择、组合和调用技能来源，优先使用 SkillsMP 现有热门技能
+language: en
+project: agentSkillOS
+purpose: Let an AI Agent reliably select, combine, and invoke skill sources inside this project, preferring existing popular SkillsMP skills
 primary_manifest: AI_Agent_Skill_Manifest.md
 router_aliases:
-  # 仅为路由别名，本身不是可上传的 Skill 包；定义见 registry/SKILL_REGISTRY.yaml#skills
+  # Routing aliases only; these are not uploadable Skill packages.
+  # Definitions live in registry/SKILL_REGISTRY.yaml#skills
   - deep-research
   - product-manager
   - ux-designer
@@ -19,10 +20,10 @@ router_aliases:
   - fullstack-developer
   - code-review
 local_skill_packages:
-  # 本仓库实际提供的 Skill 包，路径必须真实存在
+  # Skill packages this repository actually ships; these paths must exist.
   - ready-skills/loop-engineering/skill.zip
 external_skill_install:
-  # 别名对应的上游 SkillsMP 包与 `npx skills add` 命令
+  # Upstream SkillsMP packages and their `npx skills add` commands.
   source_of_truth: registry/SKILL_REGISTRY.yaml#external_skills
 canonical_pipeline:
   - deep-research
@@ -40,31 +41,31 @@ canonical_pipeline:
 
 # PROJECT_AGENT_ROUTER.md
 
-> v4 说明：本文件保留 v3.x 的 SkillsMP-first 路由规则，并新增 Loop Runtime 控制层。历史小节中的 v3.x 标题用于说明来源演进，不代表当前项目版本。
+> v4 note: this file keeps the v3.x SkillsMP-first routing rules and adds the Loop Runtime control layer. The v3.x headings in later sections record how the rules evolved; they do not describe the current project version.
 
-## 0. SkillsMP 外部热门 Skill 优先原则
+## 0. SkillsMP external-skill-first principle
 
-本项目现在优先使用 SkillsMP 上已有的热门 Skill，不再为已有成熟能力原创一套重复 Skill。
+This project prefers popular skills that already exist on SkillsMP. It does not author a duplicate skill for a capability that mature upstream skills already cover.
 
-优先外部技能映射：
+Preferred external skill mapping:
 
-| 本地路由别名 | 优先外部 Skill | 用途 |
+| Local routing alias | Preferred external skill | Used for |
 |---|---|---|
-| `product-manager` | `product-capability` | PRD / Roadmap / 产品讨论 → 工程能力计划、约束、接口、未决问题 |
-| `ux-designer`, `ui-designer` | `ui-ux-pro-max` | UX、UI、组件、表单、可访问性、响应式和视觉质量 |
-| `graphic-designer` | `canvas-design` / `ckmbanner-design` / `baoyu-infographic` | 海报、Banner、社媒图、广告图、印刷物料、信息图和视觉摘要 |
-| `sketch` | `sketch` | 2-3 个一次性 HTML mockup 方向比较 |
-| `design-md` | `popular-web-designs` + local `design-md` | 真实网站设计系统参考 + DESIGN.md 规范沉淀 |
-| `fullstack-developer` | `frontend-patterns`, `backend-patterns`, `api-design`, `architecture-diagram` | 前端、后端、API 和架构 |
-| `code-review` | `code-review-excellence` + `coding-standards` | PR Review、架构评审、代码规范、安全和可维护性 |
+| `product-manager` | `product-capability` | PRD / roadmap / product discussion to engineering capability plan, constraints, interfaces, open questions |
+| `ux-designer`, `ui-designer` | `ui-ux-pro-max` | UX, UI, components, forms, accessibility, responsiveness, visual quality |
+| `graphic-designer` | `canvas-design` / `ckmbanner-design` / `baoyu-infographic` | Posters, banners, social images, ad creatives, print collateral, infographics, visual summaries |
+| `sketch` | `sketch` | Two to three throwaway HTML mockup directions for comparison |
+| `design-md` | `popular-web-designs` + local `design-md` | Real-world design system references plus a DESIGN.md specification |
+| `fullstack-developer` | `frontend-patterns`, `backend-patterns`, `api-design`, `architecture-diagram` | Frontend, backend, API, and architecture |
+| `code-review` | `code-review-excellence` + `coding-standards` | PR review, architecture review, coding standards, security, maintainability |
 
-详细来源、星标和安装命令见：
+Sources, star counts, and install commands:
 
 ```text
 external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md
 ```
 
-选择规则：
+Selection rules:
 
 ```yaml
 external_skill_selection:
@@ -74,21 +75,21 @@ external_skill_selection:
   do_not_copy_long_third_party_skill_md: true
 ```
 
-本文件是当前项目的 AI Agent 路由入口。它不会替代每个技能的 `SKILL.md`，而是告诉 Agent：什么时候读取哪个来源、如何选择技能、如何组合技能，以及如何把上一步结果交给下一步。
+This file is the AI Agent routing entry point for the project. It does not replace each skill's own `SKILL.md`. It tells the Agent which source to read when, how to select a skill, how to combine skills, and how to hand results from one step to the next.
 
-## 0.1 v4 Loop Runtime 控制层
+## 0.1 v4 Loop Runtime control layer
 
-- `loop-engineering` 是控制层 Meta Skill，不替代 `product-manager`、`ui-designer`、`fullstack-developer`、`code-review` 等业务 Skill。
-- 默认不对全部 Workflow 自动启用 Loop Runtime；当前 Pilot 为 `build_and_review`。
-- Loop-enabled Workflow 必须遵循 `runtime/LOOP_RUNTIME.md`、schemas、policies 和 evaluators。
-- 标准决策：`pass` / `retry` / `backtrack` / `human_gate` / `fail` / `complete`。
-- Retry 必须有失败证据与策略变化；Backtrack 必须指向声明过的上游阶段；Human Gate 不得由 Agent 自行批准。
+- `loop-engineering` is a control-layer meta skill. It does not replace domain skills such as `product-manager`, `ui-designer`, `fullstack-developer`, or `code-review`.
+- The Loop Runtime is not enabled automatically for every workflow. The current pilot is `build_and_review`.
+- A loop-enabled workflow must follow `runtime/LOOP_RUNTIME.md` together with the schemas, policies, and evaluators.
+- Standard decisions: `pass` / `retry` / `backtrack` / `human_gate` / `fail` / `complete`.
+- A retry requires failure evidence and a changed strategy. A backtrack must target a declared upstream stage. A Human Gate must not be approved by the Agent itself.
 
-## 1. 总原则
+## 1. General rules
 
 ```yaml
 agent_rules:
-  language: zh-CN
+  language: en
   first_read: AI_Agent_Skill_Manifest.md
   source_of_truth:
     routing: AI_Agent_Skill_Manifest.md
@@ -107,16 +108,16 @@ agent_rules:
   architecture_ascii_first: true
 ```
 
-## 架构输出约定：先给 ASCII 图
+## Architecture output convention: ASCII diagram first
 
-当任务涉及任何“架构”输出时，必须先给一个简洁的 ASCII 图，再展开说明。适用范围包括但不限于：
+Whenever a task produces any kind of "architecture" output, lead with a compact ASCII diagram and explain afterwards. This covers, but is not limited to:
 
-- 技术架构、系统架构、前后端架构、模块架构
-- 数据库 / API / 服务 / 部署架构
-- 产品能力架构、信息架构、用户流程架构
-- 代码仓库结构、重构架构、PR / Code Review 中的架构问题
+- Technical, system, frontend/backend, and module architecture
+- Database, API, service, and deployment architecture
+- Product capability architecture, information architecture, user flow architecture
+- Repository structure, refactoring architecture, architectural findings in a PR or code review
 
-推荐格式：
+Recommended format:
 
 ```text
 [User / Client]
@@ -128,85 +129,84 @@ agent_rules:
 [State / Cache]     [External Services]
 ```
 
-ASCII 图之后再说明：
+After the diagram, explain:
 
-1. 主要模块和职责
-2. 数据 / 请求流向
-3. 关键边界和依赖
-4. 风险点与后续实现建议
+1. The main modules and their responsibilities
+2. Data and request flow
+3. Key boundaries and dependencies
+4. Risks and suggested next implementation steps
 
-如果信息不足，也要先给“基于当前信息的假设架构图”，并标注未知项。
+When information is insufficient, still lead with an assumed architecture diagram based on what is known, and mark the unknowns.
 
-## 2. 快速路由表
+## 2. Quick routing table
 
-| 用户意图 | 使用技能 |
+| User intent | Skill to use |
 |---|---|
-| 行业、竞品、趋势、政策、来源引用、展会资料 | `deep-research` |
-| 产品需求、PRD、Roadmap、MVP、用户故事、验收标准 | `product-capability` / `product-manager` |
-| 用户体验、页面结构、信息架构、用户流程、可访问性 | `ui-ux-pro-max` / `ux-designer` |
-| 多个视觉方向、快速草图、HTML mockup、方案比较 | `sketch` |
-| 品牌、品牌设计、VI、Logo 方向、品牌系统、品牌页面、Campaign KV | `visual-design-foundations` / `popular-web-designs` / `brand-designer` |
-| UI、视觉设计、高保真、组件视觉、Landing Page、Dashboard、SaaS 界面 | `ui-ux-pro-max` / `popular-web-designs` / `visual-design-foundations` / `design-system-patterns` / `ui-designer` |
-| 平面设计、海报、Banner、社媒图、广告图、封面、信息图、展会/印刷物料 | `canvas-design` / `ckmbanner-design` / `baoyu-infographic` / `graphic-designer` |
-| DESIGN.md、设计 token、品牌规范、组件规则、WCAG | `popular-web-designs` + `design-md` |
-| Figma、设计稿、Figma-ready spec、组件层级 | `figma-generate-design` |
-| 前端、后端、数据库、API、部署、工程实现 | `frontend-patterns` / `backend-patterns` / `api-design` / `fullstack-developer` |
-| 代码审核、PR Review、安全、性能、测试覆盖、重构 | `code-review-excellence` / `coding-standards` / `code-review` |
+| Industry, competitors, trends, policy, cited sources, trade show material | `deep-research` |
+| Product requirements, PRD, roadmap, MVP, user stories, acceptance criteria | `product-capability` / `product-manager` |
+| User experience, page structure, information architecture, user flow, accessibility | `ui-ux-pro-max` / `ux-designer` |
+| Multiple visual directions, quick sketches, HTML mockups, option comparison | `sketch` |
+| Brand, brand design, VI, logo direction, brand system, brand pages, campaign KV | `visual-design-foundations` / `popular-web-designs` / `brand-designer` |
+| UI, visual design, high fidelity, component visuals, landing page, dashboard, SaaS interface | `ui-ux-pro-max` / `popular-web-designs` / `visual-design-foundations` / `design-system-patterns` / `ui-designer` |
+| Graphic design, posters, banners, social images, ad creatives, covers, infographics, trade show and print collateral | `canvas-design` / `ckmbanner-design` / `baoyu-infographic` / `graphic-designer` |
+| DESIGN.md, design tokens, brand guidelines, component rules, WCAG | `popular-web-designs` + `design-md` |
+| Figma, design files, Figma-ready spec, component hierarchy | `figma-generate-design` |
+| Frontend, backend, database, API, deployment, engineering implementation | `frontend-patterns` / `backend-patterns` / `api-design` / `fullstack-developer` |
+| Code review, PR review, security, performance, test coverage, refactoring | `code-review-excellence` / `coding-standards` / `code-review` |
 
-## 3. 路由规则
+## 3. Routing rules
 
 ```yaml
 routing_rules:
   architecture_visual_first:
-    condition: 用户要架构、系统设计、技术方案、模块结构、数据库/API/部署拓扑、信息架构、代码仓库架构或架构评审
+    condition: User asks for architecture, system design, a technical approach, module structure, database/API/deployment topology, information architecture, repository architecture, or an architecture review
     use: [architecture-diagram, fullstack-developer]
     external_preferred: architecture-diagram
-    output_requirement: 必须先输出 ASCII 架构图，再写模块说明、数据流、依赖、风险和下一步
+    output_requirement: Lead with an ASCII architecture diagram, then describe modules, data flow, dependencies, risks, and next steps
 
   research_or_strategy:
-    condition: 用户要事实、来源、市场、行业、趋势、竞品、政策、展会、报告
+    condition: User asks for facts, sources, market, industry, trends, competitors, policy, trade shows, or reports
     use: [deep-research]
 
   product_management:
-    condition: 用户要产品需求、PRD、Roadmap、用户故事、功能优先级、MVP 范围、验收标准
+    condition: User asks for product requirements, a PRD, a roadmap, user stories, feature priorities, MVP scope, or acceptance criteria
     use: [product-capability, product-manager]
     external_preferred: product-capability
 
   ux_or_product_design:
-    condition: 用户要页面结构、用户流程、体验分析、原型、可用性、信息架构
+    condition: User asks for page structure, user flows, experience analysis, prototypes, usability, or information architecture
     use: [ui-ux-pro-max, ux-designer]
     external_preferred: ui-ux-pro-max
 
   visual_exploration:
-    condition: 用户要看多个方向、草图、mockup、首页方案比较、快速 HTML 视觉方案
+    condition: User wants to compare several directions, sketches, mockups, or homepage options as quick HTML visuals
     use: [sketch]
 
   ui_design:
-    condition: 用户要 UI、视觉设计、高保真页面、组件视觉、Landing Page、Dashboard、SaaS 界面
+    condition: User asks for UI, visual design, high-fidelity pages, component visuals, a landing page, a dashboard, or a SaaS interface
     use: [ui-ux-pro-max, ui-designer]
     external_preferred: ui-ux-pro-max
 
-
-graphic_design:
-  condition: 用户要平面设计、海报、宣传图、主视觉、KV、Banner、社媒图、广告图、封面图、信息图、高密度信息大图、展会物料或印刷物料
-  use: [canvas-design, ckmbanner-design, baoyu-infographic, graphic-designer]
-  external_preferred_by_subtask:
-    poster_static_art: canvas-design
-    banner_social_ad_print: ckmbanner-design
-    infographic_visual_summary: baoyu-infographic
+  graphic_design:
+    condition: User asks for graphic design, posters, promotional images, key visuals, KV, banners, social images, ad creatives, cover art, infographics, dense visual summaries, trade show material, or print collateral
+    use: [canvas-design, ckmbanner-design, baoyu-infographic, graphic-designer]
+    external_preferred_by_subtask:
+      poster_static_art: canvas-design
+      banner_social_ad_print: ckmbanner-design
+      infographic_visual_summary: baoyu-infographic
 
   design_system:
-    condition: 用户要设计规范、品牌 token、DESIGN.md、Tailwind token、组件风格规则
+    condition: User asks for design guidelines, brand tokens, DESIGN.md, Tailwind tokens, or component style rules
     use: [popular-web-designs, design-md]
     external_secondary: popular-web-designs
 
   figma_output:
-    condition: 用户明确要生成或更新 Figma 设计稿
+    condition: User explicitly asks to generate or update a Figma design file
     use: [figma-generate-design]
-    prerequisite: 必须有 Figma 文件或可操作的 Figma 上下文；否则输出 Figma-ready spec
+    prerequisite: Requires a Figma file or actionable Figma context; otherwise produce a Figma-ready spec
 
   development:
-    condition: 用户要代码、架构、前后端、数据库、部署、性能、安全、实现方案
+    condition: User asks for code, architecture, frontend/backend, database, deployment, performance, security, or an implementation plan
     use: [frontend-patterns, backend-patterns, api-design, fullstack-developer]
     external_preferred_by_subtask:
       frontend: frontend-patterns
@@ -215,12 +215,12 @@ graphic_design:
       architecture: architecture-diagram
 
   code_quality_review:
-    condition: 用户要代码审核、PR Review、安全、性能、重构、测试覆盖率、架构问题检查
+    condition: User asks for code review, PR review, security, performance, refactoring, test coverage, or an architectural check
     use: [code-review-excellence, coding-standards, code-review]
     external_preferred: code-review-excellence
 
   full_product_pipeline:
-    condition: 用户要从想法到研究、产品、UX、UI、Figma、开发和审核的完整流程
+    condition: User asks for the complete path from idea through research, product, UX, UI, Figma, development, and review
     use:
       - deep-research
       - product-manager
@@ -234,36 +234,36 @@ graphic_design:
       - code-review
 ```
 
-## 4. 默认编排流程
+## 4. Default orchestration workflows
 
-### 4.1 完整互联网产品 / 官网 / 平台项目
+### 4.1 Full internet product / marketing site / platform project
 
 ```yaml
 workflow: internet_product_development
 steps:
   - skill: deep-research
-    purpose: 研究市场、行业、竞品、用户、趋势和证据
+    purpose: Research the market, industry, competitors, users, trends, and evidence
   - skill: product-capability / product-manager
-    purpose: 优先用现有 product-capability，把研究/PRD 转为工程能力计划、约束、接口和未决问题
+    purpose: Prefer the existing product-capability skill to turn research or a PRD into an engineering capability plan, constraints, interfaces, and open questions
   - skill: ui-ux-pro-max / ux-designer
-    purpose: 优先用现有 ui-ux-pro-max，把产品需求转为 UX、信息架构、交互和可访问性建议
+    purpose: Prefer the existing ui-ux-pro-max skill to turn product requirements into UX, information architecture, interaction, and accessibility recommendations
   - skill: sketch
-    purpose: 快速比较 2-3 个视觉和布局方向
+    purpose: Quickly compare two to three visual and layout directions
   - skill: ui-ux-pro-max / ui-designer
-    purpose: 优先用现有 ui-ux-pro-max 明确高保真 UI、视觉层级和组件视觉规则
+    purpose: Prefer the existing ui-ux-pro-max skill to define high-fidelity UI, visual hierarchy, and component visual rules
   - skill: canvas-design / ckmbanner-design / baoyu-infographic / graphic-designer
-    purpose: 当项目需要海报、Banner、社媒图、广告图、信息图或印刷物料时，优先使用现有平面设计热门 Skill
+    purpose: When the project needs posters, banners, social images, ad creatives, infographics, or print collateral, prefer the existing popular graphic design skills
   - skill: popular-web-designs + design-md
-    purpose: 参考现有 popular-web-designs，并沉淀为 AI 可读的设计系统规范
+    purpose: Reference the existing popular-web-designs skill and capture the result as an AI-readable design system specification
   - skill: figma-generate-design
-    purpose: 生成 Figma-ready 结构或更新 Figma 设计稿
+    purpose: Generate a Figma-ready structure or update a Figma design file
   - skill: frontend-patterns + backend-patterns + api-design / fullstack-developer
-    purpose: 优先用现有工程模式 Skill 转化为前端、后端、API 和架构实现
+    purpose: Prefer the existing engineering pattern skills to produce the frontend, backend, API, and architecture implementation
   - skill: code-review-excellence + coding-standards / code-review
-    purpose: 优先用现有代码审核与编码规范 Skill 审查质量、安全、性能、测试和上线风险
+    purpose: Prefer the existing code review and coding standards skills to check quality, security, performance, tests, and release risk
 ```
 
-### 4.2 没有 Figma 的简化流程
+### 4.2 Simplified flow without Figma
 
 ```yaml
 workflow: research_to_code_without_figma
@@ -280,7 +280,7 @@ steps:
   - code-review
 ```
 
-### 4.3 已有设计稿，只做开发与审核
+### 4.3 Design already exists; development and review only
 
 ```yaml
 workflow: design_to_code_and_review
@@ -290,7 +290,7 @@ steps:
   - code-review
 ```
 
-### 4.4 只做体验或视觉评审
+### 4.4 Experience or visual review only
 
 ```yaml
 workflow: design_review
@@ -299,20 +299,21 @@ steps:
   - ui-designer
 ```
 
-## 5. Agent 调用模板
+## 5. Agent prompt template
 
 ```md
-请根据 PROJECT_AGENT_ROUTER.md、AI_Agent_Skill_Manifest.md 和 registry/SKILL_REGISTRY.yaml 自动选择合适技能完成下面任务：
+Using PROJECT_AGENT_ROUTER.md, AI_Agent_Skill_Manifest.md, and registry/SKILL_REGISTRY.yaml,
+select the appropriate skills and complete the task below:
 
-[写你的任务]
+[your task]
 
-请在输出开头说明：
-- 使用了哪些技能
-- 为什么选择这些技能
-- 本次交付物包括什么
+Start the response by stating:
+- which skills were used
+- why those skills were selected
+- what this deliverable includes
 ```
 
-## 6. 正式上传 Skill 的操作规则
+## 6. Rules for uploading skills
 
 ```yaml
 formal_skill_upload:
@@ -324,36 +325,37 @@ formal_skill_upload:
     install_separately: true
     source_of_truth: registry/SKILL_REGISTRY.yaml#external_skills
     note: >-
-      其余路由别名（deep-research / product-manager / ux-designer / sketch /
-      ui-designer / brand-designer / graphic-designer / design-md /
-      figma-generate-design / fullstack-developer / code-review）在本仓库没有
-      Skill 包，请按 registry 中的 `npx skills add ...` 安装上游 SkillsMP 技能。
+      The remaining routing aliases (deep-research / product-manager / ux-designer /
+      sketch / ui-designer / brand-designer / graphic-designer / design-md /
+      figma-generate-design / fullstack-developer / code-review) have no Skill package
+      in this repository. Install the upstream SkillsMP skills with the
+      `npx skills add ...` commands listed in the registry.
 ```
 
-## 7. 输出格式约定
+## 7. Output format convention
 
 ```md
-## 使用技能
-- skill-name：选择原因
+## Skills used
+- skill-name: reason for selection
 
-## 输入理解
-- 用户目标
-- 约束条件
-- 已知材料
+## Understanding of the input
+- User goal
+- Constraints
+- Available material
 
-## 执行结果
-[主要交付内容]
+## Result
+[main deliverable]
 
-## 质量检查
-- 是否满足输入目标
-- 是否需要来源引用
-- 是否有待确认风险
+## Quality check
+- Does it meet the stated goal
+- Are source citations needed
+- Are there risks still to confirm
 
-## 下一步
-[建议进入哪个技能或执行哪个动作]
+## Next step
+[which skill to enter next, or which action to take]
 ```
 
-## 8. 注意事项
+## 8. Limitations
 
 ```yaml
 limitations:
@@ -366,46 +368,44 @@ limitations:
   code_review_should_not_claim_tests_passed_without_running_or_evidence: true
 ```
 
-
-## v3.4 新增路由
+## v3.4 additional routes
 
 ```yaml
 brand_design:
-  condition: 用户要品牌定位表达、品牌设计、VI、Logo 方向、视觉识别、品牌系统、品牌页面、Campaign KV、品牌 deck
+  condition: User asks for brand positioning expression, brand design, VI, logo direction, visual identity, a brand system, brand pages, campaign KV, or a brand deck
   use: [visual-design-foundations, popular-web-designs, canvas-design, ckmbanner-design, open-design-landing, open-design-landing-deck, image-poster, brand-designer]
 
 ui_design_enhanced:
-  condition: 用户要 UI 视觉、高保真界面、组件视觉、Landing Page、Dashboard、SaaS 界面、设计系统化 UI
+  condition: User asks for UI visuals, high-fidelity interfaces, component visuals, a landing page, a dashboard, a SaaS interface, or systematized UI
   use: [ui-ux-pro-max, popular-web-designs, visual-design-foundations, design-system-patterns, tailwind-design-system, ui-designer]
 ```
 
+## 9. v4 Loop Runtime routing rules
 
-## 9. v4 Loop Runtime 路由规则
-
-Agent Skill OS v4 保留现有 SkillsMP-first Skill Router，并新增运行时控制层。
+Agent Skill OS v4 keeps the existing SkillsMP-first skill router and adds a runtime control layer.
 
 ```text
 Intent -> Workflow -> Stage -> Skill -> Execute -> Evaluate -> Decision -> Transition
 ```
 
-职责边界：
+Responsibility boundaries:
 
-- Router：选择 workflow / stage / skill，不负责判断自己的输出是否合格。
-- Executor：执行 Skill、工具或代码动作，并产生 artifact + evidence。
-- Evaluator：依据 deterministic checks、schema、rubric 或独立 review 输出 evaluation。
-- Decision Engine：依据 evaluation + policy 只输出 `pass | retry | backtrack | human_gate | fail | complete`。
-- State Store：记录 stage 状态、attempt、artifact、counter、blocker 和 human decision。
+- Router: selects the workflow, stage, and skill. It does not judge whether its own output is good enough.
+- Executor: runs the skill, tool, or code action and produces artifacts plus evidence.
+- Evaluator: emits an evaluation based on deterministic checks, schemas, rubrics, or an independent review.
+- Decision Engine: emits exactly one of `pass | retry | backtrack | human_gate | fail | complete`, based on the evaluation and the policies.
+- State Store: records stage status, attempts, artifacts, counters, blockers, and human decisions.
 
-### v4 Pilot
+### v4 pilot
 
-`build_and_review` 是首个 loop-enabled workflow。执行规则见 `workflows/build-and-review.md`。
+`build_and_review` is the first loop-enabled workflow. Its execution rules live in `workflows/build-and-review.md`.
 
-### Loop 约束
+### Loop constraints
 
-1. Retry 必须包含 failure evidence 和 changed strategy。
-2. Backtrack 只能进入当前 stage 声明的目标。
-3. Human Gate 不允许由请求 Gate 的同一 Agent 自动批准。
-4. Artifact 不覆盖旧版本；新版本通过 `supersedes` 建立关系。
-5. 未实际执行测试、lint、typecheck、build 或其他检查时，不得声称通过。
-6. Loop 必须受 retry / transition / tool-call budget 限制。
-7. 需要持久化、崩溃恢复、计划任务或长期 autonomous execution 时，必须依赖真实外部 runtime。
+1. A retry must include failure evidence and a changed strategy.
+2. A backtrack may only target a stage declared by the current stage.
+3. A Human Gate must not be approved automatically by the same Agent that requested it.
+4. Artifacts are never overwritten; a new version links to the old one through `supersedes`.
+5. Never claim that tests, lint, typecheck, build, or any other check passed without actually running it.
+6. A loop must stay within its retry, transition, and tool-call budgets.
+7. Persistence, crash recovery, scheduled jobs, and long-running autonomous execution require a real external runtime.

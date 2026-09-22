@@ -26,6 +26,9 @@ routing_rules:
     if_external_skill_not_installed: use_local_alias_wrapper_and_note_limitation
     if_no_skill_matches: answer_normally_and_explain_no_specific_skill_was_selected
     if_skill_missing: use_closest_existing_skill_and_note_limitation
+# NOTE: every `triggers` list below intentionally keeps non-English keywords.
+# They are input-matching patterns, not documentation; translating them would break
+# routing for prompts written in those languages. All prose in this project is English.
 external_skill_policy:
   principle: Do not invent a new skill when an existing high-quality popular SkillsMP skill covers the task.
   source_file: external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md

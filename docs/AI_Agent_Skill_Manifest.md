@@ -1,12 +1,12 @@
 ---
 document_type: ai_agent_skill_manifest
-title: 项目技能包 AI Agent 可读清单
+title: Project Skill Manifest for AI Agents
 version: 2.0.0
-language: zh-CN
+language: en
 generated_at: 2026-09-21
-project: 彭绍祖
-scope: Agent Skill OS v4 路由体系 + Loop Runtime + SkillsMP 现有热门外部技能索引
-primary_use: 帮助 AI Agent 识别、调用、组合和交接项目技能
+project: agentSkillOS
+scope: Agent Skill OS v4 routing layer, Loop Runtime, and an index of existing popular SkillsMP external skills
+primary_use: Help an AI Agent identify, invoke, combine, and hand off the project skills
 skills:
   - deep-research
   - product-manager
@@ -22,15 +22,15 @@ skills:
   - loop-engineering
 ---
 
-# 项目技能包 AI Agent 可读清单
+# Project Skill Manifest for AI Agents
 
-本文档用于让 AI Agent 快速理解 Agent Skill OS v4 的业务 Skill 路由、SkillsMP 外部能力映射与 Loop Runtime。原则是：已有成熟热门 Skill 的方向不重复原创；本地技能作为路由别名、兜底包装和项目上下文；`loop-engineering` 作为控制层 Meta Skill，不替代业务 Skill。
+This document lets an AI Agent quickly understand the Agent Skill OS v4 domain skill routing, the mapping to external SkillsMP capabilities, and the Loop Runtime. The principles: do not re-author a capability that a mature popular skill already covers; local skills act as routing aliases, fallback wrappers, and project context; `loop-engineering` is a control-layer meta skill and does not replace domain skills.
 
-## 0. Agent 使用规则
+## 0. Agent usage rules
 
 ```yaml
 agent_contract:
-  default_language: zh-CN
+  default_language: en
   preserve_user_context: true
   do_not_over_ask: true
   prefer_best_effort_when_input_is_incomplete: true
@@ -41,7 +41,7 @@ agent_contract:
 ```
 
 
-## 0.1 v3.2 外部热门 Skill 优先
+## 0.1 v3.2 external popular skill first
 
 ```yaml
 external_skill_policy:
@@ -51,7 +51,7 @@ external_skill_policy:
   local_skills_role: routing_alias_and_fallback_wrapper
 ```
 
-优先外部技能：
+Preferred external skills:
 
 ```yaml
 preferred_external_skills:
@@ -84,7 +84,7 @@ loop_runtime:
     evaluators: runtime/evaluators/
 ```
 
-Loop Runtime 是工作流控制层，不是新的业务阶段。只有明确标记为 loop-enabled 的 Workflow 才进入该运行模型。
+The Loop Runtime is a workflow control layer, not a new domain stage. Only a workflow explicitly marked loop-enabled enters this execution model.
 
 ## 1. canonical_pipeline
 
@@ -92,53 +92,56 @@ Loop Runtime 是工作流控制层，不是新的业务阶段。只有明确标�
 canonical_pipeline:
   - step: 1
     skill: deep-research
-    role: 研究员
-    purpose: 获取事实、趋势、竞品、行业背景和引用来源
+    role: Researcher
+    purpose: Gather facts, trends, competitors, industry background, and cited sources
   - step: 2
     skill: product-capability / product-manager
-    role: 产品能力规划
-    purpose: 优先使用现有 product-capability，把产品意图转为工程能力、约束、接口和未决问题
+    role: Product capability planning
+    purpose: Prefer the existing product-capability skill to turn product intent into engineering capabilities, constraints, interfaces, and open questions
   - step: 3
     skill: ui-ux-pro-max / ux-designer
-    role: UX 设计负责人
-    purpose: 优先使用现有 ui-ux-pro-max，把产品需求转为 UX、信息架构、用户流程和可访问性策略
+    role: UX design lead
+    purpose: Prefer the existing ui-ux-pro-max skill to turn product requirements into UX, information architecture, user flows, and an accessibility strategy
   - step: 4
     skill: sketch
-    role: 概念设计师
-    purpose: 快速生成 2-3 个可比较的视觉草图方向
+    role: Concept designer
+    purpose: Quickly produce two to three comparable visual sketch directions
   - step: 5
     skill: ui-ux-pro-max / ui-designer
-    role: UI 设计负责人
-    purpose: 优先使用现有 ui-ux-pro-max，输出高保真视觉方向、组件视觉和响应式 UI 说明
+    role: UI design lead
+    purpose: Prefer the existing ui-ux-pro-max skill to deliver high-fidelity visual direction, component visuals, and responsive UI notes
   - step: 6
     skill: canvas-design / ckmbanner-design / baoyu-infographic / graphic-designer
-    role: 平面设计负责人
-    purpose: 当需要海报、Banner、社媒图、广告图、信息图或印刷物料时，优先使用现有 SkillsMP 平面设计热门 Skill
+    role: Graphic design lead
+    purpose: When posters, banners, social images, ad creatives, infographics, or print collateral are needed, prefer the existing popular SkillsMP graphic design skills
   - step: 7
     skill: popular-web-designs + design-md
-    role: 设计系统负责人
-    purpose: 参考现有 popular-web-designs，并沉淀品牌规范、设计 token、组件规则和可访问性约束
+    role: Design system lead
+    purpose: Reference the existing popular-web-designs skill and capture brand guidelines, design tokens, component rules, and accessibility constraints
   - step: 8
     skill: figma-generate-design
-    role: Figma 设计执行
-    purpose: 把页面方案落到 Figma-ready 结构或 Figma 文件
+    role: Figma design execution
+    purpose: Turn the page design into a Figma-ready structure or a Figma file
   - step: 9
     skill: frontend-patterns + backend-patterns + api-design / fullstack-developer
-    role: 工程负责人
-    purpose: 优先使用现有工程模式 Skill，把设计转化为前端、后端、数据库、API 和部署方案
+    role: Engineering lead
+    purpose: Prefer the existing engineering pattern skills to turn the design into frontend, backend, database, API, and deployment plans
   - step: 10
     skill: code-review-excellence + coding-standards / code-review
-    role: 代码审核负责人
-    purpose: 优先使用现有 code-review-excellence 和 coding-standards 审查代码质量、安全、性能、测试覆盖率和上线风险
+    role: Code review lead
+    purpose: Prefer the existing code-review-excellence and coding-standards skills to review code quality, security, performance, test coverage, and release risk
 ```
 
 ## 2. skill_registry
 
 ```yaml
 skill_registry:
-  # package: external = 本仓库不提供该 Skill 包，按 registry/SKILL_REGISTRY.yaml#external_skills
-  #   的 `npx skills add ...` 安装上游 SkillsMP 技能；entrypoint 指包内路径。
-  # 本仓库唯一自带的 Skill 包：ready-skills/loop-engineering/skill.zip
+  # package: external = this repository ships no such Skill package. Install the upstream
+  #   SkillsMP skill with the `npx skills add ...` command in
+  #   registry/SKILL_REGISTRY.yaml#external_skills; entrypoint is the path inside that package.
+  # The only Skill package this repository ships: ready-skills/loop-engineering/skill.zip
+  # `triggers` stay in the user's own languages on purpose: they are input-matching
+  #   keywords, not prose, and translating them would break routing for Chinese prompts.
   deep-research:
     package: external
     entrypoint: deep-research/SKILL.md
@@ -305,19 +308,19 @@ quality_gates:
 
 ## 6. formal_skill_upload
 
-项目来源上传整个 `agent_skill_os_complete_package_v3.zip`。正式 ChatGPT Skills 需要分别上传 `uploadable-skills/` 中的每个 `*-skill.zip`，不要把完整包当成单个 Skill 上传。
+Upload the whole `agent_skill_os_complete_package_v3.zip` as the project source. Formal ChatGPT Skills must be uploaded one by one from `uploadable-skills/`, using each `*-skill.zip` separately. Do not upload the complete package as a single Skill.
 
 
-## 架构输出约定：先给 ASCII 图
+## Architecture output convention: ASCII diagram first
 
-当任务涉及任何“架构”输出时，必须先给一个简洁的 ASCII 图，再展开说明。适用范围包括但不限于：
+Whenever a task produces any kind of "architecture" output, lead with a compact ASCII diagram and explain afterwards. This covers, but is not limited to:
 
-- 技术架构、系统架构、前后端架构、模块架构
-- 数据库 / API / 服务 / 部署架构
-- 产品能力架构、信息架构、用户流程架构
-- 代码仓库结构、重构架构、PR / Code Review 中的架构问题
+- Technical, system, frontend/backend, and module architecture
+- Database, API, service, and deployment architecture
+- Product capability architecture, information architecture, user flow architecture
+- Repository structure, refactoring architecture, architectural findings in a PR or code review
 
-推荐格式：
+Recommended format:
 
 ```text
 [User / Client]
@@ -329,14 +332,14 @@ quality_gates:
 [State / Cache]     [External Services]
 ```
 
-ASCII 图之后再说明：
+After the diagram, explain:
 
-1. 主要模块和职责
-2. 数据 / 请求流向
-3. 关键边界和依赖
-4. 风险点与后续实现建议
+1. The main modules and their responsibilities
+2. Data and request flow
+3. Key boundaries and dependencies
+4. Risks and suggested next implementation steps
 
-如果信息不足，也要先给“基于当前信息的假设架构图”，并标注未知项。
+When information is insufficient, still lead with an assumed architecture diagram based on what is known, and mark the unknowns.
 
 
 ## v3.4 Brand / UI Design Addition
@@ -392,4 +395,4 @@ loop_runtime:
 
 ### v4 Handoff
 
-多 Skill handoff 在兼容原有字段的基础上，增加 `run_id`、stage、artifact IDs、quality gate、attempt 和 decision，从“上下文摘要”升级为“上下文 + 产物引用 + 验证证据 + 状态转换”。
+A multi-skill handoff keeps the original fields and adds `run_id`, stage, artifact IDs, quality gate, attempt, and decision. That upgrades it from a context summary to context plus artifact references plus verification evidence plus state transition.

@@ -1,35 +1,36 @@
-> **v4 compatibility note:** 本文保留为历史路由清单。当前 source of truth 为 `docs/PROJECT_AGENT_ROUTER.md`、`registry/SKILL_REGISTRY.yaml` 与 `runtime/`。
+> **v4 compatibility note:** this file is kept as the historical v1.2 routing manifest. The current source of truth is `docs/PROJECT_AGENT_ROUTER.md`, `registry/SKILL_REGISTRY.yaml`, and `runtime/`.
 
 ---
 document_type: ai_agent_skill_manifest
-title: 项目技能包 AI Agent 可读清单
+title: Project Skill Manifest for AI Agents (v1.2, legacy)
 version: 1.2.0
-language: zh-CN
+language: en
 generated_at: 2026-05-26
-project: 彭绍祖
-scope: 当前项目文件夹中的 10 个技能压缩包 + SkillsMP 现有热门外部技能索引
-primary_use: 帮助 AI Agent 识别、调用、组合和交接项目技能
+project: agentSkillOS
+scope: The 10 skill packages in the project folder plus an index of existing popular SkillsMP external skills
+primary_use: Help an AI Agent identify, invoke, combine, and hand off the project skills
 skills:
   - deep-research
   - product-manager
   - ux-designer
   - sketch
-  - ui-designer / graphic-designer
+  - ui-designer
+  - graphic-designer
   - design-md
   - figma-generate-design
   - fullstack-developer
   - code-review
 ---
 
-# 项目技能包 AI Agent 可读清单
+# Project Skill Manifest for AI Agents (v1.2, legacy)
 
-本文档用于让 AI Agent 快速理解当前项目文件夹中的 10 个技能包，以及 v3.2 新增的 SkillsMP 现有热门外部技能索引。原则是：已有成熟热门 Skill 的方向，不再原创替代；本地技能只作为路由别名、兜底包装和项目上下文。
+This document lets an AI Agent quickly understand the 10 skill packages in the project folder, plus the index of existing popular SkillsMP external skills added in v3.2. The principle: do not re-author a capability that a mature popular skill already covers; local skills act only as routing aliases, fallback wrappers, and project context.
 
-## 0. Agent 使用规则
+## 0. Agent usage rules
 
 ```yaml
 agent_contract:
-  default_language: zh-CN
+  default_language: en
   preserve_user_context: true
   do_not_over_ask: true
   prefer_best_effort_when_input_is_incomplete: true
@@ -40,7 +41,7 @@ agent_contract:
 ```
 
 
-## 0.1 v3.2 外部热门 Skill 优先
+## 0.1 v3.2 external popular skill first
 
 ```yaml
 external_skill_policy:
@@ -50,13 +51,14 @@ external_skill_policy:
   local_skills_role: routing_alias_and_fallback_wrapper
 ```
 
-优先外部技能：
+Preferred external skills:
 
 ```yaml
 preferred_external_skills:
   product-manager: product-capability
   ux-designer: ui-ux-pro-max
-  ui-designer / graphic-designer: ui-ux-pro-max
+  ui-designer: ui-ux-pro-max
+  graphic-designer: canvas-design / ckmbanner-design / baoyu-infographic
   sketch: sketch
   design-md: popular-web-designs
   architecture: architecture-diagram
@@ -73,49 +75,52 @@ preferred_external_skills:
 canonical_pipeline:
   - step: 1
     skill: deep-research
-    role: 研究员
-    purpose: 获取事实、趋势、竞品、行业背景和引用来源
+    role: Researcher
+    purpose: Gather facts, trends, competitors, industry background, and cited sources
   - step: 2
     skill: product-capability / product-manager
-    role: 产品能力规划
-    purpose: 优先使用现有 product-capability，把产品意图转为工程能力、约束、接口和未决问题
+    role: Product capability planning
+    purpose: Prefer the existing product-capability skill to turn product intent into engineering capabilities, constraints, interfaces, and open questions
   - step: 3
     skill: ui-ux-pro-max / ux-designer
-    role: UX 设计负责人
-    purpose: 优先使用现有 ui-ux-pro-max，把产品需求转为 UX、信息架构、用户流程和可访问性策略
+    role: UX design lead
+    purpose: Prefer the existing ui-ux-pro-max skill to turn product requirements into UX, information architecture, user flows, and an accessibility strategy
   - step: 4
     skill: sketch
-    role: 概念设计师
-    purpose: 快速生成 2-3 个可比较的视觉草图方向
+    role: Concept designer
+    purpose: Quickly produce two to three comparable visual sketch directions
   - step: 5
-    skill: ui-ux-pro-max / ui-designer / graphic-designer
-    role: UI 设计负责人
-    purpose: 优先使用现有 ui-ux-pro-max，输出高保真视觉方向、组件视觉和响应式 UI 说明
+    skill: ui-ux-pro-max / ui-designer
+    role: UI design lead
+    purpose: Prefer the existing ui-ux-pro-max skill to deliver high-fidelity visual direction, component visuals, and responsive UI notes
   - step: 6
     skill: popular-web-designs + design-md
-    role: 设计系统负责人
-    purpose: 参考现有 popular-web-designs，并沉淀品牌规范、设计 token、组件规则和可访问性约束
+    role: Design system lead
+    purpose: Reference the existing popular-web-designs skill and capture brand guidelines, design tokens, component rules, and accessibility constraints
   - step: 7
     skill: figma-generate-design
-    role: Figma 设计执行
-    purpose: 把页面方案落到 Figma-ready 结构或 Figma 文件
+    role: Figma design execution
+    purpose: Turn the page design into a Figma-ready structure or a Figma file
   - step: 8
     skill: frontend-patterns + backend-patterns + api-design / fullstack-developer
-    role: 工程负责人
-    purpose: 优先使用现有工程模式 Skill，把设计转化为前端、后端、数据库、API 和部署方案
+    role: Engineering lead
+    purpose: Prefer the existing engineering pattern skills to turn the design into frontend, backend, database, API, and deployment plans
   - step: 9
     skill: code-review-excellence + coding-standards / code-review
-    role: 代码审核负责人
-    purpose: 优先使用现有 code-review-excellence 和 coding-standards 审查代码质量、安全、性能、测试覆盖率和上线风险
+    role: Code review lead
+    purpose: Prefer the existing code-review-excellence and coding-standards skills to review code quality, security, performance, test coverage, and release risk
 ```
 
 ## 2. skill_registry
 
 ```yaml
 skill_registry:
-  # package: external = 本仓库不提供该 Skill 包，按 registry/SKILL_REGISTRY.yaml#external_skills
-  #   的 `npx skills add ...` 安装上游 SkillsMP 技能；entrypoint 指包内路径。
-  # 本仓库唯一自带的 Skill 包：ready-skills/loop-engineering/skill.zip
+  # package: external = this repository ships no such Skill package. Install the upstream
+  #   SkillsMP skill with the `npx skills add ...` command in
+  #   registry/SKILL_REGISTRY.yaml#external_skills; entrypoint is the path inside that package.
+  # The only Skill package this repository ships: ready-skills/loop-engineering/skill.zip
+  # `triggers` stay in the user's own languages on purpose: they are input-matching
+  #   keywords, not prose, and translating them would break routing for Chinese prompts.
   deep-research:
     package: external
     entrypoint: deep-research/SKILL.md
@@ -144,12 +149,19 @@ skill_registry:
     triggers: [草图, sketch, 原型, 视觉方向, 多个方案, HTML mockup]
     output: [layout options, HTML sketch, visual direction comparison]
 
-  ui-designer / graphic-designer:
+  ui-designer:
     package: external
-    entrypoint: ui-designer / graphic-designer/SKILL.md
+    entrypoint: ui-designer/SKILL.md
     stage: visual-design
     triggers: [UI, 界面设计, 视觉设计, 页面设计, 高保真, Landing Page, Dashboard]
     output: [UI design direction, visual hierarchy, component visual rules, responsive notes]
+
+  graphic-designer:
+    package: external
+    entrypoint: graphic-designer/SKILL.md
+    stage: visual-design
+    triggers: [平面设计, 海报, 宣传图, 主视觉, KV, banner, 社媒图, 广告图, 封面图, 信息图, 展会物料, 印刷物料]
+    output: [graphic design brief, art direction options, composition spec, image generation prompt, export spec]
 
   design-md:
     package: external
@@ -188,7 +200,8 @@ routing_rules:
   product_management: [product-capability, product-manager]
   ux_or_product_design: [ui-ux-pro-max, ux-designer]
   visual_exploration: [sketch]
-  ui_design: [ui-ux-pro-max, ui-designer / graphic-designer]
+  ui_design: [ui-ux-pro-max, ui-designer]
+  graphic_design: [canvas-design, ckmbanner-design, baoyu-infographic, graphic-designer]
   design_system: [popular-web-designs, design-md]
   figma_output: [figma-generate-design]
   development: [frontend-patterns, backend-patterns, api-design, architecture-diagram, fullstack-developer]
@@ -198,7 +211,8 @@ routing_rules:
     - product-manager
     - ux-designer
     - sketch
-    - ui-designer / graphic-designer
+    - ui-designer
+    - graphic-designer
     - design-md
     - figma-generate-design
     - fullstack-developer
@@ -215,7 +229,8 @@ workflows:
       - product-manager
       - ux-designer
       - sketch
-      - ui-designer / graphic-designer
+      - ui-designer
+      - graphic-designer
       - design-md
       - figma-generate-design
       - fullstack-developer
@@ -225,7 +240,8 @@ workflows:
     steps:
       - ux-designer
       - sketch
-      - ui-designer / graphic-designer
+      - ui-designer
+      - graphic-designer
       - design-md
       - figma-generate-design
 
@@ -233,7 +249,8 @@ workflows:
     steps:
       - product-manager
       - ux-designer
-      - ui-designer / graphic-designer
+      - ui-designer
+      - graphic-designer
       - design-md
       - fullstack-developer
       - code-review
@@ -252,7 +269,7 @@ quality_gates:
     - target user, problem, success metric, MVP scope, and acceptance criteria are explicit
   ux-designer:
     - user goals, flows, IA, accessibility, and states are considered
-  ui-designer / graphic-designer:
+  ui-designer:
     - visual hierarchy, CTA clarity, responsive behavior, and component consistency are clear
   design-md:
     - tokens, components, and accessibility rules are implementation-ready
@@ -266,19 +283,19 @@ quality_gates:
 
 ## 6. formal_skill_upload
 
-项目来源上传整个 `agent_skill_os_complete_package_v3.zip`。正式 ChatGPT Skills 需要分别上传 `uploadable-skills/` 中的每个 `*-skill.zip`，不要把完整包当成单个 Skill 上传。
+Upload the whole `agent_skill_os_complete_package_v3.zip` as the project source. Formal ChatGPT Skills must be uploaded one by one from `uploadable-skills/`, using each `*-skill.zip` separately. Do not upload the complete package as a single Skill.
 
 
-## 架构输出约定：先给 ASCII 图
+## Architecture output convention: ASCII diagram first
 
-当任务涉及任何“架构”输出时，必须先给一个简洁的 ASCII 图，再展开说明。适用范围包括但不限于：
+Whenever a task produces any kind of "architecture" output, lead with a compact ASCII diagram and explain afterwards. This covers, but is not limited to:
 
-- 技术架构、系统架构、前后端架构、模块架构
-- 数据库 / API / 服务 / 部署架构
-- 产品能力架构、信息架构、用户流程架构
-- 代码仓库结构、重构架构、PR / Code Review 中的架构问题
+- Technical, system, frontend/backend, and module architecture
+- Database, API, service, and deployment architecture
+- Product capability architecture, information architecture, user flow architecture
+- Repository structure, refactoring architecture, architectural findings in a PR or code review
 
-推荐格式：
+Recommended format:
 
 ```text
 [User / Client]
@@ -290,21 +307,21 @@ quality_gates:
 [State / Cache]     [External Services]
 ```
 
-ASCII 图之后再说明：
+After the diagram, explain:
 
-1. 主要模块和职责
-2. 数据 / 请求流向
-3. 关键边界和依赖
-4. 风险点与后续实现建议
+1. The main modules and their responsibilities
+2. Data and request flow
+3. Key boundaries and dependencies
+4. Risks and suggested next implementation steps
 
-如果信息不足，也要先给“基于当前信息的假设架构图”，并标注未知项。
+When information is insufficient, still lead with an assumed architecture diagram based on what is known, and mark the unknowns.
 
 
-## v3.3 新增平面设计路由
+## v3.3 added graphic design routes
 
-- `graphic-designer`：本地路由别名。
-- 优先外部 Skill：`canvas-design`（海报/静态视觉/PNG/PDF）、`ckmbanner-design`（社媒图/Banner/广告/印刷横幅）、`baoyu-infographic`（信息图/视觉摘要/高密度信息大图）。
-- 触发词：平面设计、海报、宣传图、主视觉、KV、Banner、社媒图、广告图、封面图、信息图、展会物料、印刷物料。
+- `graphic-designer`: local routing alias.
+- Preferred external skills: `canvas-design` (posters, static art, PNG, PDF), `ckmbanner-design` (social images, banners, ads, print banners), `baoyu-infographic` (infographics, visual summaries, dense information graphics).
+- Trigger keywords: graphic design, poster, promotional image, key visual, KV, banner, social image, ad creative, cover art, infographic, trade show material, print collateral.
 
 
 ## v3.4 Brand / UI Design Addition

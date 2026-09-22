@@ -51,7 +51,7 @@ agent_skill_os_complete_project_v4/
 ├── docs/
 │   ├── PROJECT_AGENT_ROUTER.md
 │   ├── AI_Agent_Skill_Manifest.md
-│   ├── AI_Agent_技能包路由与使用清单.md
+│   ├── AI_Agent_Skill_Manifest_v1_2_legacy.md
 │   ├── CHATGPT_PROJECT_INSTRUCTIONS.md
 │   ├── LOOP_ENGINEERING.md
 │   ├── MIGRATION_v3_6_to_v4.md
