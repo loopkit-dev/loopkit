@@ -1,8 +1,15 @@
-# LoopKit v4 — Complete Project
+# LoopKit
 
-LoopKit v4 is a SkillsMP-first agent orchestration project with an optional bounded Loop Runtime.
+**Agents are good at doing the work once. LoopKit is about what happens next.**
 
-The routing layer answers **which Skill or workflow should execute**. The Loop Runtime answers **what happens after execution**: pass, retry, backtrack, pause for human approval, fail, or complete.
+Most agent setups stop at capability selection: pick the right skill, run it, hand back the output. LoopKit adds the layer after that — the one that looks at what came back, decides whether it is actually good enough, and picks the next move from a fixed set: `pass`, `retry`, `backtrack`, `human_gate`, `fail`, `complete`.
+
+Two layers, deliberately kept apart:
+
+- The **router** answers *which Skill or workflow should execute*. It reads intent, prefers a mature upstream SkillsMP skill when one is installed, and falls back to a local alias when it is not.
+- The **Loop Runtime** answers *what happens after execution*. It requires evidence before a stage advances, bounds how many times a loop may retry or backtrack, versions every artifact instead of overwriting it, and stops for a human on decisions a machine should not make alone.
+
+A router that grades its own homework is the failure mode this separation exists to prevent.
 
 ## Architecture
 
@@ -29,6 +36,22 @@ The routing layer answers **which Skill or workflow should execute**. The Loop R
 [Versioned Artifacts + Handoff]
 ```
 
+## What is actually in the box
+
+LoopKit ships specifications, not a running service. Everything here is Markdown and YAML that an agent host reads:
+
+| Directory | What it holds |
+|---|---|
+| `registry/` | The skill registry: routing rules, trigger keywords, and the mapping from local aliases to upstream SkillsMP packages |
+| `docs/` | The router, the skill manifest, the Loop Runtime design notes, and the ChatGPT project instructions |
+| `runtime/` | The control plane: run-state, stage-contract, artifact and evaluation-result schemas; retry, budget and Human Gate policies; four evaluator profiles |
+| `workflows/` | Six stage plans, of which `build_and_review` is the first loop-enabled pilot |
+| `skills-source/` | The one Skill this project owns, `loop-engineering`, plus its reference files |
+| `dist/` | The same content arranged for upload to a ChatGPT project |
+| `scripts/` | `validate_project.py`, which enforces the contracts above |
+
+The `loop-engineering` Skill is the control plane expressed as a Skill. It does not replace `product-manager`, `ui-designer`, `fullstack-developer`, or `code-review` — it decides what happens after one of them runs.
+
 ## Core principles
 
 1. Prefer mature external SkillsMP skills when installed.
@@ -39,15 +62,18 @@ The routing layer answers **which Skill or workflow should execute**. The Loop R
 6. Use Human Gates for destructive, production, permission-sensitive, scope-changing, or subjective decisions.
 7. Track artifact versions instead of silently overwriting accepted outputs.
 8. Preserve the ASCII-first rule for architecture outputs.
-9. Do not claim persistent/background autonomy unless the host runtime actually provides it.
+9. Do not claim persistent or background autonomy unless the host runtime actually provides it.
 
 ## Project layout
 
 ```text
-loopkit_complete_project_v4/
+loopkit/
 ├── README.md
+├── LICENSE
+├── VERSION
 ├── CHANGELOG_v3_6.md
 ├── CHANGELOG_v4_0.md
+├── CHANGELOG_v4_1.md
 ├── docs/
 │   ├── PROJECT_AGENT_ROUTER.md
 │   ├── AI_Agent_Skill_Manifest.md
@@ -64,6 +90,7 @@ loopkit_complete_project_v4/
 │   ├── internet-product-development.md
 │   ├── website-from-idea-to-code.md
 │   ├── design-to-figma.md
+│   ├── prd-to-development.md
 │   ├── build-and-review.md
 │   └── launch-readiness.md
 ├── runtime/
@@ -79,6 +106,8 @@ loopkit_complete_project_v4/
 │       └── skill.zip
 ├── uploadable-skills/
 │   └── loop-engineering-skill.zip
+├── scripts/
+│   └── validate_project.py
 ├── validation/
 └── dist/
     ├── 01_CHATGPT_PROJECT_INSTRUCTIONS_COPY/
@@ -87,6 +116,8 @@ loopkit_complete_project_v4/
 ```
 
 ## Canonical pipeline
+
+The router's default stage order, external skill first and local alias as fallback:
 
 ```text
 deep-research
@@ -102,25 +133,35 @@ deep-research
 → code-review-excellence + coding-standards / code-review
 ```
 
-Loop Runtime is not another domain stage. It wraps loop-enabled workflows as a control plane.
+The Loop Runtime is not another stage in this list. It wraps a loop-enabled workflow as a control plane around whichever stages it contains.
 
-## v4 rollout status
+## Rollout status
 
-- v4-A: Runtime schemas + policies — included.
-- v4-B: `build_and_review` loop pilot — included.
-- v4-C: migration of the remaining quality gates — planned; legacy workflow behavior remains preserved unless explicitly loop-enabled.
-- v4-D: persistent state / external runtime / observability implementation — not claimed by this package.
+Loop enablement is opt-in. A workflow without `loop_enabled: true` keeps its existing sequential behaviour.
+
+- **v4-A** — runtime schemas, policies, and evaluator profiles. Shipped.
+- **v4-B** — `build_and_review` as the first loop-enabled pilot. Shipped.
+- **v4-C** — migrating the remaining quality gates. Planned; see `docs/MIGRATION_v3_6_to_v4.md` for the candidate order.
+- **v4-D** — durable state, an external runtime, and observability. Not implemented here, and not claimed.
 
 ## ChatGPT installation
 
-1. Open `dist/01_CHATGPT_PROJECT_INSTRUCTIONS_COPY/PROJECT_INSTRUCTIONS.md` and copy its contents into the ChatGPT Project Instructions field.
+1. Copy `dist/01_CHATGPT_PROJECT_INSTRUCTIONS_COPY/PROJECT_INSTRUCTIONS.md` into the ChatGPT Project Instructions field.
 2. Upload the files in `dist/02_PROJECT_SOURCES_UPLOAD/` to Project Sources.
-3. Upload each zip in `dist/03_CHATGPT_SKILLS_UPLOAD/` to the ChatGPT Skills library when desired.
-4. Install upstream SkillsMP skills separately when exact third-party behavior is required; this project intentionally does not republish their full SKILL.md contents.
+3. Upload each zip in `dist/03_CHATGPT_SKILLS_UPLOAD/` to the ChatGPT Skills library.
+4. Install upstream SkillsMP skills separately when exact third-party behaviour is required. LoopKit indexes those skills and routes to them; it does not republish their SKILL.md contents.
+
+## Validating a change
+
+```bash
+python3 scripts/validate_project.py
+```
+
+This checks that required files exist, that every YAML parses, that each shipped skill zip carries `SKILL.md` and `agents/openai.yaml` and has not drifted from `skills-source/`, that every evaluator profile a workflow references is both registered and declared, and that registered workflows and workflow files are in bijection.
 
 ## Important boundary
 
-The included `loop-engineering` Skill defines orchestration behavior and control contracts. Continuous autonomous execution, crash recovery, scheduled workers, distributed execution, and durable state require a real host runtime such as CI, a worker service, or an agent harness.
+LoopKit defines orchestration behaviour and control contracts. It does not provide them. Continuous autonomous execution, crash recovery, scheduled workers, distributed execution, and durable state all require a real host — CI, a worker service, or an agent harness — that implements this specification. A Skill or a Markdown workflow cannot guarantee any of them on its own, and nothing here should claim otherwise.
 
 ## License
 
