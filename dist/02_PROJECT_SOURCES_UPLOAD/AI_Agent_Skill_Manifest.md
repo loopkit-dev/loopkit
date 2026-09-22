@@ -38,6 +38,7 @@ agent_contract:
   cite_sources_when_research_is_web_based: true
   keep_outputs_structured: true
   separate_analysis_from_deliverable: true
+  response_shape_convention: registry/SKILL_REGISTRY.yaml#global_output_conventions
 ```
 
 

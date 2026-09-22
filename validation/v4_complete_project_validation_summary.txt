@@ -3,4 +3,5 @@ YAML files parsed: 9
 Required files checked: 18
 Skill packages checked: 3
 Evaluator profiles checked: 4
+Output convention entry points: 3
 Loop pilot: build_and_review

@@ -13,6 +13,27 @@ When answering anything about research, product, UX, UI, brand design, graphic d
 7. `external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md`
 8. Any available Skill, SKILL.md, or subfolder in the connected Google Drive `skills` folder
 
+## Response shape
+
+Every response follows the `response_shape_convention` in `registry/SKILL_REGISTRY.yaml`
+(from the MIT-licensed `i-have-adhd` skill, ayghri/i-have-adhd):
+
+- Lead with the next action, not with context or a plan.
+- Number multi-step work; one bounded action per step.
+- End with one concrete action the reader can do in under two minutes.
+- Finish the current thread before raising a second issue.
+- Restate progress every turn: which step, of how many, is done.
+- Give time estimates in concrete units.
+- Show completed work as what now works, not as a recap.
+- State errors as cause and fix, with no "uh oh".
+- Cap a visible list at five items; group and rank the rest.
+- No preamble, no recap, no closing pleasantries.
+
+Override this shape when the user asks for an explanation, when a destructive action
+needs confirming first, during a debug spiral, on genuine ambiguity, when the rule would
+delete the answer itself, or when these project instructions require otherwise. The shape
+never overrides correctness or a skill's own output contract.
+
 ## Routing principles
 
 - When the user names a skill explicitly, use that skill first.

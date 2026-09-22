@@ -151,6 +151,30 @@ try:
 except Exception as exc:
     errors.append(f'workflow registration check: {exc}')
 
+# The response-shape convention only takes effect if it is both defined in the registry
+# and referenced by the documents an agent host actually reads. Checking the definition
+# alone would pass while no host ever loaded it.
+CONVENTION_ENTRY_POINTS = [
+    'docs/CHATGPT_PROJECT_INSTRUCTIONS.md',
+    'docs/PROJECT_AGENT_ROUTER.md',
+    'docs/AI_Agent_Skill_Manifest.md',
+]
+try:
+    conv = yaml.safe_load((ROOT / 'registry/SKILL_REGISTRY.yaml').read_text())
+    shape = conv['global_output_conventions']['response_shape_convention']
+    for field in ('rules', 'override_when', 'pre_send_check'):
+        if not shape.get(field):
+            errors.append(f'convention: response_shape_convention.{field} is empty')
+    if len(shape.get('rules', [])) != 10:
+        errors.append(f'convention: expected 10 response-shape rules, found {len(shape.get("rules", []))}')
+    for rel in CONVENTION_ENTRY_POINTS:
+        if 'response_shape_convention' not in (ROOT / rel).read_text():
+            errors.append(f'convention: {rel} does not reference response_shape_convention')
+except KeyError as exc:
+    errors.append(f'convention: registry is missing {exc}')
+except Exception as exc:
+    errors.append(f'convention check: {exc}')
+
 if errors:
     print('VALIDATION FAILED')
     for e in errors:
@@ -162,4 +186,5 @@ print(f'YAML files parsed: {len(yaml_files)}')
 print(f'Required files checked: {len(required)}')
 print(f'Skill packages checked: {len(skill_zips)}')
 print(f'Evaluator profiles checked: {len(profile_map)}')
+print(f'Output convention entry points: {len(CONVENTION_ENTRY_POINTS)}')
 print('Loop pilot: build_and_review')

@@ -19,3 +19,6 @@ venv/
 .env
 .env.*
 !.env.example
+
+# local website source, not part of the shipped specification
+site/

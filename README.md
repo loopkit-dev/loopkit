@@ -42,7 +42,7 @@ LoopKit ships specifications, not a running service. Everything here is Markdown
 
 | Directory | What it holds |
 |---|---|
-| `registry/` | The skill registry: routing rules, trigger keywords, and the mapping from local aliases to upstream SkillsMP packages |
+| `registry/` | The skill registry: routing rules, trigger keywords, global output conventions, and the mapping from local aliases to upstream SkillsMP packages |
 | `docs/` | The router, the skill manifest, the Loop Runtime design notes, and the ChatGPT project instructions |
 | `runtime/` | The control plane: run-state, stage-contract, artifact and evaluation-result schemas; retry, budget and Human Gate policies; four evaluator profiles |
 | `workflows/` | Six stage plans, of which `build_and_review` is the first loop-enabled pilot |
@@ -63,6 +63,7 @@ The `loop-engineering` Skill is the control plane expressed as a Skill. It does 
 7. Track artifact versions instead of silently overwriting accepted outputs.
 8. Preserve the ASCII-first rule for architecture outputs.
 9. Do not claim persistent or background autonomy unless the host runtime actually provides it.
+10. Shape every response with `response_shape_convention`: next action first, numbered steps, restated progress, one concrete action at the end.
 
 ## Project layout
 
@@ -162,6 +163,13 @@ This checks that required files exist, that every YAML parses, that each shipped
 ## Important boundary
 
 LoopKit defines orchestration behaviour and control contracts. It does not provide them. Continuous autonomous execution, crash recovery, scheduled workers, distributed execution, and durable state all require a real host — CI, a worker service, or an agent harness — that implements this specification. A Skill or a Markdown workflow cannot guarantee any of them on its own, and nothing here should claim otherwise.
+
+## Credits
+
+The `response_shape_convention` mirrors the [i-have-adhd](https://github.com/ayghri/i-have-adhd)
+skill by ayghri, MIT licensed. LoopKit encodes its rules as a global output convention rather
+than republishing the upstream SKILL.md; install the upstream package when exact upstream
+behaviour is required.
 
 ## License
 
