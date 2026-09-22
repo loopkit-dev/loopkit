@@ -8,14 +8,13 @@ npx skills add loopkit-dev/loopkit
 
 Or hand it to your agent in one line:
 
-> Install the LoopKit skill from https://github.com/loopkit-dev/loopkit by running
-> `npx skills add loopkit-dev/loopkit`, then tell me which skills it added.
-
-Installing once covers every agent on the machine: the CLI writes the Skill to
-`.agents/skills/` and links it into each agent's own directory.
+> Run `npx skills add loopkit-dev/loopkit`, then tell me which skills it added.
 
 <details>
 <summary>What you get, and what you don't</summary>
+
+Installing once covers every agent on the machine: the CLI writes the Skill to
+`.agents/skills/` and links it into each agent's own directory.
 
 You get `loop-engineering`, the control plane expressed as a Skill: the six decisions, the
 retry and backtrack rules, and the evaluation contract. Your agent can then run a bounded loop
