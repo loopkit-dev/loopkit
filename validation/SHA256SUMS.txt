@@ -57,7 +57,7 @@ c67e7cdb083e051251b32bc459af3e4cb9be8d92e36e9048ac52bfa53efbe7ac  ./runtime/sche
 fb3e97ea7aeb9baa2aabeaabdb98ed6111535a1ef295270caae3d2fea6421c3c  ./runtime/schemas/run-state.yaml
 79bba3e51117780dc1cf677467322af5cdf2cb16b51d5030a5d17e3a010dc361  ./runtime/schemas/stage-contract.yaml
 62965c0612caaa7328b9c2c280645bc3c4dff5b4aa81e3fdf6dfba4b28ec25a5  ./runtime/templates/loop-workflow.yaml
-8b76d73398c0dd7c021a27ec921fc563caf8fd84cb878ea35d9d681d9d172393  ./scripts/validate_project.py
+be7668ecd1f12fe461f0ce44a2a9c2b3dccde5546dd6d9b0481428520089dcca  ./scripts/validate_project.py
 aa6103e509ba9c570194e2b6ae00f33cad141638da652ff183b1bc835d34f73f  ./skills-source/README.md
 ac96759ba397212db8cc17afcf3bd7acfca0dc15c1e21d30711a828661bc3614  ./skills-source/loop-engineering/SKILL.md
 67f448a471576dc6c9b2ed45e8b46ed7f4e11e6a9d59a1f297147002fa7f2b9c  ./skills-source/loop-engineering/agents/openai.yaml

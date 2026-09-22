@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 from pathlib import Path
+import hashlib
 import sys
 import yaml
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -54,6 +56,60 @@ for token in ['pass', 'retry', 'backtrack', 'human_gate', 'complete']:
     if token not in workflow_text:
         errors.append(f'build-and-review missing transition token: {token}')
 
+# Every Skill package this repo ships must carry SKILL.md and agents/openai.yaml.
+# agents/openai.yaml supplies the display name and short description that the
+# ChatGPT Skills library reads on upload; nothing inside the repo imports it, so
+# without this check it looks like a dead file. The v3.5/v3.6 zip validation
+# summaries in validation/ used the same two-file criterion.
+SKILL_PACKAGE_REQUIRED = ('SKILL.md', 'agents/openai.yaml')
+
+skill_zips = sorted(
+    list((ROOT / 'ready-skills').glob('*/skill.zip'))
+    + list((ROOT / 'uploadable-skills').glob('*.zip'))
+    + list((ROOT / 'dist/03_CHATGPT_SKILLS_UPLOAD').glob('*.zip'))
+)
+
+digests = {}
+for p in skill_zips:
+    rel = p.relative_to(ROOT)
+    try:
+        with zipfile.ZipFile(p) as zf:
+            names = [n for n in zf.namelist() if not n.endswith('/')]
+            roots = {n.split('/', 1)[0] for n in names}
+            if len(roots) != 1:
+                errors.append(f'skill zip: {rel}: expected one top-level folder, found {sorted(roots)}')
+                continue
+            root = roots.pop()
+            members = {n[len(root) + 1:] for n in names}
+
+            for req in SKILL_PACKAGE_REQUIRED:
+                if req not in members:
+                    errors.append(f'skill zip: {rel}: missing {req}')
+
+            # The zip must not drift from its source tree.
+            src = ROOT / 'skills-source' / root
+            if src.is_dir():
+                on_disk = {
+                    str(f.relative_to(src))
+                    for f in src.rglob('*')
+                    if f.is_file() and f.name != '.DS_Store'
+                }
+                for m in sorted(members - on_disk):
+                    errors.append(f'skill zip: {rel}: {m} is not in skills-source/{root}/')
+                for m in sorted(on_disk - members):
+                    errors.append(f'skill zip: {rel}: does not include skills-source/{root}/{m}')
+                for m in sorted(members & on_disk):
+                    if zf.read(f'{root}/{m}') != (src / m).read_bytes():
+                        errors.append(f'skill zip: {rel}: {m} differs from skills-source/{root}/{m}')
+
+            digests.setdefault(root, {})[str(rel)] = hashlib.sha256(p.read_bytes()).hexdigest()
+    except Exception as exc:
+        errors.append(f'skill zip: {rel}: {exc}')
+
+for root, copies in sorted(digests.items()):
+    if len(set(copies.values())) > 1:
+        errors.append(f'skill zip: distributed copies of {root} differ: {sorted(copies)}')
+
 if errors:
     print('VALIDATION FAILED')
     for e in errors:
@@ -63,4 +119,5 @@ if errors:
 print('VALIDATION PASSED')
 print(f'YAML files parsed: {len(yaml_files)}')
 print(f'Required files checked: {len(required)}')
+print(f'Skill packages checked: {len(skill_zips)}')
 print('Loop pilot: build_and_review')
