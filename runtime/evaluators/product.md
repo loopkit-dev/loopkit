@@ -2,7 +2,9 @@
 
 Use for product-management stages.
 
-## Required checks
+## Profile: product
+
+### Required checks
 
 - Target user is explicit.
 - Problem or job-to-be-done is explicit.
@@ -13,7 +15,7 @@ Use for product-management stages.
 - Constraints and invariants are captured.
 - Open decisions are marked unresolved rather than invented.
 
-## Decision guidance
+### Decision guidance
 
 - `pass`: all blocking checks pass.
 - `retry`: missing clarity can be repaired within product work without changing approved scope.

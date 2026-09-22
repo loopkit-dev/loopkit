@@ -927,10 +927,13 @@ loop_runtime:
     retry: runtime/policies/retry-policy.yaml
     budget: runtime/policies/budget-policy.yaml
     human_gates: runtime/policies/human-gates.yaml
+  # Keys are evaluator profile names as workflows reference them in `evaluator.profile`,
+  # not file stems. runtime/evaluators/engineering.md declares two profiles.
   evaluator_profiles:
     product: runtime/evaluators/product.md
     design: runtime/evaluators/design.md
-    engineering: runtime/evaluators/engineering.md
+    engineering-build: runtime/evaluators/engineering.md
+    code-review: runtime/evaluators/engineering.md
   invariants:
   - evaluation_before_transition
   - retry_requires_failure_evidence

@@ -236,6 +236,8 @@ routing_rules:
 
 ## 4. Default orchestration workflows
 
+4.1 mirrors the registered `internet_product_development` workflow. 4.2 to 4.4 are routing shortcuts documented here only: they have no file under `workflows/` and no entry in `registry/SKILL_REGISTRY.yaml#workflows`. Use them as stage orders, not as workflows a runtime can load.
+
 ### 4.1 Full internet product / marketing site / platform project
 
 ```yaml

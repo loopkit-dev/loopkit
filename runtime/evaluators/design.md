@@ -2,7 +2,9 @@
 
 Use for UX, UI, brand, design-system, and Figma-ready stages.
 
-## Required checks
+## Profile: design
+
+### Required checks
 
 - User goal and primary flow remain clear.
 - Information hierarchy is explicit.
@@ -13,7 +15,7 @@ Use for UX, UI, brand, design-system, and Figma-ready stages.
 - Brand rules and content hierarchy do not conflict.
 - Handoff output is implementation-ready for the next stage.
 
-## Decision guidance
+### Decision guidance
 
 - `pass`: no blocking UX/UI/accessibility inconsistency remains.
 - `retry`: visual or interaction quality can be repaired within the same stage.
