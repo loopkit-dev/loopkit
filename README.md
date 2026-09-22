@@ -10,23 +10,6 @@ Or hand it to your agent in one line:
 
 > Run `npx skills add loopkit-dev/loopkit`, then tell me which skills it added.
 
-<details>
-<summary>What you get, and what you don't</summary>
-
-Installing once covers every agent on the machine: the CLI writes the Skill to
-`.agents/skills/` and links it into each agent's own directory.
-
-You get `loop-engineering`, the control plane expressed as a Skill: the six decisions, the
-retry and backtrack rules, and the evaluation contract. Your agent can then run a bounded loop
-over whatever skills that project already has.
-
-You do not get this repository's routing tables. When a project also needs LoopKit's registry,
-workflows and runtime schemas, copy `registry/`, `workflows/` and `runtime/` into it and point
-that project's `CLAUDE.md` or project instructions at them — the Skill reads whatever workflow
-definitions it is handed.
-
-</details>
-
 Most agent setups stop at capability selection: pick the right skill, run it, hand back the output. LoopKit adds the layer after that — the one that looks at what came back, decides whether it is actually good enough, and picks the next move from a fixed set: `pass`, `retry`, `backtrack`, `human_gate`, `fail`, `complete`.
 
 Two layers, deliberately kept apart:
@@ -35,6 +18,47 @@ Two layers, deliberately kept apart:
 - The **Loop Runtime** answers *what happens after execution*. It requires evidence before a stage advances, bounds how many times a loop may retry or backtrack, versions every artifact instead of overwriting it, and stops for a human on decisions a machine should not make alone.
 
 A router that grades its own homework is the failure mode this separation exists to prevent.
+
+## First run
+
+Installing gives your agent the `loop-engineering` Skill. Put it to work by naming a goal and
+asking for a bounded loop:
+
+> Use loop-engineering to implement rate limiting on the `/api/search` endpoint, then review it.
+> Run the tests each attempt, cap it at three, and stop and ask me before touching anything in
+> production.
+
+The agent runs the `build_and_review` shape: implement, evaluate against real test output,
+then review. Each stage ends in one decision, and you see which one and why.
+
+```text
+implementation  attempt 1  →  retry       2 tests failing, strategy changed
+implementation  attempt 2  →  pass        lint, typecheck, tests, build all green
+review          attempt 1  →  backtrack   unbounded window in the limiter → implementation
+implementation  attempt 3  →  pass
+review          attempt 2  →  pass        no blocking findings
+                            →  complete
+```
+
+Three things that will not happen: a retry that repeats the same failed strategy, a fourth
+attempt after the budget is spent, and a claim that the tests passed when they were never run.
+
+<details>
+<summary>What the Skill carries, and what it doesn't</summary>
+
+Installing once covers every agent on the machine: the CLI writes the Skill to
+`.agents/skills/` and links it into each agent's own directory.
+
+The Skill carries the control logic — the six decisions, the retry and backtrack rules, and
+the evaluation contract — so your agent can run a bounded loop over whatever skills that
+project already has.
+
+It does not carry this repository's routing tables. When a project also needs LoopKit's
+registry, workflows and runtime schemas, copy `registry/`, `workflows/` and `runtime/` into it
+and point that project's `CLAUDE.md` or project instructions at them; the Skill reads whatever
+workflow definitions it is handed.
+
+</details>
 
 ## Architecture
 
@@ -75,20 +99,32 @@ LoopKit ships specifications, not a running service. Everything here is Markdown
 | `dist/` | The same content arranged for upload to a ChatGPT project |
 | `scripts/` | `validate_project.py`, which enforces the contracts above |
 
-The `loop-engineering` Skill is the control plane expressed as a Skill. It does not replace `product-manager`, `ui-designer`, `fullstack-developer`, or `code-review` — it decides what happens after one of them runs.
+`loop-engineering` does not replace `product-manager`, `ui-designer`, `fullstack-developer` or `code-review`. It decides what happens after one of them runs.
 
 ## Core principles
+
+**Routing**
 
 1. Prefer mature external SkillsMP skills when installed.
 2. Keep local project skills as routing aliases, project context, and fallbacks.
 3. Keep capability selection separate from runtime control.
+
+**Control**
+
 4. Require evidence before transitions in loop-enabled workflows.
 5. Bound retries, backtracks, transitions, and risky actions.
 6. Use Human Gates for destructive, production, permission-sensitive, scope-changing, or subjective decisions.
 7. Track artifact versions instead of silently overwriting accepted outputs.
-8. Preserve the ASCII-first rule for architecture outputs.
-9. Do not claim persistent or background autonomy unless the host runtime actually provides it.
-10. Shape every response with `response_shape_convention`: next action first, numbered steps, restated progress, one concrete action at the end.
+
+**Honesty**
+
+8. Do not claim persistent or background autonomy unless the host runtime actually provides it.
+9. Never report a check as passing unless it actually ran.
+
+**Output**
+
+10. Lead with an ASCII diagram for any architecture output.
+11. Shape every response with `response_shape_convention`: next action first, numbered steps, restated progress, one concrete action at the end.
 
 ## Project layout
 
