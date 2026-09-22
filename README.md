@@ -46,7 +46,7 @@ LoopKit ships specifications, not a running service. Everything here is Markdown
 | `docs/` | The router, the skill manifest, the Loop Runtime design notes, and the ChatGPT project instructions |
 | `runtime/` | The control plane: run-state, stage-contract, artifact and evaluation-result schemas; retry, budget and Human Gate policies; four evaluator profiles |
 | `workflows/` | Six stage plans, of which `build_and_review` is the first loop-enabled pilot |
-| `skills-source/` | The one Skill this project owns, `loop-engineering`, plus its reference files |
+| `skills/` | `loop-engineering`, the control plane expressed as a Skill — and the `npx skills add` entry point |
 | `dist/` | The same content arranged for upload to a ChatGPT project |
 | `scripts/` | `validate_project.py`, which enforces the contracts above |
 
@@ -100,7 +100,7 @@ loopkit/
 │   ├── policies/
 │   ├── evaluators/
 │   └── templates/
-├── skills-source/
+├── skills/
 │   └── loop-engineering/
 ├── ready-skills/
 │   └── loop-engineering/
@@ -145,6 +145,23 @@ Loop enablement is opt-in. A workflow without `loop_enabled: true` keeps its exi
 - **v4-C** — migrating the remaining quality gates. Planned; see `docs/MIGRATION_v3_6_to_v4.md` for the candidate order.
 - **v4-D** — durable state, an external runtime, and observability. Not implemented here, and not claimed.
 
+## Install into another project
+
+LoopKit is a Skill collection. Install it wherever your agent reads Skills from:
+
+```bash
+npx skills add UIxiaocainiao/loopkit
+```
+
+That installs `loop-engineering`, the control plane expressed as a Skill: the six decisions,
+the retry and backtrack rules, and the evaluation contract. Your agent can then run a bounded
+loop over whatever skills that project already has.
+
+The Skill carries the control logic, not this repository's routing tables. When a project also
+needs LoopKit's registry, workflows and runtime schemas, copy `registry/`, `workflows/` and
+`runtime/` into it and point that project's `CLAUDE.md` or project instructions at them — the
+Skill reads whatever workflow definitions it is handed.
+
 ## ChatGPT installation
 
 1. Copy `dist/01_CHATGPT_PROJECT_INSTRUCTIONS_COPY/PROJECT_INSTRUCTIONS.md` into the ChatGPT Project Instructions field.
@@ -158,7 +175,7 @@ Loop enablement is opt-in. A workflow without `loop_enabled: true` keeps its exi
 python3 scripts/validate_project.py
 ```
 
-This checks that required files exist, that every YAML parses, that each shipped skill zip carries `SKILL.md` and `agents/openai.yaml` and has not drifted from `skills-source/`, that every evaluator profile a workflow references is both registered and declared, and that registered workflows and workflow files are in bijection.
+This checks that required files exist, that every YAML parses, that each shipped skill zip carries `SKILL.md` and `agents/openai.yaml` and has not drifted from `skills/`, that every evaluator profile a workflow references is both registered and declared, and that registered workflows and workflow files are in bijection.
 
 ## Important boundary
 

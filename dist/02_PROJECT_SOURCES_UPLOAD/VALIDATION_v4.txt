@@ -4,4 +4,5 @@ Required files checked: 18
 Skill packages checked: 3
 Evaluator profiles checked: 4
 Output convention entry points: 3
+Installable skills: 1
 Loop pilot: build_and_review

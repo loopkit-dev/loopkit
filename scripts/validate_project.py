@@ -25,7 +25,7 @@ required = [
     'runtime/policies/human-gates.yaml',
     'runtime/templates/loop-workflow.yaml',
     'workflows/build-and-review.md',
-    'skills-source/loop-engineering/SKILL.md',
+    'skills/loop-engineering/SKILL.md',
     'uploadable-skills/loop-engineering-skill.zip',
 ]
 
@@ -88,7 +88,7 @@ for p in skill_zips:
                     errors.append(f'skill zip: {rel}: missing {req}')
 
             # The zip must not drift from its source tree.
-            src = ROOT / 'skills-source' / root
+            src = ROOT / 'skills' / root
             if src.is_dir():
                 on_disk = {
                     str(f.relative_to(src))
@@ -96,12 +96,12 @@ for p in skill_zips:
                     if f.is_file() and f.name != '.DS_Store'
                 }
                 for m in sorted(members - on_disk):
-                    errors.append(f'skill zip: {rel}: {m} is not in skills-source/{root}/')
+                    errors.append(f'skill zip: {rel}: {m} is not in skills/{root}/')
                 for m in sorted(on_disk - members):
-                    errors.append(f'skill zip: {rel}: does not include skills-source/{root}/{m}')
+                    errors.append(f'skill zip: {rel}: does not include skills/{root}/{m}')
                 for m in sorted(members & on_disk):
                     if zf.read(f'{root}/{m}') != (src / m).read_bytes():
-                        errors.append(f'skill zip: {rel}: {m} differs from skills-source/{root}/{m}')
+                        errors.append(f'skill zip: {rel}: {m} differs from skills/{root}/{m}')
 
             digests.setdefault(root, {})[str(rel)] = hashlib.sha256(p.read_bytes()).hexdigest()
     except Exception as exc:
@@ -175,6 +175,17 @@ except KeyError as exc:
 except Exception as exc:
     errors.append(f'convention check: {exc}')
 
+# `npx skills add <owner>/<repo>` resolves skills/<name>/SKILL.md, so the install entry
+# point breaks silently if a Skill is ever moved back out of skills/ or shipped without
+# its manifest. Every Skill directory here must be installable.
+skill_dirs = sorted(d for d in (ROOT / 'skills').iterdir() if d.is_dir())
+if not skill_dirs:
+    errors.append('install: skills/ contains no Skill directory, so npx skills add resolves nothing')
+for d in skill_dirs:
+    for req in SKILL_PACKAGE_REQUIRED:
+        if not (d / req).exists():
+            errors.append(f'install: skills/{d.name}/ is missing {req}')
+
 if errors:
     print('VALIDATION FAILED')
     for e in errors:
@@ -187,4 +198,5 @@ print(f'Required files checked: {len(required)}')
 print(f'Skill packages checked: {len(skill_zips)}')
 print(f'Evaluator profiles checked: {len(profile_map)}')
 print(f'Output convention entry points: {len(CONVENTION_ENTRY_POINTS)}')
+print(f'Installable skills: {len(skill_dirs)}')
 print('Loop pilot: build_and_review')
