@@ -171,6 +171,17 @@ skill by ayghri, MIT licensed. LoopKit encodes its rules as a global output conv
 than republishing the upstream SKILL.md; install the upstream package when exact upstream
 behaviour is required.
 
+If you also run that skill in your own editor, note that the two are independent and neither
+one configures the other:
+
+| | Your editor | LoopKit |
+|---|---|---|
+| Lives in | your agent client's own settings, such as a Claude Code hook | `registry/SKILL_REGISTRY.yaml` |
+| Shapes | how your client replies to you, across every project | how an agent replies when it is running LoopKit |
+| Read by | the client itself | ChatGPT or whichever agent host loads this project |
+
+Removing one leaves the other in force. Keep both if you want the same shape on both sides.
+
 ## License
 
 [MIT](LICENSE)
