@@ -5,32 +5,25 @@ language: zh-CN
 project: 彭绍祖
 purpose: 让 AI Agent 在本项目内稳定选择、组合和调用技能来源，优先使用 SkillsMP 现有热门技能
 primary_manifest: AI_Agent_Skill_Manifest.md
-skill_sources:
-  - deep-research.zip
-  - product-manager.zip
-  - ux-designer.zip
-  - sketch.zip
-  - ui-designer.zip
-  - brand-designer.zip
-  - graphic-designer.zip
-  - design-md.zip
-  - figma-generate-design.zip
-  - fullstack-developer.zip
-  - code-review.zip
-  - loop-engineering-skill.zip
-normalized_skill_packages:
-  - ready-skills/deep-research/skill.zip
-  - ready-skills/product-manager/skill.zip
-  - ready-skills/ux-designer/skill.zip
-  - ready-skills/sketch/skill.zip
-  - ready-skills/ui-designer/skill.zip
-  - ready-skills/brand-designer/skill.zip
-  - ready-skills/graphic-designer/skill.zip
-  - ready-skills/design-md/skill.zip
-  - ready-skills/figma-generate-design/skill.zip
-  - ready-skills/fullstack-developer/skill.zip
-  - ready-skills/code-review/skill.zip
+router_aliases:
+  # 仅为路由别名，本身不是可上传的 Skill 包；定义见 registry/SKILL_REGISTRY.yaml#skills
+  - deep-research
+  - product-manager
+  - ux-designer
+  - sketch
+  - ui-designer
+  - brand-designer
+  - graphic-designer
+  - design-md
+  - figma-generate-design
+  - fullstack-developer
+  - code-review
+local_skill_packages:
+  # 本仓库实际提供的 Skill 包，路径必须真实存在
   - ready-skills/loop-engineering/skill.zip
+external_skill_install:
+  # 别名对应的上游 SkillsMP 包与 `npx skills add` 命令
+  source_of_truth: registry/SKILL_REGISTRY.yaml#external_skills
 canonical_pipeline:
   - deep-research
   - product-manager
@@ -325,16 +318,16 @@ steps:
 formal_skill_upload:
   upload_individually: true
   do_not_upload_bundle_as_one_skill: true
-  each_skill_zip_path:
-    deep-research: ready-skills/deep-research/skill.zip
-    product-manager: ready-skills/product-manager/skill.zip
-    ux-designer: ready-skills/ux-designer/skill.zip
-    sketch: ready-skills/sketch/skill.zip
-    ui-designer: ready-skills/ui-designer/skill.zip
-    design-md: ready-skills/design-md/skill.zip
-    figma-generate-design: ready-skills/figma-generate-design/skill.zip
-    fullstack-developer: ready-skills/fullstack-developer/skill.zip
-    code-review: ready-skills/code-review/skill.zip
+  local_skill_zip_path:
+    loop-engineering: ready-skills/loop-engineering/skill.zip
+  external_skills:
+    install_separately: true
+    source_of_truth: registry/SKILL_REGISTRY.yaml#external_skills
+    note: >-
+      其余路由别名（deep-research / product-manager / ux-designer / sketch /
+      ui-designer / brand-designer / graphic-designer / design-md /
+      figma-generate-design / fullstack-developer / code-review）在本仓库没有
+      Skill 包，请按 registry 中的 `npx skills add ...` 安装上游 SkillsMP 技能。
 ```
 
 ## 7. 输出格式约定

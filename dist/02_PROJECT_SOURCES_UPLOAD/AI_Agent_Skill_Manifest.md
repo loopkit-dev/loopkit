@@ -136,81 +136,74 @@ canonical_pipeline:
 
 ```yaml
 skill_registry:
+  # package: external = 本仓库不提供该 Skill 包，按 registry/SKILL_REGISTRY.yaml#external_skills
+  #   的 `npx skills add ...` 安装上游 SkillsMP 技能；entrypoint 指包内路径。
+  # 本仓库唯一自带的 Skill 包：ready-skills/loop-engineering/skill.zip
   deep-research:
-    source_zip: skills-source/deep-research.zip
-    formal_package: ready-skills/deep-research/skill.zip
+    package: external
     entrypoint: deep-research/SKILL.md
     stage: discovery
     triggers: [调研, 市场分析, 竞品分析, 行业报告, 趋势, 政策, research]
     output: [research brief, evidence table, cited report]
 
   product-manager:
-    source_zip: skills-source/product-manager.zip
-    formal_package: ready-skills/product-manager/skill.zip
+    package: external
     entrypoint: product-manager/SKILL.md
     stage: product-management
     triggers: [产品经理, 产品需求, PRD, Roadmap, 用户故事, MVP, 验收标准]
     output: [PRD, MVP scope, user stories, acceptance criteria]
 
   ux-designer:
-    source_zip: skills-source/ux-designer.zip
-    formal_package: ready-skills/ux-designer/skill.zip
+    package: external
     entrypoint: ux-designer/SKILL.md
     stage: product-structure
     triggers: [UX, 用户体验, 信息架构, 用户流程, 可访问性, 页面结构]
     output: [UX audit, IA, user flow, wireframe specification]
 
   sketch:
-    source_zip: skills-source/sketch.zip
-    formal_package: ready-skills/sketch/skill.zip
+    package: external
     entrypoint: sketch/SKILL.md
     stage: visual-exploration
     triggers: [草图, sketch, 原型, 视觉方向, 多个方案, HTML mockup]
     output: [layout options, HTML sketch, visual direction comparison]
 
   ui-designer:
-    source_zip: skills-source/ui-designer.zip
-    formal_package: ready-skills/ui-designer/skill.zip
+    package: external
     entrypoint: ui-designer/SKILL.md
     stage: visual-design
     triggers: [UI, 界面设计, 视觉设计, 页面设计, 高保真, Landing Page, Dashboard]
     output: [UI design direction, visual hierarchy, component visual rules, responsive notes]
 
   graphic-designer:
-    source_zip: skills-source/graphic-designer.zip
-    formal_package: ready-skills/graphic-designer/skill.zip
+    package: external
     entrypoint: graphic-designer/SKILL.md
     stage: visual-design
     triggers: [平面设计, 海报, 宣传图, 主视觉, KV, banner, 社媒图, 广告图, 封面图, 信息图, 展会物料, 印刷物料]
     output: [graphic design brief, art direction options, composition spec, image generation prompt, export spec]
 
   design-md:
-    source_zip: skills-source/design-md.zip
-    formal_package: ready-skills/design-md/skill.zip
+    package: external
     entrypoint: design-md/SKILL.md
     stage: design-system
     triggers: [DESIGN.md, 设计规范, design token, 品牌规范, 色彩系统, 组件规范]
     output: [DESIGN.md, design tokens, component guidelines]
 
   figma-generate-design:
-    source_zip: skills-source/figma-generate-design.zip
-    formal_package: ready-skills/figma-generate-design/skill.zip
+    package: external
     entrypoint: figma-generate-design/SKILL.md
     stage: design-production
     triggers: [Figma, 设计稿, 生成设计, design handoff]
     output: [Figma-ready spec, component hierarchy, layout instruction]
 
   fullstack-developer:
-    source_zip: skills-source/fullstack-developer.zip
-    formal_package: ready-skills/fullstack-developer/skill.zip
+    package: external
     entrypoint: fullstack-developer/SKILL.md
     stage: engineering
     triggers: [开发, 实现, 前端, 后端, 数据库, API, 部署, React, Next.js]
     output: [architecture plan, code, API design, database schema, deployment plan]
 
   code-review:
-    source_zip: skills-source/code-review.zip
-    formal_package: ready-skills/code-review/skill.zip
+    package: external
     entrypoint: code-review/SKILL.md
     stage: quality-assurance
     triggers: [代码审核, code review, PR review, 检查代码, 代码质量, 安全漏洞, 性能问题]
@@ -237,7 +230,8 @@ routing_rules:
     - ux-designer
     - sketch
     - brand-designer
-  - ui-designer
+    - ui-designer
+    - graphic-designer
     - design-md
     - figma-generate-design
     - fullstack-developer
@@ -255,7 +249,7 @@ workflows:
       - ux-designer
       - sketch
       - brand-designer
-  - ui-designer
+      - ui-designer
       - graphic-designer
       - design-md
       - figma-generate-design
@@ -267,7 +261,7 @@ workflows:
       - ux-designer
       - sketch
       - brand-designer
-  - ui-designer
+      - ui-designer
       - graphic-designer
       - design-md
       - figma-generate-design
@@ -277,7 +271,7 @@ workflows:
       - product-manager
       - ux-designer
       - brand-designer
-  - ui-designer
+      - ui-designer
       - graphic-designer
       - design-md
       - fullstack-developer
