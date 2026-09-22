@@ -1,4 +1,4 @@
-schema: agent-skill-os/run-state/v1
+schema: loopkit/run-state/v2
 run:
   id: run_example_001
   workflow: build_and_review

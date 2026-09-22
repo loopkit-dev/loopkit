@@ -6,7 +6,7 @@ title: Project Skill Manifest for AI Agents (v1.2, legacy)
 version: 1.2.0
 language: en
 generated_at: 2026-05-26
-project: agentSkillOS
+project: loopkit
 scope: The 10 skill packages in the project folder plus an index of existing popular SkillsMP external skills
 primary_use: Help an AI Agent identify, invoke, combine, and hand off the project skills
 skills:
@@ -283,7 +283,7 @@ quality_gates:
 
 ## 6. formal_skill_upload
 
-Upload the whole `agent_skill_os_complete_package_v3.zip` as the project source. Formal ChatGPT Skills must be uploaded one by one from `uploadable-skills/`, using each `*-skill.zip` separately. Do not upload the complete package as a single Skill.
+Upload the whole `loopkit_complete_package_v3.zip` as the project source. Formal ChatGPT Skills must be uploaded one by one from `uploadable-skills/`, using each `*-skill.zip` separately. Do not upload the complete package as a single Skill.
 
 
 ## Architecture output convention: ASCII diagram first

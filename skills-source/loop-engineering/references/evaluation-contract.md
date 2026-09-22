@@ -10,7 +10,7 @@ Evaluate in this order when applicable:
 Return a result that conforms to `runtime/schemas/evaluation-result.yaml`:
 
 ```yaml
-schema: agent-skill-os/evaluation-result/v1
+schema: loopkit/evaluation-result/v2
 evaluation:
   id: eval_<stage>_<nnn>
   stage: implementation

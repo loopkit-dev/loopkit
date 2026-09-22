@@ -1,4 +1,4 @@
-schema: agent-skill-os/evaluation-result/v1
+schema: loopkit/evaluation-result/v2
 evaluation:
   id: eval_example_001
   stage: implementation

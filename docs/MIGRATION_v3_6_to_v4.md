@@ -1,4 +1,4 @@
-# Migration Guide — Agent Skill OS v3.6 to v4 Loop Runtime Pilot
+# Migration Guide — LoopKit v3.6 to v4 Loop Runtime Pilot
 
 ## Scope of this release
 

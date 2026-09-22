@@ -2,7 +2,7 @@
 document_type: project_agent_router
 version: 2.0.0
 language: en
-project: agentSkillOS
+project: loopkit
 purpose: Let an AI Agent reliably select, combine, and invoke skill sources inside this project, preferring existing popular SkillsMP skills
 primary_manifest: AI_Agent_Skill_Manifest.md
 router_aliases:
@@ -384,7 +384,7 @@ ui_design_enhanced:
 
 ## 9. v4 Loop Runtime routing rules
 
-Agent Skill OS v4 keeps the existing SkillsMP-first skill router and adds a runtime control layer.
+LoopKit v4 keeps the existing SkillsMP-first skill router and adds a runtime control layer.
 
 ```text
 Intent -> Workflow -> Stage -> Skill -> Execute -> Evaluate -> Decision -> Transition

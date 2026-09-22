@@ -1,4 +1,4 @@
-schema: agent-skill-os/stage-contract/v1
+schema: loopkit/stage-contract/v2
 stage:
   id: example_stage
   skill: fullstack-developer

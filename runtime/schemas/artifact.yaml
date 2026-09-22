@@ -1,4 +1,4 @@
-schema: agent-skill-os/artifact/v1
+schema: loopkit/artifact/v2
 artifact:
   id: artifact_example_v1
   type: implementation

@@ -1,6 +1,6 @@
 # SkillsMP Popular Internet Software Development Skills
 
-This package prefers existing popular SkillsMP skills instead of inventing new standalone skill manuals. The Agent Skill OS router should use these external skills when the user asks for product, UX/UI, graphic design, design systems, architecture, frontend/backend/API, or code review work.
+This package prefers existing popular SkillsMP skills instead of inventing new standalone skill manuals. The LoopKit router should use these external skills when the user asks for product, UX/UI, graphic design, design systems, architecture, frontend/backend/API, or code review work.
 
 ## Primary External Skills
 

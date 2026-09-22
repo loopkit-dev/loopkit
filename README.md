@@ -1,6 +1,6 @@
-# Agent Skill OS v4 — Complete Project
+# LoopKit v4 — Complete Project
 
-Agent Skill OS v4 is a SkillsMP-first agent orchestration project with an optional bounded Loop Runtime.
+LoopKit v4 is a SkillsMP-first agent orchestration project with an optional bounded Loop Runtime.
 
 The routing layer answers **which Skill or workflow should execute**. The Loop Runtime answers **what happens after execution**: pass, retry, backtrack, pause for human approval, fail, or complete.
 
@@ -44,7 +44,7 @@ The routing layer answers **which Skill or workflow should execute**. The Loop R
 ## Project layout
 
 ```text
-agent_skill_os_complete_project_v4/
+loopkit_complete_project_v4/
 ├── README.md
 ├── CHANGELOG_v3_6.md
 ├── CHANGELOG_v4_0.md

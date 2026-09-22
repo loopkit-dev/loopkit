@@ -19,7 +19,7 @@
 
 ## Architectural change
 
-Agent Skill OS now separates:
+LoopKit now separates:
 
 - capability selection (`registry/`),
 - workflow structure (`workflows/`),

@@ -1,4 +1,4 @@
-# How to Use Agent Skill OS v4
+# How to Use LoopKit v4
 
 ## 1. ChatGPT Project
 

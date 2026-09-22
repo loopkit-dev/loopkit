@@ -1,6 +1,6 @@
 ---
 name: loop-engineering
-description: Orchestrate bounded multi-step agent workflows with explicit state, evidence-based evaluation, retry, backtrack, human approval gates, budgets, artifact tracking, and deterministic stop conditions. Use when a task must run as a controlled loop across multiple Skills or stages, especially build-review-fix cycles, launch readiness checks, design review loops, or Agent Skill OS workflows that need pass/retry/backtrack/human_gate/fail/complete decisions.
+description: Orchestrate bounded multi-step agent workflows with explicit state, evidence-based evaluation, retry, backtrack, human approval gates, budgets, artifact tracking, and deterministic stop conditions. Use when a task must run as a controlled loop across multiple Skills or stages, especially build-review-fix cycles, launch readiness checks, design review loops, or LoopKit workflows that need pass/retry/backtrack/human_gate/fail/complete decisions.
 ---
 
 # Loop Engineering

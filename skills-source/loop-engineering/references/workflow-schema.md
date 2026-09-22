@@ -3,7 +3,7 @@
 A loop-enabled workflow declares a schema header, an entry stage, runtime policies, bounded stage policies, and explicit transitions. It conforms to `runtime/templates/loop-workflow.yaml` and each stage conforms to `runtime/schemas/stage-contract.yaml`.
 
 ```yaml
-schema: agent-skill-os/workflow/v1
+schema: loopkit/workflow/v2
 workflow:
   id: example
   loop_enabled: true

@@ -1,6 +1,6 @@
-# ChatGPT Project Instructions — Agent Skill OS v4
+# ChatGPT Project Instructions — LoopKit v4
 
-This project uses a hybrid workflow: Agent Skill OS v4 plus Google Drive Skills.
+This project uses a hybrid workflow: LoopKit v4 plus Google Drive Skills.
 
 When answering anything about research, product, UX, UI, brand design, graphic design, design systems, Figma, frontend, backend, architecture, code review, marketing sites, landing pages, SaaS, MVPs, presentations, screenshot review, visual assets, copy, or design deliverables, consult these sources first:
 

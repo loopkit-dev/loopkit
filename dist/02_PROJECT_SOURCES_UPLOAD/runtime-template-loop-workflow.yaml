@@ -1,4 +1,4 @@
-schema: agent-skill-os/workflow/v1
+schema: loopkit/workflow/v2
 workflow:
   id: example_workflow
   loop_enabled: true

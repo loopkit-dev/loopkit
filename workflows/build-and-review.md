@@ -1,6 +1,6 @@
 # Build and Review v4 — Loop Pilot
 
-This is the first loop-enabled Agent Skill OS v4 workflow. It preserves the existing SkillsMP-first engineering and review routing while adding explicit evaluation, retry, backtrack, budget, artifact, and Human Gate semantics.
+This is the first loop-enabled LoopKit v4 workflow. It preserves the existing SkillsMP-first engineering and review routing while adding explicit evaluation, retry, backtrack, budget, artifact, and Human Gate semantics.
 
 ## Architecture
 
@@ -36,7 +36,7 @@ This is the first loop-enabled Agent Skill OS v4 workflow. It preserves the exis
 ## Loop workflow contract
 
 ```yaml
-schema: agent-skill-os/workflow/v1
+schema: loopkit/workflow/v2
 workflow:
   id: build_and_review
   loop_enabled: true

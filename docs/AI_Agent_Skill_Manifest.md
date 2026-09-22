@@ -4,8 +4,8 @@ title: Project Skill Manifest for AI Agents
 version: 2.0.0
 language: en
 generated_at: 2026-09-21
-project: agentSkillOS
-scope: Agent Skill OS v4 routing layer, Loop Runtime, and an index of existing popular SkillsMP external skills
+project: loopkit
+scope: LoopKit v4 routing layer, Loop Runtime, and an index of existing popular SkillsMP external skills
 primary_use: Help an AI Agent identify, invoke, combine, and hand off the project skills
 skills:
   - deep-research
@@ -24,7 +24,7 @@ skills:
 
 # Project Skill Manifest for AI Agents
 
-This document lets an AI Agent quickly understand the Agent Skill OS v4 domain skill routing, the mapping to external SkillsMP capabilities, and the Loop Runtime. The principles: do not re-author a capability that a mature popular skill already covers; local skills act as routing aliases, fallback wrappers, and project context; `loop-engineering` is a control-layer meta skill and does not replace domain skills.
+This document lets an AI Agent quickly understand the LoopKit v4 domain skill routing, the mapping to external SkillsMP capabilities, and the Loop Runtime. The principles: do not re-author a capability that a mature popular skill already covers; local skills act as routing aliases, fallback wrappers, and project context; `loop-engineering` is a control-layer meta skill and does not replace domain skills.
 
 ## 0. Agent usage rules
 
@@ -308,7 +308,7 @@ quality_gates:
 
 ## 6. formal_skill_upload
 
-Upload the whole `agent_skill_os_complete_package_v3.zip` as the project source. Formal ChatGPT Skills must be uploaded one by one from `uploadable-skills/`, using each `*-skill.zip` separately. Do not upload the complete package as a single Skill.
+Upload the whole `loopkit_complete_package_v3.zip` as the project source. Formal ChatGPT Skills must be uploaded one by one from `uploadable-skills/`, using each `*-skill.zip` separately. Do not upload the complete package as a single Skill.
 
 
 ## Architecture output convention: ASCII diagram first
