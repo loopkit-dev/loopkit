@@ -19,12 +19,12 @@ skills:
   - figma-generate-design
   - fullstack-developer
   - code-review
-  - loop-engineering
+  - loopkit
 ---
 
 # Project Skill Manifest for AI Agents
 
-This document lets an AI Agent quickly understand the LoopKit v4 domain skill routing, the mapping to external SkillsMP capabilities, and the Loop Runtime. The principles: do not re-author a capability that a mature popular skill already covers; local skills act as routing aliases, fallback wrappers, and project context; `loop-engineering` is a control-layer meta skill and does not replace domain skills.
+This document lets an AI Agent quickly understand the LoopKit v4 domain skill routing, the mapping to external SkillsMP capabilities, and the Loop Runtime. The principles: do not re-author a capability that a mature popular skill already covers; local skills act as routing aliases, fallback wrappers, and project context; `loopkit` is a control-layer meta skill implementing the Loop Engineering methodology and does not replace domain skills.
 
 ## 0. Agent usage rules
 
@@ -74,7 +74,7 @@ preferred_external_skills:
 
 ```yaml
 loop_runtime:
-  control_skill: loop-engineering
+  control_skill: loopkit
   enabled_by_default: false
   pilot_workflow: build_and_review
   decisions: [pass, retry, backtrack, human_gate, fail, complete]
@@ -140,7 +140,7 @@ skill_registry:
   # package: external = this repository ships no such Skill package. Install the upstream
   #   SkillsMP skill with the `npx skills add ...` command in
   #   registry/SKILL_REGISTRY.yaml#external_skills; entrypoint is the path inside that package.
-  # The only Skill package this repository ships: ready-skills/loop-engineering/skill.zip
+  # The only Skill package this repository ships: ready-skills/loopkit/skill.zip
   # `triggers` stay in the user's own languages on purpose: they are input-matching
   #   keywords, not prose, and translating them would break routing for Chinese prompts.
   deep-research:

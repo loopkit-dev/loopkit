@@ -1,3 +1,0 @@
-interface:
-  display_name: "Loop Engineering"
-  short_description: "Control agent loops with state, evaluation, retry, backtrack, and human gates"

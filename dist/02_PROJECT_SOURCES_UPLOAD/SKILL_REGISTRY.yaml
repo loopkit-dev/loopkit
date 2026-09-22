@@ -721,6 +721,12 @@ skills:
     recommended_next:
     - fullstack-developer
     - security-audit
+  loopkit:
+    category: orchestration
+    methodology: loop-engineering
+    stage: control-plane
+    status: active
+    purpose: bounded, verifiable multi-stage agent workflows with state, quality gates, retry policies, and human gates
   brand-designer:
     category: design
     stage: brand-design

@@ -7,6 +7,6 @@ files. `scripts/validate_project.py` fails if a zip drifts from this directory i
 
 Currently bundled:
 
-- `loop-engineering/` — v4 control-plane Meta Skill.
+- `loopkit/` — v4 control-plane Meta Skill.
 
 Third-party SkillsMP skill sources are intentionally not copied into this project. Install them from their original repositories using the commands indexed in `external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md`.

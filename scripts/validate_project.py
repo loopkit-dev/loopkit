@@ -25,8 +25,8 @@ required = [
     'runtime/policies/human-gates.yaml',
     'runtime/templates/loop-workflow.yaml',
     'workflows/build-and-review.md',
-    'skills/loop-engineering/SKILL.md',
-    'uploadable-skills/loop-engineering-skill.zip',
+    'skills/loopkit/SKILL.md',
+    'uploadable-skills/loopkit-skill.zip',
 ]
 
 errors = []

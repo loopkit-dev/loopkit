@@ -21,7 +21,7 @@ router_aliases:
   - code-review
 local_skill_packages:
   # Skill packages this repository actually ships; these paths must exist.
-  - ready-skills/loop-engineering/skill.zip
+  - ready-skills/loopkit/skill.zip
 external_skill_install:
   # Upstream SkillsMP packages and their `npx skills add` commands.
   source_of_truth: registry/SKILL_REGISTRY.yaml#external_skills
@@ -79,7 +79,7 @@ This file is the AI Agent routing entry point for the project. It does not repla
 
 ## 0.1 v4 Loop Runtime control layer
 
-- `loop-engineering` is a control-layer meta skill. It does not replace domain skills such as `product-manager`, `ui-designer`, `fullstack-developer`, or `code-review`.
+- `loopkit` is a control-layer meta skill implementing the Loop Engineering methodology. It does not replace domain skills such as `product-manager`, `ui-designer`, `fullstack-developer`, or `code-review`.
 - The Loop Runtime is not enabled automatically for every workflow. The current pilot is `build_and_review`.
 - A loop-enabled workflow must follow `runtime/LOOP_RUNTIME.md` together with the schemas, policies, and evaluators.
 - Standard decisions: `pass` / `retry` / `backtrack` / `human_gate` / `fail` / `complete`.
@@ -328,7 +328,7 @@ formal_skill_upload:
   upload_individually: true
   do_not_upload_bundle_as_one_skill: true
   local_skill_zip_path:
-    loop-engineering: ready-skills/loop-engineering/skill.zip
+    loopkit: ready-skills/loopkit/skill.zip
   external_skills:
     install_separately: true
     source_of_truth: registry/SKILL_REGISTRY.yaml#external_skills

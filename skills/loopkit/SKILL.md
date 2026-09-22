@@ -1,9 +1,18 @@
 ---
-name: loop-engineering
-description: Orchestrate bounded multi-step agent workflows with explicit state, evidence-based evaluation, retry, backtrack, human approval gates, budgets, artifact tracking, and deterministic stop conditions. Use when a task must run as a controlled loop across multiple Skills or stages, especially build-review-fix cycles, launch readiness checks, design review loops, or LoopKit workflows that need pass/retry/backtrack/human_gate/fail/complete decisions.
+name: loopkit
+description: >
+  Orchestrate bounded agent workflows using Loop Engineering:
+  plan, execute, observe, evaluate, retry, backtrack, request human
+  approval, and stop on explicit completion conditions. Use this skill
+  when the user asks to run LoopKit, use /loopkit, execute a task in a
+  verification loop, or coordinate multi-stage agent work with state,
+  quality gates, retry policies, and human gates.
 ---
 
-# Loop Engineering
+# LoopKit
+
+LoopKit is an orchestration skill implementing the Loop Engineering
+execution model.
 
 Use this Skill as a control plane. Do not replace domain Skills such as product-manager, ui-designer, fullstack-developer, or code-review.
 

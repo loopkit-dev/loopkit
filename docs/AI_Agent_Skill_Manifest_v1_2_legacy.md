@@ -118,7 +118,7 @@ skill_registry:
   # package: external = this repository ships no such Skill package. Install the upstream
   #   SkillsMP skill with the `npx skills add ...` command in
   #   registry/SKILL_REGISTRY.yaml#external_skills; entrypoint is the path inside that package.
-  # The only Skill package this repository ships: ready-skills/loop-engineering/skill.zip
+  # The only Skill package this repository ships: ready-skills/loopkit/skill.zip
   # `triggers` stay in the user's own languages on purpose: they are input-matching
   #   keywords, not prose, and translating them would break routing for Chinese prompts.
   deep-research:

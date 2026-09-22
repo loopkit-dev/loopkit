@@ -21,10 +21,10 @@ A router that grades its own homework is the failure mode this separation exists
 
 ## First run
 
-Installing gives your agent the `loop-engineering` Skill. Put it to work by naming a goal and
+Installing gives your agent the `loopkit` Skill. Put it to work by naming a goal and
 asking for a bounded loop:
 
-> Use loop-engineering to implement rate limiting on the `/api/search` endpoint, then review it.
+> Use `/loopkit` to implement rate limiting on the `/api/search` endpoint, then review it.
 > Run the tests each attempt, cap it at three, and stop and ask me before touching anything in
 > production.
 
@@ -95,11 +95,11 @@ LoopKit ships specifications, not a running service. Everything here is Markdown
 | `docs/` | The router, the skill manifest, the Loop Runtime design notes, and the ChatGPT project instructions |
 | `runtime/` | The control plane: run-state, stage-contract, artifact and evaluation-result schemas; retry, budget and Human Gate policies; four evaluator profiles |
 | `workflows/` | Six stage plans, of which `build_and_review` is the first loop-enabled pilot |
-| `skills/` | `loop-engineering`, the control plane expressed as a Skill — and the `npx skills add` entry point |
+| `skills/` | `loopkit`, the control plane expressed as a Skill — and the `npx skills add` entry point |
 | `dist/` | The same content arranged for upload to a ChatGPT project |
 | `scripts/` | `validate_project.py`, which enforces the contracts above |
 
-`loop-engineering` does not replace `product-manager`, `ui-designer`, `fullstack-developer` or `code-review`. It decides what happens after one of them runs.
+`loopkit` does not replace `product-manager`, `ui-designer`, `fullstack-developer` or `code-review`. It decides what happens after one of them runs.
 
 ## Core principles
 
@@ -162,12 +162,12 @@ loopkit/
 │   ├── evaluators/
 │   └── templates/
 ├── skills/
-│   └── loop-engineering/
+│   └── loopkit/
 ├── ready-skills/
-│   └── loop-engineering/
+│   └── loopkit/
 │       └── skill.zip
 ├── uploadable-skills/
-│   └── loop-engineering-skill.zip
+│   └── loopkit-skill.zip
 ├── scripts/
 │   └── validate_project.py
 ├── validation/
