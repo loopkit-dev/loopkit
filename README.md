@@ -150,7 +150,7 @@ Loop enablement is opt-in. A workflow without `loop_enabled: true` keeps its exi
 LoopKit is a Skill collection. Install it wherever your agent reads Skills from:
 
 ```bash
-npx skills add UIxiaocainiao/loopkit
+npx skills add loopkit-dev/loopkit
 ```
 
 That installs `loop-engineering`, the control plane expressed as a Skill: the six decisions,
