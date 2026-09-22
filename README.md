@@ -6,8 +6,7 @@
 npx skills add loopkit-dev/loopkit
 ```
 
-Or hand it to the agent. One line, the same in Claude Code, Codex, Cursor, Gemini CLI and
-the rest — none of them need a different command:
+Or hand it to your agent in one line:
 
 > Install the LoopKit skill from https://github.com/loopkit-dev/loopkit by running
 > `npx skills add loopkit-dev/loopkit`, then tell me which skills it added.
