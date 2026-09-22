@@ -2,6 +2,33 @@
 
 **Agents are good at doing the work once. LoopKit is about what happens next.**
 
+```bash
+npx skills add loopkit-dev/loopkit
+```
+
+Or hand it to the agent. One line, the same in Claude Code, Codex, Cursor, Gemini CLI and
+the rest — none of them need a different command:
+
+> Install the LoopKit skill from https://github.com/loopkit-dev/loopkit by running
+> `npx skills add loopkit-dev/loopkit`, then tell me which skills it added.
+
+Installing once covers every agent on the machine: the CLI writes the Skill to
+`.agents/skills/` and links it into each agent's own directory.
+
+<details>
+<summary>What you get, and what you don't</summary>
+
+You get `loop-engineering`, the control plane expressed as a Skill: the six decisions, the
+retry and backtrack rules, and the evaluation contract. Your agent can then run a bounded loop
+over whatever skills that project already has.
+
+You do not get this repository's routing tables. When a project also needs LoopKit's registry,
+workflows and runtime schemas, copy `registry/`, `workflows/` and `runtime/` into it and point
+that project's `CLAUDE.md` or project instructions at them — the Skill reads whatever workflow
+definitions it is handed.
+
+</details>
+
 Most agent setups stop at capability selection: pick the right skill, run it, hand back the output. LoopKit adds the layer after that — the one that looks at what came back, decides whether it is actually good enough, and picks the next move from a fixed set: `pass`, `retry`, `backtrack`, `human_gate`, `fail`, `complete`.
 
 Two layers, deliberately kept apart:
@@ -144,23 +171,6 @@ Loop enablement is opt-in. A workflow without `loop_enabled: true` keeps its exi
 - **v4-B** — `build_and_review` as the first loop-enabled pilot. Shipped.
 - **v4-C** — migrating the remaining quality gates. Planned; see `docs/MIGRATION_v3_6_to_v4.md` for the candidate order.
 - **v4-D** — durable state, an external runtime, and observability. Not implemented here, and not claimed.
-
-## Install into another project
-
-LoopKit is a Skill collection. Install it wherever your agent reads Skills from:
-
-```bash
-npx skills add loopkit-dev/loopkit
-```
-
-That installs `loop-engineering`, the control plane expressed as a Skill: the six decisions,
-the retry and backtrack rules, and the evaluation contract. Your agent can then run a bounded
-loop over whatever skills that project already has.
-
-The Skill carries the control logic, not this repository's routing tables. When a project also
-needs LoopKit's registry, workflows and runtime schemas, copy `registry/`, `workflows/` and
-`runtime/` into it and point that project's `CLAUDE.md` or project instructions at them — the
-Skill reads whatever workflow definitions it is handed.
 
 ## ChatGPT installation
 
