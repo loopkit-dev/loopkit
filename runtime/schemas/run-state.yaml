@@ -2,7 +2,7 @@ schema: loopkit/run-state/v2
 run:
   id: run_example_001
   workflow: build_and_review
-  status: running
+  status: running            # running | awaiting_human | completed | failed
   goal:
     objective: ""
     acceptance_criteria: []

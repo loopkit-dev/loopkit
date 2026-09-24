@@ -10,7 +10,14 @@ Use the files under `dist/`:
 
 ## 2. Git / local repository
 
-Use the project root as the canonical source. Edit `docs/`, `registry/`, `workflows/`, and `runtime/`, then regenerate the `dist/` folder for deployment.
+Use the project root as the canonical source. Edit `docs/`, `registry/`, `workflows/`, `runtime/`, and `skills/`, then run:
+
+```bash
+python3 scripts/build.py              # regenerate dist/, the Skill's reference copies, the zips and SHA256SUMS
+python3 scripts/validate_project.py   # fails if anything derived is stale or a workflow is malformed
+```
+
+Never edit a file under `dist/`, a Skill zip, or a copied block in `skills/loopkit/references/` by hand; `build.py` overwrites it.
 
 ## 3. Legacy workflows
 

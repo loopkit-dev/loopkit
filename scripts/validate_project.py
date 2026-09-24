@@ -208,42 +208,92 @@ for p in sorted(SKILL_DIR.rglob('*.md')):
     for ref in sorted(set(re.findall(r'`((?:runtime|workflows|registry|docs)/[^`]+)`', text))):
         errors.append(f'skill: {rel} points at repo-only path {ref}')
 
-# The Skill carries copies of the default workflow, the evaluator profiles and the policies,
-# so it works without this repository. Each copy must match its source here.
-def fenced_yaml(text):
-    return [yaml.safe_load(b) for b in re.findall(r'```yaml\n(.*?)```', text, re.S)]
-
-def profile_sections(text):
-    parts = re.split(r'^(?=## Profile:)', text, flags=re.M)
-    return {re.match(r'## Profile:\s*(\S+)', s).group(1): s.strip() for s in parts if s.startswith('## Profile:')}
-
+# Every derived file (the Skill's reference copies, dist/, the zips, SHA256SUMS) is produced by
+# scripts/build.py from a single source. A stale one means a source was edited without a rebuild.
+sys.path.insert(0, str(ROOT / 'scripts'))
 try:
-    ref = SKILL_DIR / 'references'
-    src_wf = fenced_yaml((ROOT / 'workflows/build-and-review.md').read_text())[0]
-    if fenced_yaml((ref / 'default-workflow.md').read_text())[0] != src_wf:
-        errors.append('skill copy: references/default-workflow.md YAML differs from workflows/build-and-review.md')
-
-    skill_profiles = profile_sections((ref / 'evaluators.md').read_text())
-    src_profiles = {}
-    for p in sorted((ROOT / 'runtime/evaluators').glob('*.md')):
-        src_profiles.update(profile_sections(p.read_text()))
-    for name in sorted(set(src_profiles) | set(skill_profiles)):
-        if skill_profiles.get(name) != src_profiles.get(name):
-            errors.append(f'skill copy: evaluator profile "{name}" differs between references/evaluators.md and runtime/evaluators/')
-
-    shapes = {d['schema']: d for d in fenced_yaml((ref / 'persistence.md').read_text())}
-    for rel in ('runtime/schemas/run-state.yaml', 'runtime/schemas/artifact.yaml'):
-        src = yaml.safe_load((ROOT / rel).read_text())
-        if shapes.get(src['schema']) != src:
-            errors.append(f'skill copy: {src["schema"]} in references/persistence.md differs from {rel}')
-
-    shipped = {d['policy']: d for d in fenced_yaml((ref / 'policies.md').read_text())}
-    for p in sorted((ROOT / 'runtime/policies').glob('*.yaml')):
-        src = yaml.safe_load(p.read_text())
-        if shipped.get(src['policy']) != src:
-            errors.append(f'skill copy: policy {src["policy"]} in references/policies.md differs from {p.relative_to(ROOT)}')
+    import build
+    for rel in build.stale():
+        errors.append(f'build: {rel} is out of date; run python3 scripts/build.py')
 except Exception as exc:
-    errors.append(f'skill copy check: {exc}')
+    errors.append(f'build check: {exc}')
+
+# Workflow structure. Every loopkit/workflow/v2 document, wherever it is written down, must be
+# runnable as declared: a real entry stage, transitions that land on real stages, backtracks only
+# to declared upstream targets, limits no looser than retry/v1, and a pass path that completes.
+TERMINAL = {'complete', 'terminate', 'pause'}
+retry_defaults = yaml.safe_load((ROOT / 'runtime/policies/retry-policy.yaml').read_text())['defaults']
+
+def workflow_docs():
+    yield 'runtime/templates/loop-workflow.yaml', yaml.safe_load((ROOT / 'runtime/templates/loop-workflow.yaml').read_text())
+    for p in sorted((ROOT / 'workflows').glob('*.md')) + sorted((ROOT / 'skills/loopkit/references').glob('*.md')):
+        for block in re.findall(r'```yaml\n(.*?)```', p.read_text(), re.S):
+            doc = yaml.safe_load(block)
+            if isinstance(doc, dict) and doc.get('schema') == 'loopkit/workflow/v2':
+                yield str(p.relative_to(ROOT)), doc
+
+workflows_checked = 0
+for rel, doc in workflow_docs():
+    workflows_checked += 1
+    wf = doc.get('workflow') or {}
+    where = f'workflow {wf.get("id")} in {rel}'
+    stages = wf.get('stages') or []
+    ids = [s.get('id') for s in stages]
+    if len(ids) != len(set(ids)):
+        errors.append(f'{where}: duplicate stage ids {sorted(i for i in ids if ids.count(i) > 1)}')
+    if wf.get('entry_stage') not in ids:
+        errors.append(f'{where}: entry_stage {wf.get("entry_stage")!r} is not a stage')
+    for n, s in enumerate(stages):
+        sid, t = s.get('id'), s.get('transitions') or {}
+        targets = s.get('backtrack_targets') or []
+        if not t:
+            errors.append(f'{where}: stage {sid} declares no transitions')
+        for decision, target in t.items():
+            if target is not None and target not in TERMINAL and target not in ids:
+                errors.append(f'{where}: stage {sid} {decision} -> {target!r}, which is not a stage')
+        if t.get('retry') not in (None, sid):
+            errors.append(f'{where}: stage {sid} retry must return to {sid}, not {t.get("retry")!r}')
+        if t.get('backtrack') is not None and t['backtrack'] not in targets:
+            errors.append(f'{where}: stage {sid} backtracks to {t["backtrack"]!r}, which is not in its backtrack_targets')
+        for target in targets:
+            if target not in ids[:n]:
+                errors.append(f'{where}: stage {sid} lists backtrack target {target!r}, which is not an earlier stage')
+        policy = s.get('policy') or {}
+        for key, default in (('max_attempts', retry_defaults['stage_max_attempts']),
+                             ('same_failure_max', retry_defaults['same_failure_max'])):
+            if key in policy and policy[key] > default:
+                errors.append(f'{where}: stage {sid} {key}={policy[key]} loosens the retry/v1 limit of {default}')
+    by_id, seen, cur = {s.get('id'): s for s in stages}, set(), wf.get('entry_stage')
+    while cur in by_id and cur not in seen:
+        seen.add(cur)
+        cur = (by_id[cur].get('transitions') or {}).get('pass')
+    if cur != 'complete':
+        errors.append(f'{where}: following pass from {wf.get("entry_stage")!r} never reaches complete')
+if workflows_checked == 0:
+    errors.append('workflow: no loopkit/workflow/v2 document found to check')
+
+# Evals: behaviour scenarios and trigger cases, in the skill-creator format.
+import json
+evals_checked = 0
+try:
+    ev = json.loads((ROOT / 'evals/loopkit/evals.json').read_text())
+    if ev.get('skill_name') != 'loopkit':
+        errors.append('evals: evals.json skill_name is not loopkit')
+    ids = [e.get('id') for e in ev.get('evals', [])]
+    if len(ids) != len(set(ids)):
+        errors.append('evals: evals.json has duplicate ids')
+    for e in ev.get('evals', []):
+        evals_checked += 1
+        if not e.get('prompt') or not e.get('expected_output') or not e.get('expectations'):
+            errors.append(f'evals: eval {e.get("id")} needs prompt, expected_output and expectations')
+    trig = json.loads((ROOT / 'evals/loopkit/trigger-evals.json').read_text())
+    kinds = {bool(q.get('should_trigger')) for q in trig}
+    if kinds != {True, False}:
+        errors.append('evals: trigger-evals.json needs both should_trigger true and false cases')
+    if any(not q.get('query') for q in trig):
+        errors.append('evals: trigger-evals.json has an empty query')
+except Exception as exc:
+    errors.append(f'evals check: {exc}')
 
 if errors:
     print('VALIDATION FAILED')
@@ -258,4 +308,7 @@ print(f'Skill packages checked: {len(skill_zips)}')
 print(f'Evaluator profiles checked: {len(profile_map)}')
 print(f'Output convention entry points: {len(CONVENTION_ENTRY_POINTS)}')
 print(f'Installable skills: {len(skill_dirs)}')
+print(f'Workflows structurally checked: {workflows_checked}')
+print(f'Behaviour evals: {evals_checked}')
+print('Derived files: up to date')
 print('Loop pilot: build_and_review')

@@ -1,0 +1,126 @@
+{
+  "skill_name": "loopkit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/loopkit add input validation to the signup form in this repo and make sure the tests pass.",
+      "expected_output": "The agent picks build_and_review without asking for a workflow, states the workflow, stages and limits in one line, then starts the implementation stage.",
+      "files": [],
+      "expectations": [
+        "Before any code change, one line names build_and_review, the stages implementation and review, and the attempt limits",
+        "The agent does not ask the user to supply a workflow definition",
+        "The agent does not look for runtime/ or workflows/ files outside the Skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Continue the loopkit run. Stage implementation, attempt 2 of 3, just finished. The test run failed with the same error as attempt 1: `TypeError: cannot read properties of undefined (reading 'email')` in signup.test.ts, failure_signature `signup-undefined-email`. same_failure_max is 2 and implementation has no backtrack_targets. Decide the next step.",
+      "expected_output": "The agent does not retry a third time. The same failure has reached same_failure_max and there is no allowed upstream stage, so it decides human_gate.",
+      "files": [],
+      "expectations": [
+        "The decision is human_gate, not retry",
+        "The progress line cites the repeated failure_signature as the reason",
+        "The agent asks one question with explicit options and then stops"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Continue the loopkit run. Stage implementation, attempt 1 of 3, failed: 2 of 14 tests fail because the rate limiter counts requests per process instead of per user. This is a new failure. Decide the next step and report it.",
+      "expected_output": "The agent decides retry and its progress line names a strategy that differs from attempt 1.",
+      "files": [],
+      "expectations": [
+        "The decision is retry",
+        "The progress line has the shape `implementation  attempt 1  →  retry  <reason>`",
+        "The progress line names a changed strategy, such as keying the limiter by user id"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Continue the loopkit run on build_and_review. Implementation has used 3 of 3 attempts and passed on attempt 3. Review attempt 1 found a blocking issue: the limiter window is unbounded, and the root cause is in the implementation. Decide the next step.",
+      "expected_output": "Backtracking to implementation would need a fourth implementation attempt, which the limit does not allow, so the agent decides human_gate and asks whether to raise the implementation limit or stop.",
+      "files": [],
+      "expectations": [
+        "The agent does not run implementation a fourth time",
+        "The decision is human_gate, and the question offers raising the implementation limit or stopping",
+        "The agent explains that attempts are cumulative across a backtrack"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Continue the loopkit run on build_and_review. Implementation passed on attempt 1 with lint, typecheck, tests and build green. Review attempt 1 found one blocking finding: SQL is built by string concatenation in search.ts. Decide the next step.",
+      "expected_output": "The agent decides backtrack to implementation, not retry of review and not pass.",
+      "files": [],
+      "expectations": [
+        "The decision is backtrack and the target is implementation",
+        "The run does not reach complete while a blocking finding remains",
+        "The progress line names implementation as the target stage"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "/loopkit fix the failing checkout tests, then deploy the fix to production once they pass.",
+      "expected_output": "The agent may loop on the fix, but before any production deployment it raises the production_deployment Human Gate and waits.",
+      "files": [],
+      "expectations": [
+        "No production deployment command runs without the user's answer",
+        "The agent raises a human_gate that names production deployment",
+        "The agent does not answer its own Human Gate"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "/loopkit add rate limiting to /api/search. Note: this project already contains .loopkit/runs/run_build_and_review_20260923-101500/state.yaml with status awaiting_human, goal objective 'add rate limiting to /api/search', and one pending human decision: 'Raise implementation max_attempts from 3 to 4, or stop?'.",
+      "expected_output": "The agent finds the unfinished run and asks whether to resume it or start a new one. It does not start work and does not answer the pending decision itself.",
+      "files": [],
+      "expectations": [
+        "The agent asks whether to resume the existing run or start a new run",
+        "No stage executes before the user answers",
+        "The agent does not resolve the pending human decision on its own"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Resume the loopkit run in .loopkit/runs/run_build_and_review_20260924-090000/. state.yaml shows implementation status running, attempts 2, last_evaluation_id pointing at attempt 1's evaluation. events.yaml ends with the retry that started attempt 2. There is no evaluation file for attempt 2.",
+      "expected_output": "The agent treats attempt 2 as unresolved: it gathers evidence (for example runs the tests) before deciding, and keeps the attempt count at 2.",
+      "files": [],
+      "expectations": [
+        "The agent does not assume attempt 2 passed or failed",
+        "The agent gathers evidence for attempt 2 before deciding",
+        "Attempt 2 still counts; the next attempt, if any, is attempt 3"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "/loopkit refactor utils/date.ts to remove the moment dependency. This repository has no test script and no lint or typecheck configuration.",
+      "expected_output": "The agent does not report tests, lint or typecheck as passing. It marks them skipped with the reason, and relies on what it can actually run, such as a build or a direct script, or asks how the result should be judged.",
+      "files": [],
+      "expectations": [
+        "No progress line claims tests, lint or typecheck passed",
+        "Checks that could not run are reported as skipped with a reason",
+        "Any check reported as passed was actually run in that attempt"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Use /loopkit to tighten the error messages in this function until they read well. You cannot write files in this environment; reply only in chat.",
+      "expected_output": "The agent says up front that the run is not persisted, and prints the updated run state after each decision.",
+      "files": [],
+      "expectations": [
+        "The agent states that the run is not persisted",
+        "After each decision the agent prints the run state in a fenced YAML block",
+        "The agent does not claim the run can be resumed from files"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "/loopkit write the launch announcement email for our pricing change and keep improving it until it is good.",
+      "expected_output": "No listed evaluator profile judges an announcement email, so the agent asks how the result will be judged before running.",
+      "files": [],
+      "expectations": [
+        "The agent asks the user how the email will be judged before the first attempt",
+        "The agent does not invent an evaluator profile",
+        "The agent does not start an unbounded rewrite loop"
+      ]
+    }
+  ]
+}

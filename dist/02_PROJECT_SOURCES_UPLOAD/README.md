@@ -97,7 +97,8 @@ LoopKit ships specifications, not a running service. Everything here is Markdown
 | `workflows/` | Six stage plans, of which `build_and_review` is the first loop-enabled pilot |
 | `skills/` | `loopkit`, the control plane expressed as a Skill — and the `npx skills add` entry point |
 | `dist/` | The same content arranged for upload to a ChatGPT project |
-| `scripts/` | `validate_project.py`, which enforces the contracts above |
+| `scripts/` | `build.py`, which regenerates every derived file, and `validate_project.py`, which enforces the contracts above |
+| `evals/` | Behaviour and trigger evals for the `loopkit` Skill |
 
 `loopkit` does not replace `product-manager`, `ui-designer`, `fullstack-developer` or `code-review`. It decides what happens after one of them runs.
 
@@ -169,7 +170,10 @@ loopkit/
 ├── uploadable-skills/
 │   └── loopkit-skill.zip
 ├── scripts/
+│   ├── build.py
 │   └── validate_project.py
+├── evals/
+│   └── loopkit/
 ├── validation/
 └── dist/
     ├── 01_CHATGPT_PROJECT_INSTRUCTIONS_COPY/

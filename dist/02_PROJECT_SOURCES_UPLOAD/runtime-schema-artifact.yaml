@@ -6,7 +6,7 @@ artifact:
     stage: implementation
     skill: fullstack-developer
   version: 1
-  status: candidate
+  status: candidate          # candidate | accepted | superseded
   location: ""
   content_hash: null
   input_artifact_ids: []

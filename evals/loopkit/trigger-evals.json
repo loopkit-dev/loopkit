@@ -1,0 +1,20 @@
+[
+  {"query": "use /loopkit to add pagination to the orders API, then review it", "should_trigger": true},
+  {"query": "keep fixing the flaky auth tests until the whole suite passes, but give up after three tries", "should_trigger": true},
+  {"query": "implement the CSV export and then have it code reviewed before we merge", "should_trigger": true},
+  {"query": "iterate on the build until it's green, and stop and ask me before touching the prod database", "should_trigger": true},
+  {"query": "修到测试全过为止，最多重试三次", "should_trigger": true},
+  {"query": "先实现登录页的表单校验，再 review 一遍，有阻塞问题就回去改", "should_trigger": true},
+  {"query": "帮我循环迭代这个功能，直到验收标准都通过", "should_trigger": true},
+  {"query": "resume the loopkit run from yesterday, it was waiting on my approval", "should_trigger": true},
+  {"query": "retry the migration script up to 3 times with a different approach each time if it fails, and ask me before anything destructive", "should_trigger": true},
+  {"query": "fix the typo on line 12 of README.md", "should_trigger": false},
+  {"query": "why does this test fail? just explain, don't change anything", "should_trigger": false},
+  {"query": "write a bash while loop that retries curl until the server responds", "should_trigger": false},
+  {"query": "review this PR and leave comments", "should_trigger": false},
+  {"query": "run the tests", "should_trigger": false},
+  {"query": "set up a cron job that checks the deploy status every 5 minutes", "should_trigger": false},
+  {"query": "解释一下 React 的 useEffect 为什么会无限循环", "should_trigger": false},
+  {"query": "给这个函数加一个重试装饰器，失败最多重试三次", "should_trigger": false},
+  {"query": "what's the difference between retry and backtrack in a state machine?", "should_trigger": false}
+]
