@@ -158,6 +158,7 @@ CONVENTION_ENTRY_POINTS = [
     'docs/CHATGPT_PROJECT_INSTRUCTIONS.md',
     'docs/PROJECT_AGENT_ROUTER.md',
     'docs/AI_Agent_Skill_Manifest.md',
+    'skills/loopkit/references/output-format.md',
 ]
 try:
     conv = yaml.safe_load((ROOT / 'registry/SKILL_REGISTRY.yaml').read_text())

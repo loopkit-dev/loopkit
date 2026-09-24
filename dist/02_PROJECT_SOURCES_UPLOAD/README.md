@@ -125,7 +125,7 @@ LoopKit ships specifications, not a running service. Everything here is Markdown
 **Output**
 
 10. Lead with an ASCII diagram for any architecture output.
-11. Shape every response with `response_shape_convention`: next action first, numbered steps, restated progress, one concrete action at the end.
+11. Shape what a LoopKit run shows the user with `response_shape_convention`: next action first, restated progress, cause-and-fix errors, one concrete action at the end. Stage artifacts are not reshaped.
 
 ## Project layout
 
@@ -232,8 +232,9 @@ LoopKit defines orchestration behaviour and control contracts. It does not provi
 ## Credits
 
 The `response_shape_convention` mirrors the [i-have-adhd](https://github.com/ayghri/i-have-adhd)
-skill by ayghri, MIT licensed. LoopKit encodes its rules as a global output convention rather
-than republishing the upstream SKILL.md; install the upstream package when exact upstream
+skill by ayghri, MIT licensed. LoopKit applies its rules to the output of a LoopKit run and
+ships them inside the Skill as `references/output-format.md`, rather than republishing the
+upstream SKILL.md; install the upstream package when exact upstream
 behaviour is required.
 
 If you also run that skill in your own editor, note that the two are independent and neither

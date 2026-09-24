@@ -7,7 +7,8 @@
 Derived files:
 
 - the copies inside skills/loopkit/references/ of the default workflow, evaluator profiles,
-  policies and run-state/artifact shapes, so the installed Skill works without this repo
+  policies, run-state/artifact shapes and response shape convention, so the installed Skill
+  works without this repo
 - dist/01 and dist/02, the flat copies uploaded to a ChatGPT project
 - the Skill zip, identical at every distribution path
 - validation/SHA256SUMS.txt
@@ -90,6 +91,13 @@ def skill_references():
     schemas = {yaml.safe_load(read(rel))['schema']: read(rel)
                for rel in ('runtime/schemas/run-state.yaml', 'runtime/schemas/artifact.yaml')}
     out[f'{REFS}/persistence.md'] = replace_yaml_blocks(read(f'{REFS}/persistence.md'), 'schema', schemas)
+
+    shape = yaml.safe_load(read('registry/SKILL_REGISTRY.yaml'))['global_output_conventions']['response_shape_convention']
+    block = yaml.safe_dump({'response_shape_convention': shape}, sort_keys=False, allow_unicode=True, width=100)
+    out[f'{REFS}/output-format.md'] = YAML_BLOCK.sub(
+        lambda m: m.group(1) + block + m.group(3)
+        if list(yaml.safe_load(m.group(2)) or {}) == ['response_shape_convention'] else m.group(0),
+        read(f'{REFS}/output-format.md'))
 
     src = read('workflows/build-and-review.md')
     block = YAML_BLOCK.search(src).group(2)

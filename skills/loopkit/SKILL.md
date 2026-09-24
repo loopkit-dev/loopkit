@@ -64,6 +64,8 @@ review          attempt 1  →  backtrack   unbounded window in the limiter → 
 - The run ends with a line `→  complete` or `→  fail  <reason>`, then the full list of progress lines for the run so the user sees the whole path in one place.
 - Never report a check as run in a progress line unless it ran in this attempt.
 
+Everything else the run tells the user (the start line, Human Gate questions, failure reports and the run summary) follows `references/output-format.md`.
+
 ## Non-Negotiable Rules
 
 - Never retry the same failed strategy without a documented strategy change.
@@ -95,3 +97,4 @@ Read only what the current task needs:
 - For an evaluator profile's checks, read `references/evaluators.md`.
 - For retry, budget, and Human Gate limits, read `references/policies.md`.
 - For where run state is stored and how to resume a run, read `references/persistence.md`.
+- Before writing the start line, a Human Gate question, a failure report or the run summary, read `references/output-format.md`.

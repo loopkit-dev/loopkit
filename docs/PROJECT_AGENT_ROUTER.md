@@ -109,8 +109,8 @@ agent_rules:
   response_shape_convention: registry/SKILL_REGISTRY.yaml#global_output_conventions
 ```
 
-Every response is additionally shaped by `response_shape_convention`: lead with the next
-action, number multi-step work, restate progress, cap visible lists at five, and end with
+LoopKit run output (start line, Human Gate questions, failure reports, run summaries) is
+shaped by `response_shape_convention`: lead with the next action, number multi-step work, restate progress, cap visible lists at five, and end with
 one concrete next action. It shapes the response and never overrides a skill's output
 contract.
 

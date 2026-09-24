@@ -239,8 +239,12 @@ external_skills:
 global_output_conventions:
   response_shape_convention:
     source: i-have-adhd (ayghri/i-have-adhd, MIT)
-    apply_when: always, to every user-facing response
-    precedence: shapes the response; never overrides correctness, required confirmations, or a skill's output contract
+    apply_when: user-facing output of a LoopKit run - the start line, Human Gate questions, failure reports, and run summaries
+    not_applied_to:
+    - artifacts a stage produces, such as code, documents, and designs
+    - run state, event, evaluation, and artifact files under .loopkit/runs/
+    - responses outside a LoopKit run
+    precedence: shapes the response; never overrides correctness, evidence, required confirmations, the progress line format, or a skill's output contract
     rules:
     - lead_with_the_next_action: first line is something the reader can do, not context or a plan
     - number_multi_step_work: one bounded action per numbered step; fold trivial steps into the one before

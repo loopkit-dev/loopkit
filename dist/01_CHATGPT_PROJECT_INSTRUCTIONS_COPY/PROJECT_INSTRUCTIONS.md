@@ -15,8 +15,10 @@ When answering anything about research, product, UX, UI, brand design, graphic d
 
 ## Response shape
 
-Every response follows the `response_shape_convention` in `registry/SKILL_REGISTRY.yaml`
-(from the MIT-licensed `i-have-adhd` skill, ayghri/i-have-adhd):
+During a LoopKit run, everything shown to the user (the start line, Human Gate questions,
+failure reports and run summaries) follows the `response_shape_convention` in
+`registry/SKILL_REGISTRY.yaml` (from the MIT-licensed `i-have-adhd` skill, ayghri/i-have-adhd).
+It does not apply to stage artifacts such as code or documents, or to responses outside a run:
 
 - Lead with the next action, not with context or a plan.
 - Number multi-step work; one bounded action per step.
