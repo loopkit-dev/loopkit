@@ -1,6 +1,6 @@
 # Workflow Schema
 
-A loop-enabled workflow declares a schema header, an entry stage, runtime policies, bounded stage policies, and explicit transitions. It conforms to `runtime/templates/loop-workflow.yaml` and each stage conforms to `runtime/schemas/stage-contract.yaml`.
+A loop-enabled workflow declares a schema header, an entry stage, runtime policies, bounded stage policies, and explicit transitions. The example below is the complete shape. The policy ids under `runtime` resolve to `references/policies.md`, and every `evaluator.profile` must be a profile in `references/evaluators.md`.
 
 ```yaml
 schema: loopkit/workflow/v2

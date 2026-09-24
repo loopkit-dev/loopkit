@@ -1,9 +1,26 @@
 policy: retry/v1
+# Owns every attempt, retry and backtrack limit. budget/v1 owns run-wide resources only.
 defaults:
   stage_max_attempts: 3
   same_failure_max: 2
   workflow_max_retries: 8
   workflow_max_backtracks: 3
+precedence:
+  - A stage's policy.max_attempts replaces stage_max_attempts for that stage.
+  - A stage's policy.same_failure_max replaces same_failure_max for that stage.
+  - A workflow or stage may tighten a limit; it may not loosen or remove one.
+counting:
+  attempt: Every execution of a stage is one attempt, whether it was entered first, by retry, or by backtrack.
+  attempts_are_cumulative: A stage's attempt count never resets within a run, including when a backtrack re-enters it.
+  retry: A retry decision adds one to workflow retries and one attempt to the retried stage.
+  backtrack: A backtrack decision adds one to workflow backtracks and one attempt to the target stage.
+  same_failure: Counted per stage, per failure_signature, across the whole run.
+  after_backtrack: The stage that requested the backtrack runs again after the target passes, and that run is a new attempt of that stage.
+on_limit:
+  stage_attempts_exhausted: Do not run the stage again. Decide human_gate, asking whether to raise that stage's limit or stop.
+  backtrack_target_exhausted: Do not take the backtrack. Decide human_gate with the same question for the target stage.
+  same_failure_max_reached: Do not retry. Decide backtrack when an allowed upstream stage is the root cause, otherwise human_gate.
+  workflow_retries_or_backtracks_exhausted: Apply budget/v1 on_exhaustion.
 rules:
   retry_requires:
     - failure_reason

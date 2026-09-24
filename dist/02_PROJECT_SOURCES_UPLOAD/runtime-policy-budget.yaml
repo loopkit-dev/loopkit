@@ -1,8 +1,7 @@
 policy: budget/v1
+# Run-wide resource ceilings. Attempt, retry and backtrack limits live in retry/v1 only.
 defaults:
-  max_stage_attempts: 3
   max_workflow_transitions: 20
-  max_backtracks: 3
   max_tool_calls: 100
   token_budget: null
   cost_budget: null

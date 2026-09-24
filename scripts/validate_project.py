@@ -186,6 +186,65 @@ for d in skill_dirs:
         if not (d / req).exists():
             errors.append(f'install: skills/{d.name}/ is missing {req}')
 
+# Each limit has exactly one owner: retry/v1 counts attempts, retries and backtracks;
+# budget/v1 caps run-wide resources. Two copies of one limit let them disagree.
+try:
+    budget = yaml.safe_load((ROOT / 'runtime/policies/budget-policy.yaml').read_text())
+    for key in budget.get('defaults', {}):
+        if re.search(r'attempt|retr|backtrack|same_failure', key):
+            errors.append(f'policy: budget/v1 defines {key}, which belongs to retry/v1')
+except Exception as exc:
+    errors.append(f'policy ownership check: {exc}')
+
+# An installed Skill only has its own directory. Any path it tells the agent to read has to
+# live inside it, or the agent reaches for a file that is not there and improvises the rules.
+SKILL_DIR = ROOT / 'skills/loopkit'
+for p in sorted(SKILL_DIR.rglob('*.md')):
+    rel = p.relative_to(ROOT)
+    text = p.read_text()
+    for ref in sorted(set(re.findall(r'`(references/[^`]+\.md)`', text))):
+        if not (SKILL_DIR / ref).exists():
+            errors.append(f'skill: {rel} points at {ref}, which the Skill does not ship')
+    for ref in sorted(set(re.findall(r'`((?:runtime|workflows|registry|docs)/[^`]+)`', text))):
+        errors.append(f'skill: {rel} points at repo-only path {ref}')
+
+# The Skill carries copies of the default workflow, the evaluator profiles and the policies,
+# so it works without this repository. Each copy must match its source here.
+def fenced_yaml(text):
+    return [yaml.safe_load(b) for b in re.findall(r'```yaml\n(.*?)```', text, re.S)]
+
+def profile_sections(text):
+    parts = re.split(r'^(?=## Profile:)', text, flags=re.M)
+    return {re.match(r'## Profile:\s*(\S+)', s).group(1): s.strip() for s in parts if s.startswith('## Profile:')}
+
+try:
+    ref = SKILL_DIR / 'references'
+    src_wf = fenced_yaml((ROOT / 'workflows/build-and-review.md').read_text())[0]
+    if fenced_yaml((ref / 'default-workflow.md').read_text())[0] != src_wf:
+        errors.append('skill copy: references/default-workflow.md YAML differs from workflows/build-and-review.md')
+
+    skill_profiles = profile_sections((ref / 'evaluators.md').read_text())
+    src_profiles = {}
+    for p in sorted((ROOT / 'runtime/evaluators').glob('*.md')):
+        src_profiles.update(profile_sections(p.read_text()))
+    for name in sorted(set(src_profiles) | set(skill_profiles)):
+        if skill_profiles.get(name) != src_profiles.get(name):
+            errors.append(f'skill copy: evaluator profile "{name}" differs between references/evaluators.md and runtime/evaluators/')
+
+    shapes = {d['schema']: d for d in fenced_yaml((ref / 'persistence.md').read_text())}
+    for rel in ('runtime/schemas/run-state.yaml', 'runtime/schemas/artifact.yaml'):
+        src = yaml.safe_load((ROOT / rel).read_text())
+        if shapes.get(src['schema']) != src:
+            errors.append(f'skill copy: {src["schema"]} in references/persistence.md differs from {rel}')
+
+    shipped = {d['policy']: d for d in fenced_yaml((ref / 'policies.md').read_text())}
+    for p in sorted((ROOT / 'runtime/policies').glob('*.yaml')):
+        src = yaml.safe_load(p.read_text())
+        if shipped.get(src['policy']) != src:
+            errors.append(f'skill copy: policy {src["policy"]} in references/policies.md differs from {p.relative_to(ROOT)}')
+except Exception as exc:
+    errors.append(f'skill copy check: {exc}')
+
 if errors:
     print('VALIDATION FAILED')
     for e in errors:

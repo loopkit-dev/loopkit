@@ -40,6 +40,14 @@ Final workflow state: COMPLETED or FAILED
 - A workflow must have at least one terminal path.
 - A transition must be recorded before the next stage starts.
 
+## Persistence
+
+When the host can write to the project, a run is stored under `.loopkit/runs/<run_id>/`:
+`state.yaml` (run state), `events.yaml` (append-only transitions), and one file per evaluation
+and per artifact record. The file layout and write order are defined in
+`skills/loopkit/references/persistence.md`. When the host cannot write files, the run is not
+persisted and the updated state is returned after every decision.
+
 ## Resume behavior
 
 When resuming a run:

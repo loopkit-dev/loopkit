@@ -7,7 +7,7 @@ Evaluate in this order when applicable:
 3. Independent rubric/model review.
 4. Human review when policy requires it.
 
-Return a result that conforms to `runtime/schemas/evaluation-result.yaml`:
+Apply the checks of the stage's profile from `references/evaluators.md`, then return a result in exactly this shape:
 
 ```yaml
 schema: loopkit/evaluation-result/v2

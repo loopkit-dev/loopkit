@@ -1,12 +1,17 @@
 ---
 name: loopkit
 description: >
-  Orchestrate bounded agent workflows using Loop Engineering:
-  plan, execute, observe, evaluate, retry, backtrack, request human
-  approval, and stop on explicit completion conditions. Use this skill
-  when the user asks to run LoopKit, use /loopkit, execute a task in a
-  verification loop, or coordinate multi-stage agent work with state,
-  quality gates, retry policies, and human gates.
+  Run a task as a bounded loop: execute, check the result against real
+  evidence (tests, build, review), then retry with a changed strategy,
+  backtrack, stop for a human decision, or finish, with a hard cap on
+  attempts. Use when the user asks to run LoopKit or /loopkit, or asks
+  for work that repeats until a check passes: "keep fixing until the
+  tests pass", "iterate until the build is green", "implement it and then
+  review it", "retry up to three times", "stop and ask me before
+  production"; also "修到测试全过为止", "反复修直到通过", "先实现再 review",
+  "最多重试三次", "循环迭代直到验收通过". Also use to resume an unfinished
+  run under .loopkit/runs/. Do not use for a one-shot edit, question, or
+  explanation that has no verification step.
 ---
 
 # LoopKit
@@ -15,6 +20,19 @@ LoopKit is an orchestration skill implementing the Loop Engineering
 execution model.
 
 Use this Skill as a control plane. Do not replace domain Skills such as product-manager, ui-designer, fullstack-developer, or code-review.
+
+## Starting a Run
+
+Everything a run needs ships inside this Skill. Do not look for, or wait on, files outside it
+unless the user points at them.
+
+- If the user gives a workflow definition, use it.
+- If the user names only a goal and the goal changes code, use `build_and_review` from `references/default-workflow.md`.
+- For any other goal, derive a minimal workflow in the shape of `references/workflow-schema.md`, using profiles from `references/evaluators.md` only. If no listed profile fits, ask the user how the result will be judged before running.
+- Apply the limits in `references/policies.md` unless the workflow sets tighter ones.
+- Check `.loopkit/runs/` for an unfinished run on the same goal and ask whether to resume it. With no prior run state, start a new run at the workflow's `entry_stage`.
+
+Before the first stage, tell the user in one line which workflow, which stages, and which limits apply.
 
 ## Execution Contract
 
@@ -25,7 +43,26 @@ Use this Skill as a control plane. Do not replace domain Skills such as product-
 5. Evaluate the stage using deterministic checks first, then rubric/model review only when needed.
 6. Return exactly one runtime decision: `pass`, `retry`, `backtrack`, `human_gate`, `fail`, or `complete`.
 7. Apply retry, budget, backtrack, and human-gate policies before changing state.
-8. Persist the updated run state when a host runtime supports persistence; otherwise return the state transition explicitly and do not claim background execution.
+8. Persist the transition before the next stage starts. When the project directory is writable, write it under `.loopkit/runs/<run_id>/` as `references/persistence.md` specifies; otherwise print the updated state after every decision and say the run is not persisted.
+
+## Reporting
+
+After every decision, print exactly one progress line in this shape, aligned into columns:
+
+```text
+<stage>  attempt <n>  →  <decision>  <reason, with the evidence it rests on>
+```
+
+```text
+implementation  attempt 1  →  retry       2 tests failing, strategy changed: <new strategy>
+implementation  attempt 2  →  pass        lint, typecheck, tests, build all green
+review          attempt 1  →  backtrack   unbounded window in the limiter → implementation
+```
+
+- A `retry` line names the changed strategy. A `backtrack` line names the target stage.
+- A `human_gate` line is followed by one question with explicit options, then nothing else until the user answers.
+- The run ends with a line `→  complete` or `→  fail  <reason>`, then the full list of progress lines for the run so the user sees the whole path in one place.
+- Never report a check as run in a progress line unless it ran in this attempt.
 
 ## Non-Negotiable Rules
 
@@ -54,3 +91,7 @@ Read only what the current task needs:
 - For states and transitions, read `references/state-machine.md`.
 - For evaluator result requirements, read `references/evaluation-contract.md`.
 - For authoring or migrating loop-enabled workflows, read `references/workflow-schema.md`.
+- For the default workflow when the user gives none, read `references/default-workflow.md`.
+- For an evaluator profile's checks, read `references/evaluators.md`.
+- For retry, budget, and Human Gate limits, read `references/policies.md`.
+- For where run state is stored and how to resume a run, read `references/persistence.md`.
