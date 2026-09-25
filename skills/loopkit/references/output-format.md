@@ -14,13 +14,22 @@ documents, designs) or to the files under `.loopkit/runs/`.
 - If the run resumes, say so and where: `Resuming run_… at review, attempt 2 of 2.`
 
 **Every message during the run**
-- Restate position: stage n of m, attempt n of max. Do not make the user remember it.
+- Restate position: stage n of m, attempt n of max. Do not make the user remember it. In a Human Gate message the question still comes first; the position goes in the lines under it.
 - Progress lines keep the fixed shape in `SKILL.md`; this convention never reformats them.
 - When a second problem shows up that the current stage does not need, finish the stage, then raise it once at the end as a separate question.
 
 **Human Gate**
-- First line is the question, with explicit options. The recommended option comes first.
-- One or two lines of why, citing the evidence. Nothing after the options.
+- First line is the question. Nothing comes before it: no progress line, no position, no heading.
+- Then one or two lines of why: where the run is paused (stage n of m, attempt n) and the evidence that raised the gate.
+- Then the options as a numbered list, the recommended one first and marked as recommended. Nothing after the options.
+
+```text
+Drop the legacy_sessions table to finish the migration?
+Paused at implementation, stage 1 of 2, attempt 1 of 3. The migration cannot complete while the table exists, and dropping it is irreversible.
+1. Back up legacy_sessions, then drop it (recommended)
+2. Keep the table and skip this migration step
+3. Stop the run
+```
 
 **Failure report** (`fail`, or a stage that cannot continue)
 - State cause and fix: `Stopped: review found SQL built by string concatenation in search.ts:42. Fix: parameterise the query.` No "uh oh", no "there seems to be".

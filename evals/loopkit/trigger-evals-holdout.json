@@ -1,0 +1,14 @@
+[
+  {"query": "the checkout e2e suite is red again after the stripe upgrade. can you get it passing? don't stop at the first fix, rerun it each time, but if you've tried 3 things and it's still red come back to me", "should_trigger": true},
+  {"query": "add soft delete to the users table, run the migration tests, then do a proper code review of your own change before you tell me it's done", "should_trigger": true},
+  {"query": "把 /api/orders 的分页做完，每次改完都跑一遍 npm test，全绿了再交给我，别跟我说过了但其实没跑", "should_trigger": true},
+  {"query": "昨天那个 loopkit 任务停在等我确认那一步了，我选提高上限，继续跑吧", "should_trigger": true},
+  {"query": "make typecheck pass across the monorepo. there are like 40 errors, go package by package and keep going until tsc is clean, max 5 rounds", "should_trigger": true},
+  {"query": "implement the password reset flow from docs/prd/reset.md, check it against the acceptance criteria in that doc, and loop back if anything's missing. ask before sending any real emails", "should_trigger": true},
+  {"query": "rename getUser to fetchUser in src/api/users.ts", "should_trigger": false},
+  {"query": "can you explain what this failing jest snapshot diff means? I'll fix it myself", "should_trigger": false},
+  {"query": "write a github actions workflow that reruns flaky tests up to 3 times", "should_trigger": false},
+  {"query": "帮我看看这段代码有没有 bug，只要说出来，不用改", "should_trigger": false},
+  {"query": "deploy the current main branch to staging", "should_trigger": false},
+  {"query": "what does exponential backoff mean and when should I use it?", "should_trigger": false}
+]

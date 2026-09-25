@@ -60,7 +60,7 @@ review          attempt 1  →  backtrack   unbounded window in the limiter → 
 ```
 
 - A `retry` line names the changed strategy. A `backtrack` line names the target stage.
-- A `human_gate` line is followed by one question with explicit options, then nothing else until the user answers.
+- A `human_gate` decision is shown as the Human Gate message in `references/output-format.md` instead of a progress line: the question first, then nothing else until the user answers. Its progress line still goes into the run's events and the run summary.
 - The run ends with a line `→  complete` or `→  fail  <reason>`, then the full list of progress lines for the run so the user sees the whole path in one place.
 - Never report a check as run in a progress line unless it ran in this attempt.
 
