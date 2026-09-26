@@ -1,6 +1,6 @@
-# Build and Review v4 — Loop Pilot
+# Build and Review
 
-This is the first loop-enabled LoopKit v4 workflow. It preserves the existing SkillsMP-first engineering and review routing while adding explicit evaluation, retry, backtrack, budget, artifact, and Human Gate semantics.
+This is LoopKit's primary loop-enabled engineering workflow. It combines implementation, deterministic evidence, review, bounded retry, backtrack, artifact tracking, and Human Gate semantics.
 
 ## Architecture
 
@@ -24,7 +24,7 @@ This is the first loop-enabled LoopKit v4 workflow. It preserves the existing Sk
                                      complete / fix
 ```
 
-## External-first routing
+## Capability routing
 
 - Frontend implementation: `frontend-patterns` / `fullstack-developer`
 - Backend implementation: `backend-patterns` / `fullstack-developer`

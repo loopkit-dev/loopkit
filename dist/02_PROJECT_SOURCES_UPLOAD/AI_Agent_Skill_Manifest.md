@@ -5,7 +5,7 @@ version: 2.0.0
 language: en
 generated_at: 2026-09-21
 project: loopkit
-scope: LoopKit v4 routing layer, Loop Runtime, and an index of existing popular SkillsMP external skills
+scope: LoopKit routing layer, Loop Runtime, workflow library, and optional upstream skill integrations
 primary_use: Help an AI Agent identify, invoke, combine, and hand off the project skills
 skills:
   - deep-research
@@ -22,9 +22,9 @@ skills:
   - loopkit
 ---
 
-# Project Skill Manifest for AI Agents
+# LoopKit Skill Manifest
 
-This document lets an AI Agent quickly understand the LoopKit v4 domain skill routing, the mapping to external SkillsMP capabilities, and the Loop Runtime. The principles: do not re-author a capability that a mature popular skill already covers; local skills act as routing aliases, fallback wrappers, and project context; `loopkit` is a control-layer meta skill implementing the Loop Engineering methodology and does not replace domain skills.
+This document lets an AI Agent quickly understand LoopKit's routing names, optional upstream skill integrations, workflow library, and Loop Runtime. LoopKit owns the control layer; domain work is routed to the best available skill source for the task.
 
 ## 0. Agent usage rules
 
@@ -42,17 +42,17 @@ agent_contract:
 ```
 
 
-## 0.1 v3.2 external popular skill first
+## 0.1 Capability routing
 
 ```yaml
 external_skill_policy:
   prefer_existing_popular_skillsmp_skills: true
   source_file: registry/external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md
   do_not_copy_long_third_party_skill_md: true
-  local_skills_role: routing_alias_and_fallback_wrapper
+  local_skills_role: loopkit_routing_names_and_project_context
 ```
 
-Preferred external skills:
+Preferred upstream integrations:
 
 ```yaml
 preferred_external_skills:
@@ -70,13 +70,13 @@ preferred_external_skills:
   code-review: code-review-excellence
 ```
 
-## 0.2 v4 Loop Runtime
+## 0.2 Loop Runtime
 
 ```yaml
 loop_runtime:
   control_skill: loopkit
   enabled_by_default: false
-  pilot_workflow: build_and_review
+  primary_loop_workflow: build_and_review
   decisions: [pass, retry, backtrack, human_gate, fail, complete]
   source_of_truth:
     runtime_contract: runtime/LOOP_RUNTIME.md
@@ -87,7 +87,7 @@ loop_runtime:
 
 The Loop Runtime is a workflow control layer, not a new domain stage. Only a workflow explicitly marked loop-enabled enters this execution model.
 
-## 1. canonical_pipeline
+## 1. LoopKit capability pipeline
 
 ```yaml
 canonical_pipeline:
@@ -307,9 +307,9 @@ quality_gates:
     - issues are severity-ranked and separate required fixes from suggestions
 ```
 
-## 6. formal_skill_upload
+## 6. Distribution model
 
-Upload the whole `loopkit_complete_package_v3.zip` as the project source. Formal ChatGPT Skills must be uploaded one by one from `uploadable-skills/`, using each `*-skill.zip` separately. Do not upload the complete package as a single Skill.
+Use `dist/` for ChatGPT Project sources and upload individual Skill zips from `dist/03_CHATGPT_SKILLS_UPLOAD/`. Do not upload the whole repository or a source bundle as a single Skill.
 
 
 ## Architecture output convention: ASCII diagram first
@@ -343,10 +343,10 @@ After the diagram, explain:
 When information is insufficient, still lead with an assumed architecture diagram based on what is known, and mark the unknowns.
 
 
-## v3.4 Brand / UI Design Addition
+## Brand and UI design routes
 
-- Added local fallback wrapper: `brand-designer`.
-- Enhanced local fallback wrapper: `ui-designer`.
+- LoopKit routing name: `brand-designer`.
+- LoopKit routing name: `ui-designer`.
 - Preferred upstream SkillsMP skills for brand/UI work:
   - `visual-design-foundations`
   - `popular-web-designs`
@@ -360,13 +360,13 @@ When information is insufficient, still lead with an assumed architecture diagra
 - Brand workflow position: after sketch / before UI detail design when brand direction is needed.
 
 
-## 7. v4 Loop Runtime Manifest
+## 7. Loop Runtime Manifest
 
 ```yaml
 loop_runtime:
   role: control-plane
   does_not_replace_skills: true
-  pilot_workflow: build_and_review
+  primary_loop_workflow: build_and_review
   lifecycle:
     - plan
     - execute
@@ -394,6 +394,6 @@ loop_runtime:
     track_human_gates: true
 ```
 
-### v4 Handoff
+### LoopKit Handoff
 
 A multi-skill handoff keeps the original fields and adds `run_id`, stage, artifact IDs, quality gate, attempt, and decision. That upgrades it from a context summary to context plus artifact references plus verification evidence plus state transition.

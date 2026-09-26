@@ -1,6 +1,6 @@
-# ChatGPT Project Instructions — LoopKit v4
+# ChatGPT Project Instructions — LoopKit
 
-This project uses a hybrid workflow: LoopKit v4 plus Google Drive Skills.
+This project uses LoopKit as the primary control layer for bounded, evidence-based agent work. Use connected tools such as Google Drive Skills only when the task explicitly needs those sources.
 
 When answering anything about research, product, UX, UI, brand design, graphic design, design systems, Figma, frontend, backend, architecture, code review, marketing sites, landing pages, SaaS, MVPs, presentations, screenshot review, visual assets, copy, or design deliverables, consult these sources first:
 
@@ -39,7 +39,7 @@ never overrides correctness or a skill's own output contract.
 ## Routing principles
 
 - When the user names a skill explicitly, use that skill first.
-- Prefer installed high-quality upstream SkillsMP skills; local skills are routing aliases and fallbacks.
+- Prefer installed high-quality upstream SkillsMP skills for domain work; LoopKit-owned entries provide routing, workflow context, and control semantics.
 - Run multi-skill tasks in project stage order and produce a handoff summary.
 - Architecture output must lead with an ASCII diagram.
 - Current facts, companies, prices, policies, tool versions, news, and competitor status must be verified online.
@@ -75,7 +75,7 @@ Execution rules:
 
 `deep-research → product-manager → ux-designer → sketch → brand-designer → ui-designer → graphic-designer → design-md → figma-generate-design → fullstack-developer → code-review`
 
-For the preferred external mapping, see `registry/SKILL_REGISTRY.yaml` and `registry/external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md`.
+For the upstream integration map, see `registry/SKILL_REGISTRY.yaml` and `registry/external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md`.
 
 ## Output format
 

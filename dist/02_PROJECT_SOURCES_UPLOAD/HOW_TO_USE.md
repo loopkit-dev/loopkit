@@ -1,4 +1,4 @@
-# How to Use LoopKit v4
+# How to Use LoopKit
 
 ## 1. ChatGPT Project
 
@@ -19,14 +19,14 @@ python3 scripts/validate_project.py   # fails if anything derived is stale or a 
 
 Never edit a file under `dist/`, a Skill zip, or a copied block in `skills/loopkit/references/` by hand; `build.py` overwrites it.
 
-## 3. Legacy workflows
+## 3. Workflow modes
 
-The v4 runtime is opt-in by default. Existing workflows retain their previous sequential behavior unless marked as loop-enabled.
+The Loop Runtime is opt-in. A workflow runs sequentially unless it is marked `loop_enabled: true`.
 
-## 4. Pilot workflow
+## 4. Primary loop workflow
 
-`workflows/build-and-review.md` is the first loop-enabled pilot. Use it to validate the control model before migrating larger workflows.
+`workflows/build-and-review.md` is the primary loop-enabled workflow. Use it as the reference for implementation, validation, review, retry, and backtrack behavior.
 
 ## 5. External Skills
 
-Install upstream SkillsMP packages separately. This repository contains routing metadata and local orchestration, not republished copies of third-party skill manuals.
+Install upstream SkillsMP packages separately when exact upstream behavior is required. LoopKit contains routing metadata and orchestration rules, not republished copies of third-party skill manuals.

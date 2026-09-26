@@ -3,10 +3,10 @@ document_type: project_agent_router
 version: 2.0.0
 language: en
 project: loopkit
-purpose: Let an AI Agent reliably select, combine, and invoke skill sources inside this project, preferring existing popular SkillsMP skills
+purpose: Let an AI Agent reliably select LoopKit workflows, invoke the right skill source, and hand off evidence between stages
 primary_manifest: AI_Agent_Skill_Manifest.md
 router_aliases:
-  # Routing aliases only; these are not uploadable Skill packages.
+  # LoopKit routing names. Some resolve to upstream packages; `loopkit` itself is shipped here.
   # Definitions live in registry/SKILL_REGISTRY.yaml#skills
   - deep-research
   - product-manager
@@ -23,7 +23,7 @@ local_skill_packages:
   # Skill packages this repository actually ships; these paths must exist.
   - ready-skills/loopkit/skill.zip
 external_skill_install:
-  # Upstream SkillsMP packages and their `npx skills add` commands.
+  # Optional upstream packages and their `npx skills add` commands.
   source_of_truth: registry/SKILL_REGISTRY.yaml#external_skills
 canonical_pipeline:
   - deep-research
@@ -39,17 +39,17 @@ canonical_pipeline:
   - code-review
 ---
 
-# PROJECT_AGENT_ROUTER.md
+# LoopKit Agent Router
 
-> v4 note: this file keeps the v3.x SkillsMP-first routing rules and adds the Loop Runtime control layer. The v3.x headings in later sections record how the rules evolved; they do not describe the current project version.
+This file is the routing entry point for LoopKit. It defines how an agent chooses a workflow, resolves domain skills, and hands evidence into the Loop Runtime.
 
-## 0. SkillsMP external-skill-first principle
+## 0. Capability routing principle
 
-This project prefers popular skills that already exist on SkillsMP. It does not author a duplicate skill for a capability that mature upstream skills already cover.
+LoopKit keeps control logic in this repository and routes domain work to the best available skill source. When a mature upstream SkillsMP skill is installed, the router can use it directly. When it is not installed, the local routing name still gives the agent a clear role, expected output, and handoff boundary.
 
-Preferred external skill mapping:
+Preferred capability mapping:
 
-| Local routing alias | Preferred external skill | Used for |
+| LoopKit routing name | Preferred upstream skill | Used for |
 |---|---|---|
 | `product-manager` | `product-capability` | PRD / roadmap / product discussion to engineering capability plan, constraints, interfaces, open questions |
 | `ux-designer`, `ui-designer` | `ui-ux-pro-max` | UX, UI, components, forms, accessibility, responsiveness, visual quality |
@@ -71,16 +71,16 @@ Selection rules:
 external_skill_selection:
   prefer_existing_skillsmp_skill: true
   if_external_skill_installed: use_external_skill_directly
-  if_external_skill_missing: use_local_alias_wrapper_and_note_limitation
+  if_external_skill_missing: use_loopkit_routing_role_and_note_limitation
   do_not_copy_long_third_party_skill_md: true
 ```
 
-This file is the AI Agent routing entry point for the project. It does not replace each skill's own `SKILL.md`. It tells the Agent which source to read when, how to select a skill, how to combine skills, and how to hand results from one step to the next.
+This file does not replace each skill's own `SKILL.md`. It tells the Agent which source to read when, how to select a skill, how to combine skills, and how to hand results from one step to the next.
 
-## 0.1 v4 Loop Runtime control layer
+## 0.1 Loop Runtime control layer
 
 - `loopkit` is a control-layer meta skill implementing the Loop Engineering methodology. It does not replace domain skills such as `product-manager`, `ui-designer`, `fullstack-developer`, or `code-review`.
-- The Loop Runtime is not enabled automatically for every workflow. The current pilot is `build_and_review`.
+- The Loop Runtime is not enabled automatically for every workflow. The primary loop-enabled workflow is `build_and_review`.
 - A loop-enabled workflow must follow `runtime/LOOP_RUNTIME.md` together with the schemas, policies, and evaluators.
 - Standard decisions: `pass` / `retry` / `backtrack` / `human_gate` / `fail` / `complete`.
 - A retry requires failure evidence and a changed strategy. A backtrack must target a declared upstream stage. A Human Gate must not be approved by the Agent itself.
@@ -376,7 +376,7 @@ limitations:
   code_review_should_not_claim_tests_passed_without_running_or_evidence: true
 ```
 
-## v3.4 additional routes
+## Additional design routes
 
 ```yaml
 brand_design:
@@ -388,9 +388,9 @@ ui_design_enhanced:
   use: [ui-ux-pro-max, popular-web-designs, visual-design-foundations, design-system-patterns, tailwind-design-system, ui-designer]
 ```
 
-## 9. v4 Loop Runtime routing rules
+## 9. Loop Runtime routing rules
 
-LoopKit v4 keeps the existing SkillsMP-first skill router and adds a runtime control layer.
+LoopKit combines capability routing with a runtime control layer.
 
 ```text
 Intent -> Workflow -> Stage -> Skill -> Execute -> Evaluate -> Decision -> Transition
@@ -404,7 +404,7 @@ Responsibility boundaries:
 - Decision Engine: emits exactly one of `pass | retry | backtrack | human_gate | fail | complete`, based on the evaluation and the policies.
 - State Store: records stage status, attempts, artifacts, counters, blockers, and human decisions.
 
-### v4 pilot
+### Primary loop-enabled workflow
 
 `build_and_review` is the first loop-enabled workflow. Its execution rules live in `workflows/build-and-review.md`.
 

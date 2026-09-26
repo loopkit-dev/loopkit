@@ -48,7 +48,7 @@ try:
     if set(loop.get('decisions', [])) != required_decisions:
         errors.append('registry loop_runtime decisions do not match required set')
     if 'build_and_review' not in loop.get('pilot_workflows', []):
-        errors.append('build_and_review is not registered as a pilot workflow')
+        errors.append('build_and_review is not registered as the primary loop workflow')
 except Exception as exc:
     errors.append(f'registry semantic check: {exc}')
 
@@ -315,4 +315,4 @@ print(f'Installable skills: {len(skill_dirs)}')
 print(f'Workflows structurally checked: {workflows_checked}')
 print(f'Behaviour evals: {evals_checked}')
 print('Derived files: up to date')
-print('Loop pilot: build_and_review')
+print('Primary loop workflow: build_and_review')

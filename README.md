@@ -6,6 +6,18 @@ LoopKit adds a bounded execution loop to AI coding agents: do the work, check th
 result against evidence, then decide whether to pass, retry with a changed
 strategy, backtrack, stop for a human decision, fail, or complete.
 
+## Choose Your Path
+
+| You want to... | Go here | First action |
+|---|---|---|
+| Install LoopKit in a project | [Quick Start](#quick-start) | Run `npx skills add loopkit-dev/loopkit` |
+| Ask Codex or another agent to loop on a task | [Use It in Codex or Another Agent](#2-use-it-in-codex-or-another-agent) | Copy the `$loopkit` prompt |
+| Understand how LoopKit decides what happens next | [Core Concepts](#core-concepts) | Read the six runtime decisions |
+| Maintain this repository | [Repository Workflow](#repository-workflow) | Run `python3 scripts/validate_project.py` |
+| Upload LoopKit into a ChatGPT Project | [ChatGPT Project Setup](#chatgpt-project-setup) | Use the generated files under `dist/` |
+
+## Copy-Paste Start
+
 Install it in a project:
 
 ```bash
@@ -18,6 +30,15 @@ Then ask your agent to use it:
 Use loopkit to implement rate limiting on /api/search.
 Run tests each attempt, retry at most three times, then review the result.
 Stop and ask me before touching production.
+```
+
+Expected progress output looks like this:
+
+```text
+implementation  attempt 1  →  retry       tests failed, strategy changed: narrow the fix
+implementation  attempt 2  →  pass        validation command passed
+review          attempt 1  →  pass        no blocking findings
+                           →  complete
 ```
 
 ## Why LoopKit Exists
@@ -134,12 +155,26 @@ agent-specific skill directories when supported by the local toolchain.
 
 ### 2. Use It in Codex or Another Agent
 
-Name LoopKit in your prompt and give the goal plus evidence you expect:
+Name LoopKit in your prompt and give the goal, acceptance evidence, and limits:
 
 ```text
 $loopkit Fix the failing tests in this repository.
 Acceptance: python3 scripts/validate_project.py passes.
 Limits: retry implementation at most 3 times.
+```
+
+More prompt shapes:
+
+```text
+$loopkit Implement the feature described in docs/spec.md.
+Acceptance: tests and production build pass.
+Review: run code review after implementation.
+```
+
+```text
+$loopkit Improve this README.
+Acceptance: generated dist README is updated and validation passes.
+Do not change runtime behavior.
 ```
 
 For a code-changing goal with no custom workflow, LoopKit uses the default
@@ -168,6 +203,17 @@ If a run is persisted, state is stored under:
 
 That directory records current state, events, evaluations, and artifact
 metadata. You can ignore or commit it according to your project policy.
+
+## Common Tasks
+
+| Task | Command or prompt |
+|---|---|
+| Install the Skill | `npx skills add loopkit-dev/loopkit` |
+| Validate this repository | `python3 scripts/validate_project.py` |
+| Regenerate derived files | `python3 scripts/build.py` |
+| Check generated files without writing | `python3 scripts/build.py --check` |
+| Ask for a bounded implementation loop | `$loopkit Implement <goal>. Acceptance: <check>. Limits: retry at most 3 times.` |
+| Resume an unfinished run | `$loopkit Continue the unfinished run under .loopkit/runs/.` |
 
 ## Repository Workflow
 
@@ -238,7 +284,7 @@ Current workflow files:
 - `workflows/prd-to-development.md`
 - `workflows/website-from-idea-to-code.md`
 
-`build_and_review` is the first loop-enabled pilot. It implements, evaluates
+`build_and_review` is the primary loop-enabled workflow. It implements, evaluates
 against real build evidence, reviews the result, and backtracks to
 implementation when review finds a blocking issue.
 
@@ -270,6 +316,47 @@ Changelog files:
 When you change runtime rules, add or update eval scenarios in `evals/loopkit/`.
 When you change source documentation or workflow files, run the build and
 validation commands before publishing.
+
+## Troubleshooting
+
+### `ModuleNotFoundError: No module named 'yaml'`
+
+**Cause:** `scripts/build.py` and `scripts/validate_project.py` use PyYAML.
+
+**Solution:** install PyYAML in your Python environment, then rerun validation:
+
+```bash
+python3 -m pip install PyYAML
+python3 scripts/validate_project.py
+```
+
+### `build.py --check` reports stale files
+
+**Cause:** a source file changed without regenerating derived files.
+
+**Solution:**
+
+```bash
+python3 scripts/build.py
+python3 scripts/validate_project.py
+```
+
+### A LoopKit run paused at `human_gate`
+
+**Cause:** the requested action needs a human decision, such as production,
+permission, destructive, or scope-changing work.
+
+**Solution:** answer the option shown by the agent. The run can continue from
+`.loopkit/runs/<run_id>/`.
+
+### The Skill installs, but repository workflows are missing
+
+**Cause:** the installed Skill is self-contained and carries only its own
+runtime references. The full repository also contains registry, workflow, and
+distribution files.
+
+**Solution:** use this repository when editing LoopKit itself. Use the installed
+Skill when you only need bounded loop execution in another project.
 
 ## Boundaries
 

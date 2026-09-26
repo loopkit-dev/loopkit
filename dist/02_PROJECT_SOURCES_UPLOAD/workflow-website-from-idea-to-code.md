@@ -1,4 +1,4 @@
-# Website from Idea to Code v3.4
+# Website from Idea to Code
 
 For marketing sites, landing pages, brand sites, SaaS product pages, and campaign pages.
 
@@ -33,6 +33,6 @@ For architecture, technical approach, module breakdown, deployment, database/API
 For graphic design work: prefer `canvas-design` for posters and static art, `ckmbanner-design` for banners, social images, ads, and print banners, and `baoyu-infographic` for infographics and visual summaries. When the external skill is not installed, fall back to the local `graphic-designer` alias.
 
 
-## v3.4 Brand Designer
+## Brand Designer Routing
 
 Add `brand-designer` before detailed UI or graphic design whenever brand identity, VI, logo direction, brand page, campaign KV, or brand deck is part of the task.

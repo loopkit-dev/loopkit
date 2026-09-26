@@ -1,4 +1,4 @@
-# Launch Readiness v3.4
+# Launch Readiness
 
 ```yaml
 workflow: launch_readiness
@@ -15,6 +15,6 @@ Scope of the check: release scope, critical path, environment variables, depende
 For architecture, technical approach, module breakdown, deployment, database/API, information architecture, or code structure, lead with an ASCII architecture diagram and explain afterwards.
 
 
-## v3.4 Brand Designer
+## Brand Designer Routing
 
 Add `brand-designer` before detailed UI or graphic design whenever brand identity, VI, logo direction, brand page, campaign KV, or brand deck is part of the task.

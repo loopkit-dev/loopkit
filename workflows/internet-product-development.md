@@ -1,8 +1,8 @@
-# Internet Product Development Workflow v3.4
+# Internet Product Development
 
-The complete flow for an internet software product, from idea to pre-launch checks. Since v3.4 it prefers existing popular SkillsMP skills; local skill names act as routing aliases and fallback wrappers.
+The complete LoopKit flow for an internet software product, from idea to pre-launch checks. It routes each stage to the best available skill source while keeping handoff and quality expectations consistent.
 
-## External-first Steps
+## Stage Order
 
 1. `deep-research`: industry, competitors, trends, users, and market evidence
 2. `product-capability` / `product-manager`: PRD intent, roadmap, and product discussion to an engineering capability plan, constraints, interfaces, and open questions
@@ -25,6 +25,6 @@ For architecture, technical approach, module breakdown, deployment, database/API
 For graphic design work: prefer `canvas-design` for posters and static art, `ckmbanner-design` for banners, social images, ads, and print banners, and `baoyu-infographic` for infographics and visual summaries. When the external skill is not installed, fall back to the local `graphic-designer` alias.
 
 
-## v3.4 Brand Designer
+## Brand Designer Routing
 
 Add `brand-designer` before detailed UI or graphic design whenever brand identity, VI, logo direction, brand page, campaign KV, or brand deck is part of the task.

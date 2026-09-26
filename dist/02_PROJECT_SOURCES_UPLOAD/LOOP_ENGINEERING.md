@@ -1,8 +1,8 @@
-# Loop Engineering for LoopKit v4
+# Loop Engineering for LoopKit
 
 ## 1. Purpose
 
-LoopKit v4 introduces a Loop Runtime above the existing Skill Router and workflows.
+LoopKit defines a Loop Runtime above the Skill Router and workflow library.
 
 The runtime does not replace `deep-research`, `product-manager`, `ux-designer`, `ui-designer`, `fullstack-developer`, `code-review`, or external SkillsMP skills. It coordinates them.
 

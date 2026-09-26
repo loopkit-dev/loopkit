@@ -1,10 +1,10 @@
-# SkillsMP Popular Internet Software Development Skills
+# LoopKit Upstream Skill Integrations
 
-This package prefers existing popular SkillsMP skills instead of inventing new standalone skill manuals. The LoopKit router should use these external skills when the user asks for product, UX/UI, graphic design, design systems, architecture, frontend/backend/API, or code review work.
+LoopKit owns the workflow and runtime control layer. For domain work, it can route to mature upstream SkillsMP skills when they are installed. This file records those optional integrations without republishing their full manuals.
 
-## Primary External Skills
+## Primary Upstream Skills
 
-| Local Router Alias | Existing SkillsMP Skill | Author / Repository | Stars observed | Use For | Install / Source |
+| LoopKit routing name | Upstream SkillsMP skill | Author / Repository | Stars observed | Use For | Install / Source |
 |---|---|---|---:|---|---|
 | product-manager | product-capability | affaan-m / everything-claude-code | 181,389 | PRD-to-capability planning, constraints, invariants, interfaces, unresolved implementation decisions | `npx skills add affaan-m/everything-claude-code` |
 | ux-designer / ui-designer | ui-ux-pro-max | nextlevelbuilder / ui-ux-pro-max-skill | 75,985 | UX, UI, design systems, component styling, accessibility, responsive layouts, UI code review | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` |
@@ -23,7 +23,7 @@ This package prefers existing popular SkillsMP skills instead of inventing new s
 ## Routing Preference
 
 1. If an external SkillsMP skill is installed, use it directly.
-2. If the external skill is not installed, use the local router alias and follow the summarized behavior in `registry/SKILL_REGISTRY.yaml`.
+2. If the external skill is not installed, use the LoopKit routing name and follow the summarized behavior in `registry/SKILL_REGISTRY.yaml`.
 3. Do not copy long third-party `SKILL.md` content into this package. Link to the source and install the original package when exact behavior is required.
 4. For architecture requests, always output a concise ASCII diagram first, then use `architecture-diagram` or the closest installed architecture/design skill for detailed visual diagrams.
 5. For graphic design requests, route by subtask: posters/static art -> `canvas-design`; banners/social/ad/print visuals -> `ckmbanner-design`; infographics/visual summaries -> `baoyu-infographic`.
@@ -33,11 +33,11 @@ This package prefers existing popular SkillsMP skills instead of inventing new s
 These were selected because they are high-star or high-visibility existing SkillsMP entries relevant to internet software development: product capability planning, UX/UI, visual exploration, real-world web design systems, frontend/backend/API engineering, architecture diagrams, coding standards, and code review, and graphic design assets.
 
 
-## v3.4 Brand Design and UI Design Additions
+## Brand Design and UI Design Integrations
 
 ### Brand Designer routing
 
-Local alias: `brand-designer`
+LoopKit routing name: `brand-designer`
 
 Prefer existing SkillsMP skills instead of inventing a new upstream skill:
 
@@ -62,9 +62,9 @@ npx skills add nextlevelbuilder/ui-ux-pro-max-skill
 npx skills add nexu-io/open-design
 ```
 
-### UI Designer routing enhancement
+### UI Designer routing
 
-Local alias: `ui-designer`
+LoopKit routing name: `ui-designer`
 
 Preferred sequence:
 

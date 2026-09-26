@@ -14,7 +14,7 @@ external_first_steps:
   - coding-standards + code-review-excellence / code-review
 ```
 
-This workflow is sequential and is not loop-enabled. It keeps the v3.x stage-ordered semantics; see `docs/MIGRATION_v3_6_to_v4.md` for the migration rule.
+This workflow is sequential and is not loop-enabled. Use `build_and_review` when the work needs bounded implementation, verification, and review loops.
 
 ## Notes
 

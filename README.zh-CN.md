@@ -4,6 +4,18 @@
 
 LoopKit 为 AI 编码 Agent 提供一个有边界的执行循环：执行任务、根据真实证据检查结果，然后决定 `pass`、调整策略后 `retry`、`backtrack`、进入 `human_gate`、`fail` 或 `complete`。
 
+## 选择你的路径
+
+| 你想要... | 去这里 | 第一步 |
+|---|---|---|
+| 在项目中安装 LoopKit | [快速开始](#快速开始) | 运行 `npx skills add loopkit-dev/loopkit` |
+| 让 Codex 或其他 Agent 循环执行任务 | [在 Codex 或其他 Agent 中使用](#2-在-codex-或其他-agent-中使用) | 复制 `$loopkit` prompt |
+| 理解 LoopKit 如何决定下一步 | [核心概念](#核心概念) | 阅读六个 runtime decisions |
+| 维护这个仓库 | [仓库工作流](#仓库工作流) | 运行 `python3 scripts/validate_project.py` |
+| 上传到 ChatGPT Project | [ChatGPT Project 配置](#chatgpt-project-配置) | 使用 `dist/` 下的生成文件 |
+
+## 复制即用
+
 在项目中安装：
 
 ```bash
@@ -16,6 +28,15 @@ npx skills add loopkit-dev/loopkit
 Use loopkit to implement rate limiting on /api/search.
 Run tests each attempt, retry at most three times, then review the result.
 Stop and ask me before touching production.
+```
+
+预期进度输出类似：
+
+```text
+implementation  attempt 1  →  retry       tests failed, strategy changed: narrow the fix
+implementation  attempt 2  →  pass        validation command passed
+review          attempt 1  →  pass        no blocking findings
+                           →  complete
 ```
 
 ## 为什么需要 LoopKit
@@ -127,12 +148,26 @@ npx skills add loopkit-dev/loopkit
 
 ### 2. 在 Codex 或其他 Agent 中使用
 
-在 prompt 中点名 LoopKit，并给出目标和你期望的证据：
+在 prompt 中点名 LoopKit，并给出目标、验收证据和限制：
 
 ```text
 $loopkit Fix the failing tests in this repository.
 Acceptance: python3 scripts/validate_project.py passes.
 Limits: retry implementation at most 3 times.
+```
+
+更多 prompt 形态：
+
+```text
+$loopkit Implement the feature described in docs/spec.md.
+Acceptance: tests and production build pass.
+Review: run code review after implementation.
+```
+
+```text
+$loopkit Improve this README.
+Acceptance: generated dist README is updated and validation passes.
+Do not change runtime behavior.
 ```
 
 如果目标会修改代码且没有提供自定义 workflow，LoopKit 会使用默认的 `build_and_review` workflow：
@@ -159,6 +194,17 @@ review          attempt 1  →  pass        no blocking findings
 ```
 
 该目录记录当前状态、events、evaluations 和 artifact metadata。你可以根据项目策略忽略或提交它。
+
+## 常见任务
+
+| 任务 | 命令或 prompt |
+|---|---|
+| 安装 Skill | `npx skills add loopkit-dev/loopkit` |
+| 验证这个仓库 | `python3 scripts/validate_project.py` |
+| 重新生成派生文件 | `python3 scripts/build.py` |
+| 只检查生成文件是否最新 | `python3 scripts/build.py --check` |
+| 请求有边界的实现循环 | `$loopkit Implement <goal>. Acceptance: <check>. Limits: retry at most 3 times.` |
+| 恢复未完成 run | `$loopkit Continue the unfinished run under .loopkit/runs/.` |
 
 ## 仓库工作流
 
@@ -229,7 +275,7 @@ Loop enablement 是 opt-in。没有 `loop_enabled: true` 的 workflow 会保持�
 - `workflows/prd-to-development.md`
 - `workflows/website-from-idea-to-code.md`
 
-`build_and_review` 是第一个启用 loop 的 pilot workflow。它会执行实现、根据真实 build evidence 评估结果、review 结果，并在 review 发现 blocking issue 时 backtrack 到 implementation。
+`build_and_review` 是主要的 loop-enabled workflow。它会执行实现、根据真实 build evidence 评估结果、review 结果，并在 review 发现 blocking issue 时 backtrack 到 implementation。
 
 ## ChatGPT Project 配置
 
@@ -254,6 +300,42 @@ Changelog 文件：
 - `docs/changelog/CHANGELOG_v4_1.md`
 
 当你修改 runtime rules 时，请在 `evals/loopkit/` 中新增或更新 eval scenarios。当你修改源文档或 workflow 文件时，请在发布前运行 build 和 validation commands。
+
+## Troubleshooting / 故障排查
+
+### `ModuleNotFoundError: No module named 'yaml'`
+
+**原因：** `scripts/build.py` 和 `scripts/validate_project.py` 使用 PyYAML。
+
+**解决：** 在你的 Python 环境中安装 PyYAML，然后重新运行验证：
+
+```bash
+python3 -m pip install PyYAML
+python3 scripts/validate_project.py
+```
+
+### `build.py --check` 报告 stale files
+
+**原因：** 源文件已修改，但派生文件还没有重新生成。
+
+**解决：**
+
+```bash
+python3 scripts/build.py
+python3 scripts/validate_project.py
+```
+
+### LoopKit run 暂停在 `human_gate`
+
+**原因：** 请求的动作需要人工决策，例如生产环境、权限、破坏性操作或范围变更。
+
+**解决：** 回答 Agent 给出的选项。run 可以从 `.loopkit/runs/<run_id>/` 继续。
+
+### Skill 已安装，但找不到仓库 workflows
+
+**原因：** 已安装的 Skill 是自包含的，只携带自己的 runtime references。完整仓库还包含 registry、workflow 和 distribution files。
+
+**解决：** 编辑 LoopKit 本身时使用此仓库；只在其他项目中执行 bounded loop 时使用已安装的 Skill。
 
 ## 能力边界
 

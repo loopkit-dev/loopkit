@@ -1,19 +1,19 @@
 version: 2.0
 updated: '2026-09-21'
-router_mode: dynamic_with_loop_runtime
-source_policy: prefer_existing_popular_skillsmp_skills
+router_mode: loopkit_dynamic_router
+source_policy: loopkit_control_with_optional_upstream_skills
 routing_rules:
   default_behavior:
   - detect_user_intent
   - match_intent_to_skill_triggers
-  - prefer_external_popular_skills_if_installed
+  - prefer_configured_upstream_skills_if_installed
   - select_single_skill_or_workflow
   - execute_skills_in_stage_order
   - produce_skill_specific_outputs
   - create_handoff_summary_when_multi_skill
   selection_priority:
   - explicitly_named_skill
-  - external_skillsmp_popular_skill_match
+  - configured_upstream_skill_match
   - exact_trigger_match
   - task_stage_match
   - input_type_match
@@ -23,18 +23,18 @@ routing_rules:
     allow_parallel: false
     require_handoff_summary: true
   fallback:
-    if_external_skill_not_installed: use_local_alias_wrapper_and_note_limitation
+    if_external_skill_not_installed: use_loopkit_routing_role_and_note_limitation
     if_no_skill_matches: answer_normally_and_explain_no_specific_skill_was_selected
     if_skill_missing: use_closest_existing_skill_and_note_limitation
 # NOTE: every `triggers` list below intentionally keeps non-English keywords.
 # They are input-matching patterns, not documentation; translating them would break
 # routing for prompts written in those languages. All prose in this project is English.
 external_skill_policy:
-  principle: Do not invent a new skill when an existing high-quality popular SkillsMP skill covers the task.
+  principle: Keep LoopKit focused on workflow control; use mature upstream SkillsMP skills for domain work when available.
   source_file: registry/external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md
   install_notes:
   - Use the external package command in `external_skills` when exact third-party behavior is needed.
-  - Local uploadable skills in this package are fallback router wrappers, not replacements for the upstream SkillsMP skills.
+  - LoopKit routing names provide project context and handoff expectations; they are not replacements for upstream SkillsMP skills.
   - Do not copy long third-party SKILL.md content into this package unless license and provenance are explicitly reviewed.
 external_skills:
   i-have-adhd:
@@ -46,9 +46,10 @@ external_skills:
     replaces_or_extends: []
     use_for: response shaping for a reader with ADHD; applied as a global output convention, not routed by intent
     note: >-
-      The rules are mirrored into global_output_conventions.response_shape_convention
-      so they apply even when the upstream package is not installed. The upstream
-      SKILL.md is not republished here; install it when exact upstream behaviour is needed.
+      The response-shape rules are represented in
+      global_output_conventions.response_shape_convention so LoopKit runs have a
+      consistent format. Install the upstream package when exact upstream
+      behaviour is needed.
   product-capability:
     author: affaan-m
     repository: affaan-m/everything-claude-code
@@ -804,7 +805,7 @@ skills:
     - figma-generate-design
 workflows:
   internet_product_development:
-    description: full internet software workflow from research to release review, preferring external popular SkillsMP skills
+    description: full LoopKit internet software workflow from research to release review, routing each stage to the best available skill source
       where possible
     steps:
     - deep-research
