@@ -2,7 +2,19 @@
 
 [English](./README.md) | 简体中文
 
-LoopKit 为 AI 编码 Agent 提供一个有边界的执行循环：执行任务、根据真实证据检查结果，然后决定 `pass`、调整策略后 `retry`、`backtrack`、进入 `human_gate`、`fail` 或 `complete`。
+LoopKit 是面向 AI 编码 Agent 的控制层。它会把开放式请求变成一个有边界的执行循环：执行任务、根据真实证据检查结果，然后决定 `pass`、调整策略后 `retry`、`backtrack`、进入 `human_gate`、`fail` 或 `complete`。
+
+当你希望 Agent 持续推进，直到结果真的被测试、构建、review findings 或其他明确验收信号支持时，就可以使用 LoopKit。
+
+## 快速概览
+
+| 项目 | LoopKit 的答案 |
+|---|---|
+| 它是什么 | 一个 Skill，加上一组用于有边界 Agent 执行的 workflow / runtime specs |
+| 它控制什么 | 阶段顺序、尝试次数、evaluator evidence、retries、backtracks 和 human gates |
+| 你输入什么 | `$loopkit <goal>. Acceptance: <evidence>. Limits: <bounds>.` |
+| 你会得到什么 | 固定格式的进度行，展示 stage、attempt、decision 和 evidence |
+| 它不是什么 | 托管服务、后台 daemon、调度器，或测试体系的替代品 |
 
 ## 选择你的路径
 
@@ -25,7 +37,7 @@ npx skills add loopkit-dev/loopkit
 然后让你的 Agent 使用它：
 
 ```text
-Use loopkit to implement rate limiting on /api/search.
+$loopkit Implement rate limiting on /api/search.
 Run tests each attempt, retry at most three times, then review the result.
 Stop and ask me before touching production.
 ```
@@ -38,6 +50,24 @@ implementation  attempt 2  →  pass        validation command passed
 review          attempt 1  →  pass        no blocking findings
                            →  complete
 ```
+
+## LoopKit 的使用体验
+
+你给 LoopKit 四类信息：
+
+- **Goal：** 你要完成的变更或调查。
+- **Evidence：** 能证明成功的命令、测试、review 或 artifact。
+- **Limits：** retry 预算、范围边界，以及需要授权的动作。
+- **Context：** Agent 应该使用的文件、规格、ticket 或产品约束。
+
+LoopKit 会给 Agent 一个有纪律的继续方式：
+
+- 执行当前 stage
+- 收集 evidence
+- 说明 decision
+- 在 retry 前改变策略
+- 需要人工决策时暂停
+- 只有满足最终条件后才完成
 
 ## 为什么需要 LoopKit
 
@@ -146,6 +176,12 @@ npx skills add loopkit-dev/loopkit
 
 在本地工具链支持时，该安装命令会将 Skill 放到 `.agents/skills/`，并链接到各 Agent 自己的 Skill 目录。
 
+安装后，目标项目中应该会出现类似这样的本地 Skill 入口：
+
+```text
+.agents/skills/loopkit/SKILL.md
+```
+
 ### 2. 在 Codex 或其他 Agent 中使用
 
 在 prompt 中点名 LoopKit，并给出目标、验收证据和限制：
@@ -238,6 +274,16 @@ python3 scripts/validate_project.py
 - `skills/loopkit/references/`
 
 请修改项目源文件，然后重新运行 build script。
+
+### 源文件 vs 生成文件
+
+| 如果你要修改... | 先改这里 | 然后运行 |
+|---|---|---|
+| 项目概览 | `README.md` 和 `README.zh-CN.md` | `python3 scripts/build.py` |
+| ChatGPT Project instructions | `docs/CHATGPT_PROJECT_INSTRUCTIONS.md` | `python3 scripts/build.py` |
+| Workflow 行为 | `workflows/*.md` | `python3 scripts/build.py` |
+| Runtime policies 或 schemas | `runtime/` | `python3 scripts/build.py` |
+| Skill routing metadata | `registry/` | `python3 scripts/build.py` |
 
 ## 已安装 Skill 的内容
 
