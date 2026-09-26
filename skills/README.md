@@ -9,4 +9,4 @@ Currently bundled:
 
 - `loopkit/` — v4 control-plane Meta Skill.
 
-Third-party SkillsMP skill sources are intentionally not copied into this project. Install them from their original repositories using the commands indexed in `external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md`.
+Third-party SkillsMP skill sources are intentionally not copied into this project. Install them from their original repositories using the commands indexed in `registry/external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md`.

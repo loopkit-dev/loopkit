@@ -47,9 +47,11 @@ def dist_sources():
     for src in sorted((ROOT / 'docs').glob('*.md')):
         if src.name != 'CHATGPT_PROJECT_INSTRUCTIONS.md':
             m[f'{d}/{src.name}'] = f'docs/{src.name}'
-    for rel in ['README.md', 'CHANGELOG_v4_0.md', 'CHANGELOG_v4_1.md']:
+    for rel in ['README.md', 'README.zh-CN.md']:
         m[f'{d}/{rel}'] = rel
-    m[f'{d}/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md'] = 'external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md'
+    for rel in ['CHANGELOG_v4_0.md', 'CHANGELOG_v4_1.md']:
+        m[f'{d}/{rel}'] = f'docs/changelog/{rel}'
+    m[f'{d}/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md'] = 'registry/external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md'
     m[f'{d}/SKILL_REGISTRY.yaml'] = 'registry/SKILL_REGISTRY.yaml'
     m[f'{d}/VALIDATION_v4.txt'] = 'validation/v4_complete_project_validation_summary.txt'
     m[f'{d}/LOOP_RUNTIME.md'] = 'runtime/LOOP_RUNTIME.md'

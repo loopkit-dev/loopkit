@@ -31,7 +31,7 @@ routing_rules:
 # routing for prompts written in those languages. All prose in this project is English.
 external_skill_policy:
   principle: Do not invent a new skill when an existing high-quality popular SkillsMP skill covers the task.
-  source_file: external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md
+  source_file: registry/external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md
   install_notes:
   - Use the external package command in `external_skills` when exact third-party behavior is needed.
   - Local uploadable skills in this package are fallback router wrappers, not replacements for the upstream SkillsMP skills.

@@ -15,6 +15,13 @@ __pycache__/
 .venv/
 venv/
 
+# Local agent/tool state
+/.agents/
+/.augment/
+/.claude/
+/.loopkit/
+/skills-lock.json
+
 # Env / secrets
 .env
 .env.*

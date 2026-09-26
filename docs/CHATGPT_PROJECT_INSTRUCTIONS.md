@@ -10,7 +10,7 @@ When answering anything about research, product, UX, UI, brand design, graphic d
 4. `docs/AI_Agent_Skill_Manifest.md`
 5. `workflows/`
 6. `runtime/` (only when a workflow explicitly enables the Loop Runtime, or the task needs looped verification)
-7. `external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md`
+7. `registry/external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md`
 8. Any available Skill, SKILL.md, or subfolder in the connected Google Drive `skills` folder
 
 ## Response shape
@@ -75,7 +75,7 @@ Execution rules:
 
 `deep-research → product-manager → ux-designer → sketch → brand-designer → ui-designer → graphic-designer → design-md → figma-generate-design → fullstack-developer → code-review`
 
-For the preferred external mapping, see `registry/SKILL_REGISTRY.yaml` and `external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md`.
+For the preferred external mapping, see `registry/SKILL_REGISTRY.yaml` and `registry/external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md`.
 
 ## Output format
 

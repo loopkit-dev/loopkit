@@ -46,7 +46,7 @@ agent_contract:
 ```yaml
 external_skill_policy:
   prefer_existing_popular_skillsmp_skills: true
-  source_file: external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md
+  source_file: registry/external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md
   do_not_copy_long_third_party_skill_md: true
   local_skills_role: routing_alias_and_fallback_wrapper
 ```

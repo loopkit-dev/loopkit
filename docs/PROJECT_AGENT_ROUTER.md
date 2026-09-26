@@ -62,7 +62,7 @@ Preferred external skill mapping:
 Sources, star counts, and install commands:
 
 ```text
-external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md
+registry/external-skills/SKILLSMP_POPULAR_INTERNET_DEV_SKILLS.md
 ```
 
 Selection rules:
