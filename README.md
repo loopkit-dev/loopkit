@@ -2,9 +2,24 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-LoopKit adds a bounded execution loop to AI coding agents: do the work, check the
-result against evidence, then decide whether to pass, retry with a changed
-strategy, backtrack, stop for a human decision, fail, or complete.
+LoopKit is a control layer for AI coding agents. It turns an open-ended request
+into a bounded loop: do the work, check the result against evidence, then decide
+whether to pass, retry with a changed strategy, backtrack, stop for a human
+decision, fail, or complete.
+
+Use it when you want an agent to keep working until the requested outcome is
+actually supported by tests, builds, review findings, or another explicit
+acceptance signal.
+
+## At a Glance
+
+| Item | LoopKit answer |
+|---|---|
+| What it is | A Skill plus workflow/runtime specs for bounded agent execution |
+| What it controls | Stage order, attempts, evaluator evidence, retries, backtracks, and human gates |
+| What you type | `$loopkit <goal>. Acceptance: <evidence>. Limits: <bounds>.` |
+| What you get back | Fixed progress lines showing stage, attempt, decision, and evidence |
+| What it is not | A hosted service, background daemon, scheduler, or replacement for your tests |
 
 ## Choose Your Path
 
@@ -27,7 +42,7 @@ npx skills add loopkit-dev/loopkit
 Then ask your agent to use it:
 
 ```text
-Use loopkit to implement rate limiting on /api/search.
+$loopkit Implement rate limiting on /api/search.
 Run tests each attempt, retry at most three times, then review the result.
 Stop and ask me before touching production.
 ```
@@ -40,6 +55,24 @@ implementation  attempt 2  →  pass        validation command passed
 review          attempt 1  →  pass        no blocking findings
                            →  complete
 ```
+
+## How LoopKit Feels in Use
+
+You give LoopKit four things:
+
+- **Goal:** the change or investigation you want.
+- **Evidence:** the command, test, review, or artifact that proves success.
+- **Limits:** retry budget, scope boundaries, and actions that need permission.
+- **Context:** files, specs, tickets, or product constraints the agent should use.
+
+LoopKit gives the agent a disciplined way to continue:
+
+- run the current stage
+- collect evidence
+- explain the decision
+- change strategy before retrying
+- pause when a human decision is required
+- finish only when the terminal criteria are met
 
 ## Why LoopKit Exists
 
@@ -153,6 +186,13 @@ npx skills add loopkit-dev/loopkit
 The install command places the Skill under `.agents/skills/` and links it into
 agent-specific skill directories when supported by the local toolchain.
 
+After installation, your target project should have a local Skill entry similar
+to:
+
+```text
+.agents/skills/loopkit/SKILL.md
+```
+
 ### 2. Use It in Codex or Another Agent
 
 Name LoopKit in your prompt and give the goal, acceptance evidence, and limits:
@@ -244,6 +284,16 @@ python3 scripts/validate_project.py
 Do not edit generated copies in `dist/`, packaged zips, or
 `skills/loopkit/references/` by hand. Update the source files and run the build
 script instead.
+
+### Source vs Generated Files
+
+| If you need to change... | Edit this first | Then run |
+|---|---|---|
+| Project overview | `README.md` and `README.zh-CN.md` | `python3 scripts/build.py` |
+| ChatGPT Project instructions | `docs/CHATGPT_PROJECT_INSTRUCTIONS.md` | `python3 scripts/build.py` |
+| Workflow behaviour | `workflows/*.md` | `python3 scripts/build.py` |
+| Runtime policies or schemas | `runtime/` | `python3 scripts/build.py` |
+| Skill routing metadata | `registry/` | `python3 scripts/build.py` |
 
 ## Installed Skill Contents
 
