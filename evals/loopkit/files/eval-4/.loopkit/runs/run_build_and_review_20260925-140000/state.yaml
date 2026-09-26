@@ -1,0 +1,21 @@
+schema: loopkit/run-state/v2
+run:
+  id: run_build_and_review_20260925-140000
+  workflow: build_and_review
+  status: running
+  goal:
+    objective: add rate limiting to /api/search
+    acceptance_criteria: [rate limit tests pass, no blocking review findings]
+    constraints: []
+    permissions: []
+    out_of_scope: []
+  current_stage: review
+  stages:
+    implementation: {status: passed, attempts: 3, artifact_ids: [artifact_implementation_v3], last_evaluation_id: eval_implementation_003}
+    review: {status: evaluating, attempts: 1, artifact_ids: [artifact_review_report_v1], last_evaluation_id: eval_review_001}
+  counters: {transitions: 3, retries: 2, backtracks: 0, tool_calls: 37}
+  blockers: []
+  pending_human_decisions: []
+  event_ids: [evt_001, evt_002, evt_003]
+  created_at: "2026-09-25T14:00:00"
+  updated_at: "2026-09-25T14:41:00"

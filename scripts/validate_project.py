@@ -285,6 +285,9 @@ try:
         errors.append('evals: evals.json has duplicate ids')
     for e in ev.get('evals', []):
         evals_checked += 1
+        for f in e.get('files', []):
+            if not (ROOT / 'evals/loopkit' / f).exists():
+                errors.append(f'evals: eval {e.get("id")} lists missing fixture {f}')
         if not e.get('prompt') or not e.get('expected_output') or not e.get('expectations'):
             errors.append(f'evals: eval {e.get("id")} needs prompt, expected_output and expectations')
     trig = json.loads((ROOT / 'evals/loopkit/trigger-evals.json').read_text())
