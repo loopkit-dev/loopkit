@@ -30,6 +30,18 @@ required = [
 ]
 
 errors = []
+DECISIONS = {'pass', 'retry', 'backtrack', 'human_gate', 'fail', 'complete'}
+
+
+def load(rel, parse=yaml.safe_load):
+    """Parse a file under ROOT, or record why it could not be read and return None."""
+    try:
+        return parse((ROOT / rel).read_text())
+    except Exception as exc:
+        errors.append(f'load: {rel}: {exc.strerror if isinstance(exc, OSError) else exc}')
+        return None
+
+
 for rel in required:
     if not (ROOT / rel).exists():
         errors.append(f'missing: {rel}')
@@ -44,15 +56,14 @@ for p in yaml_files:
 try:
     reg = yaml.safe_load((ROOT / 'registry/SKILL_REGISTRY.yaml').read_text())
     loop = reg.get('loop_runtime', {})
-    required_decisions = {'pass','retry','backtrack','human_gate','fail','complete'}
-    if set(loop.get('decisions', [])) != required_decisions:
+    if set(loop.get('decisions', [])) != DECISIONS:
         errors.append('registry loop_runtime decisions do not match required set')
     if 'build_and_review' not in loop.get('pilot_workflows', []):
         errors.append('build_and_review is not registered as the primary loop workflow')
 except Exception as exc:
     errors.append(f'registry semantic check: {exc}')
 
-workflow_text = (ROOT / 'workflows/build-and-review.md').read_text()
+workflow_text = load('workflows/build-and-review.md', str) or ''
 for token in ['pass', 'retry', 'backtrack', 'human_gate', 'complete']:
     if token not in workflow_text:
         errors.append(f'build-and-review missing transition token: {token}')
@@ -136,7 +147,7 @@ for name, rel in sorted(declared.items()):
 
 used = set()
 for p in sorted((ROOT / 'workflows').glob('*.md')) + [ROOT / 'runtime/templates/loop-workflow.yaml']:
-    used |= set(re.findall(r'profile:\s*(\S+)', p.read_text()))
+    used |= set(re.findall(r'profile:\s*(\S+)', load(str(p.relative_to(ROOT)), str) or ''))
 for name in sorted(used - set(profile_map)):
     errors.append(f'evaluator: profile "{name}" is used by a workflow but not registered')
 
@@ -179,7 +190,7 @@ except Exception as exc:
 # `npx skills add <owner>/<repo>` resolves skills/<name>/SKILL.md, so the install entry
 # point breaks silently if a Skill is ever moved back out of skills/ or shipped without
 # its manifest. Every Skill directory here must be installable.
-skill_dirs = sorted(d for d in (ROOT / 'skills').iterdir() if d.is_dir())
+skill_dirs = sorted(d for d in (ROOT / 'skills').iterdir() if d.is_dir()) if (ROOT / 'skills').is_dir() else []
 if not skill_dirs:
     errors.append('install: skills/ contains no Skill directory, so npx skills add resolves nothing')
 for d in skill_dirs:
@@ -249,13 +260,22 @@ except Exception as exc:
 # runnable as declared: a real entry stage, transitions that land on real stages, backtracks only
 # to declared upstream targets, limits no looser than retry/v1, and a pass path that completes.
 TERMINAL = {'complete', 'terminate', 'pause'}
-retry_defaults = yaml.safe_load((ROOT / 'runtime/policies/retry-policy.yaml').read_text())['defaults']
+retry_defaults = (load('runtime/policies/retry-policy.yaml') or {}).get('defaults') or {}
+for key in ('stage_max_attempts', 'same_failure_max'):
+    if not isinstance(retry_defaults.get(key), int):
+        errors.append(f'policy: retry/v1 defaults.{key} is missing, so stage limits cannot be checked')
 
 def workflow_docs():
-    yield 'runtime/templates/loop-workflow.yaml', yaml.safe_load((ROOT / 'runtime/templates/loop-workflow.yaml').read_text())
+    template = load('runtime/templates/loop-workflow.yaml')
+    if template is not None:
+        yield 'runtime/templates/loop-workflow.yaml', template
     for p in sorted((ROOT / 'workflows').glob('*.md')) + sorted((ROOT / 'skills/loopkit/references').glob('*.md')):
         for block in re.findall(r'```yaml\n(.*?)```', p.read_text(), re.S):
-            doc = yaml.safe_load(block)
+            try:
+                doc = yaml.safe_load(block)
+            except yaml.YAMLError as exc:
+                errors.append(f'yaml: {p.relative_to(ROOT)}: fenced yaml block does not parse: {exc}')
+                continue
             if isinstance(doc, dict) and doc.get('schema') == 'loopkit/workflow/v2':
                 yield str(p.relative_to(ROOT)), doc
 
@@ -286,9 +306,12 @@ for rel, doc in workflow_docs():
             if target not in ids[:n]:
                 errors.append(f'{where}: stage {sid} lists backtrack target {target!r}, which is not an earlier stage')
         policy = s.get('policy') or {}
-        for key, default in (('max_attempts', retry_defaults['stage_max_attempts']),
-                             ('same_failure_max', retry_defaults['same_failure_max'])):
-            if key in policy and policy[key] > default:
+        for key, default in (('max_attempts', retry_defaults.get('stage_max_attempts')),
+                             ('same_failure_max', retry_defaults.get('same_failure_max'))):
+            # bool is a subclass of int, so `max_attempts: true` would otherwise pass as 1.
+            if key in policy and not (type(policy[key]) is int and policy[key] >= 1):
+                errors.append(f'{where}: stage {sid} {key}={policy[key]!r} is not a positive integer')
+            elif key in policy and isinstance(default, int) and policy[key] > default:
                 errors.append(f'{where}: stage {sid} {key}={policy[key]} loosens the retry/v1 limit of {default}')
     by_id, seen, cur = {s.get('id'): s for s in stages}, set(), wf.get('entry_stage')
     while cur in by_id and cur not in seen:
@@ -299,31 +322,94 @@ for rel, doc in workflow_docs():
 if workflows_checked == 0:
     errors.append('workflow: no loopkit/workflow/v2 document found to check')
 
-# Evals: behaviour scenarios and trigger cases, in the skill-creator format.
+# Evals: behaviour scenarios and trigger cases, in the skill-creator format. Each file is checked on
+# its own, so one malformed file is reported by name and does not hide the checks after it.
 import json
 evals_checked = 0
-try:
-    ev = json.loads((ROOT / 'evals/loopkit/evals.json').read_text())
+ev = load('evals/loopkit/evals.json', json.loads)
+if ev is not None and not (isinstance(ev, dict) and isinstance(ev.get('evals'), list)
+                           and all(isinstance(e, dict) for e in ev['evals'])):
+    errors.append('evals: evals.json must be an object whose "evals" is a list of objects')
+elif ev is not None:
     if ev.get('skill_name') != 'loopkit':
         errors.append('evals: evals.json skill_name is not loopkit')
-    ids = [e.get('id') for e in ev.get('evals', [])]
+    ids = [e.get('id') for e in ev['evals']]
     if len(ids) != len(set(ids)):
         errors.append('evals: evals.json has duplicate ids')
-    for e in ev.get('evals', []):
+    for e in ev['evals']:
         evals_checked += 1
         for f in e.get('files', []):
             if not (ROOT / 'evals/loopkit' / f).exists():
                 errors.append(f'evals: eval {e.get("id")} lists missing fixture {f}')
         if not e.get('prompt') or not e.get('expected_output') or not e.get('expectations'):
             errors.append(f'evals: eval {e.get("id")} needs prompt, expected_output and expectations')
-    trig = json.loads((ROOT / 'evals/loopkit/trigger-evals.json').read_text())
-    kinds = {bool(q.get('should_trigger')) for q in trig}
-    if kinds != {True, False}:
-        errors.append('evals: trigger-evals.json needs both should_trigger true and false cases')
-    if any(not q.get('query') for q in trig):
-        errors.append('evals: trigger-evals.json has an empty query')
-except Exception as exc:
-    errors.append(f'evals check: {exc}')
+
+# Both trigger sets feed trigger_run.py, which reads q['query'] and q['should_trigger'] directly.
+# The holdout only measures overfitting while no query in it also appears in the tuning set.
+trigger_sets = {}
+for name in ('trigger-evals.json', 'trigger-evals-holdout.json'):
+    trig = load(f'evals/loopkit/{name}', json.loads)
+    if trig is None:
+        continue
+    if not (isinstance(trig, list) and all(isinstance(q, dict) for q in trig)):
+        errors.append(f'evals: {name} must be a list of {{"query", "should_trigger"}} objects')
+        continue
+    if {q.get('should_trigger') for q in trig} != {True, False}:
+        errors.append(f'evals: {name} needs both should_trigger true and false cases, as booleans')
+    if any(not isinstance(q.get('query'), str) or not q['query'].strip() for q in trig):
+        errors.append(f'evals: {name} has an empty query')
+    queries = [q.get('query') for q in trig if isinstance(q.get('query'), str)]
+    for q in sorted({q for q in queries if queries.count(q) > 1}):
+        errors.append(f'evals: {name} lists {q!r} more than once')
+    trigger_sets[name] = set(queries)
+if len(trigger_sets) == 2:
+    for q in sorted(set.intersection(*trigger_sets.values())):
+        errors.append(f'evals: {q!r} is in both trigger-evals.json and the holdout set')
+
+# Fixture runs must use the vocabulary the Skill documents, or a resume eval tests a state the
+# runtime would never write. Stage states come from the state-machine diagram, lowercased.
+sm = load('skills/loopkit/references/state-machine.md', str) or ''
+diagram = re.search(r'```text\n(.*?)```', sm, re.S)
+STAGE_STATES = {w.lower() for w in re.findall(r'\b[A-Z][A-Z_]{3,}\b', diagram.group(1))} if diagram else set()
+if not STAGE_STATES:
+    errors.append('skill: references/state-machine.md has no state diagram to check fixtures against')
+RUN_STATES = {'running', 'awaiting_human', 'completed', 'failed'}
+EVENT_FIELDS = ('run_id', 'workflow_id', 'from_stage', 'decision', 'reason', 'attempt')
+
+# Resume evals start from a run already on disk; a fixture the runtime could not read would test
+# the wrong behaviour. Each run needs a run-state/v2 state.yaml and a list-shaped events.yaml.
+for run_dir in sorted((ROOT / 'evals/loopkit/files').glob('*/.loopkit/runs/*')):
+    rel = run_dir.relative_to(ROOT)
+    missing = [f for f in ('state.yaml', 'events.yaml') if not (run_dir / f).is_file()]
+    for f in missing:
+        errors.append(f'evals: {rel}/{f} is missing')
+    if 'state.yaml' not in missing:
+        state = load(f'{rel}/state.yaml')
+        if state is not None and not (isinstance(state, dict) and state.get('schema') == 'loopkit/run-state/v2'):
+            errors.append(f'evals: {rel}/state.yaml is not loopkit/run-state/v2')
+        elif state is not None and not isinstance(state.get('run'), dict):
+            errors.append(f'evals: {rel}/state.yaml has no run mapping')
+        elif state is not None and state['run'].get('id') != run_dir.name:
+            errors.append(f'evals: {rel}/state.yaml run.id does not match its directory')
+        elif state is not None:
+            run = state['run']
+            if run.get('status') not in RUN_STATES:
+                errors.append(f'evals: {rel}/state.yaml run.status {run.get("status")!r} is not one of {sorted(RUN_STATES)}')
+            stages = run.get('stages') or {}
+            for sid, st in (stages.items() if isinstance(stages, dict) else []):
+                status = st.get('status') if isinstance(st, dict) else None
+                if STAGE_STATES and status not in STAGE_STATES:
+                    errors.append(f'evals: {rel}/state.yaml stage {sid} status {status!r} is not a state-machine state')
+    if 'events.yaml' not in missing:
+        events = load(f'{rel}/events.yaml')
+        if events is not None and not isinstance(events, list):
+            errors.append(f'evals: {rel}/events.yaml is not a list')
+        for n, ev_ in enumerate(events if isinstance(events, list) else []):
+            lacking = [f for f in EVENT_FIELDS if not isinstance(ev_, dict) or f not in ev_]
+            if lacking:
+                errors.append(f'evals: {rel}/events.yaml entry {n} lacks {", ".join(lacking)}')
+            elif ev_['decision'] not in DECISIONS:
+                errors.append(f'evals: {rel}/events.yaml entry {n} decision {ev_["decision"]!r} is not a runtime decision')
 
 if errors:
     print('VALIDATION FAILED')

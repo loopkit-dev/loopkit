@@ -16,6 +16,10 @@ PENDING -> READY -> RUNNING -> EVALUATING
 
 Workflow terminal states are `COMPLETED` and `FAILED`.
 
+In `state.yaml` these names are written in lowercase: a stage's `status` is one of `pending`, `ready`,
+`running`, `evaluating`, `passed`, `retry_pending`, `backtrack_pending`, `awaiting_human` or `failed`, and
+`run.status` is one of `running`, `awaiting_human`, `completed` or `failed`.
+
 Every transition should record:
 
 - run_id

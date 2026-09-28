@@ -6,7 +6,7 @@ Two eval sets for the `loopkit` Skill, in the format the `skill-creator` Skill r
 - `trigger-evals.json`: should-trigger and near-miss should-not-trigger queries for the Skill's `description`, in English and Chinese.
 - `trigger-evals-holdout.json`: a second trigger set that no description was tuned against. Check a candidate description on both; a gain on the first set alone is overfitting.
 
-`trigger_run.py` counts a run that never reached the model (a timeout, a CLI error, or a usage-limit reply) as an error, leaves it out of the rate, and exits with status 2. Rerun when that happens. A usage-limit reply arrives as ordinary assistant text; counted as "did not trigger", it once made three queries that trigger 9/9 look like 0/3.
+`trigger_run.py` counts a run that never reached the model (a timeout, a CLI error, or a usage-limit reply) as an error, leaves it out of the rate, and exits with status 2. Rerun when that happens. With no errors, it exits 1 when any query fails and 0 when all pass. A usage-limit reply arrives as ordinary assistant text; counted as "did not trigger", it once made three queries that trigger 9/9 look like 0/3.
 
 Run the behaviour evals with `skill-creator` ("run the evals for skills/loopkit"). `scripts/validate_project.py` checks every file here is well formed; it does not run them.
 

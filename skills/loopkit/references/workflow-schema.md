@@ -57,7 +57,7 @@ Rules:
 
 - Every non-terminal stage has at least one declared transition.
 - A stage may only backtrack to an id listed in its own `backtrack_targets`. A `backtrack:` transition without a matching entry there is invalid.
-- `evaluation_required: true` means the stage cannot pass without an evaluation result. Set it to `false` only to opt a stage out deliberately.
+- `evaluation_required: true` means the stage cannot pass without an evaluation result. Omitted, it is `true`. Set it to `false` only to opt a stage out deliberately.
 - Retry and backtrack are bounded by `policy` on the stage and by the `runtime` policies on the workflow.
 - Terminal success is explicit (`complete`).
 - Terminal failure is explicit (`terminate` or equivalent).

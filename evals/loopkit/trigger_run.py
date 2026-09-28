@@ -10,6 +10,8 @@ Each query runs `claude -p` inside a throwaway project that has the Skill instal
 The Skill is installed under its real name with its real SKILL.md, so the model sees exactly what
 a user's session would see. Nothing outside the throwaway project is touched.
 
+Exit status: 0 when every query passes, 1 when any query fails, 2 when any run errored.
+
 A run that did not reach the model (timeout, a CLI error, or a usage-limit reply) is counted as
 an error and left out of the rate. It is never counted as "did not trigger": a usage-limit reply
 arrives as ordinary assistant text, and counting it as a miss once made a working description
@@ -137,6 +139,8 @@ def main():
         print(f'{errors} run(s) did not reach the model and were left out; rerun before trusting these numbers.',
               file=sys.stderr)
         sys.exit(2)
+    if any(r['pass'] is False for r in results):
+        sys.exit(1)
 
 
 if __name__ == '__main__':

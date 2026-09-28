@@ -68,14 +68,29 @@ def dist_sources():
     return m
 
 
-def replace_yaml_blocks(text, key, sources):
-    """Replace each fenced YAML block whose top-level `key` names a source with that source."""
+class BuildError(Exception):
+    """A copy target no longer has the shape build.py needs, so its copy cannot be refreshed."""
+
+
+def replace_yaml_blocks(text, key, sources, where):
+    """Replace each fenced YAML block whose top-level `key` names a source with that source.
+
+    Every source must land somewhere. A copy target whose block was deleted or renamed would
+    otherwise keep its old text, and --check would call it up to date.
+    """
+    used = set()
+
     def sub(match):
         doc = yaml.safe_load(match.group(2))
         if isinstance(doc, dict) and doc.get(key) in sources:
+            used.add(doc[key])
             return match.group(1) + sources[doc[key]].rstrip() + '\n' + match.group(3)
         return match.group(0)
-    return YAML_BLOCK.sub(sub, text)
+    out = YAML_BLOCK.sub(sub, text)
+    missing = sorted(set(sources) - used)
+    if missing:
+        raise BuildError(f'{where} has no fenced yaml block with {key}: {", ".join(missing)}')
+    return out
 
 
 def profile_sections(text):
@@ -89,23 +104,32 @@ def skill_references():
 
     policies = {yaml.safe_load(read(f'runtime/policies/{p.name}'))['policy']: read(f'runtime/policies/{p.name}')
                 for p in (ROOT / 'runtime/policies').glob('*.yaml')}
-    out[f'{REFS}/policies.md'] = replace_yaml_blocks(read(f'{REFS}/policies.md'), 'policy', policies)
+    out[f'{REFS}/policies.md'] = replace_yaml_blocks(read(f'{REFS}/policies.md'), 'policy', policies, f'{REFS}/policies.md')
 
     schemas = {yaml.safe_load(read(rel))['schema']: read(rel)
                for rel in ('runtime/schemas/run-state.yaml', 'runtime/schemas/artifact.yaml')}
-    out[f'{REFS}/persistence.md'] = replace_yaml_blocks(read(f'{REFS}/persistence.md'), 'schema', schemas)
+    out[f'{REFS}/persistence.md'] = replace_yaml_blocks(read(f'{REFS}/persistence.md'), 'schema', schemas, f'{REFS}/persistence.md')
 
     shape = yaml.safe_load(read('registry/SKILL_REGISTRY.yaml'))['global_output_conventions']['response_shape_convention']
     block = yaml.safe_dump({'response_shape_convention': shape}, sort_keys=False, allow_unicode=True, width=100)
+    fmt = read(f'{REFS}/output-format.md')
+    def is_shape(m):
+        return list(yaml.safe_load(m.group(2)) or {}) == ['response_shape_convention']
+    if not any(is_shape(m) for m in YAML_BLOCK.finditer(fmt)):
+        raise BuildError(f'{REFS}/output-format.md has no fenced yaml block with response_shape_convention')
     out[f'{REFS}/output-format.md'] = YAML_BLOCK.sub(
-        lambda m: m.group(1) + block + m.group(3)
-        if list(yaml.safe_load(m.group(2)) or {}) == ['response_shape_convention'] else m.group(0),
-        read(f'{REFS}/output-format.md'))
+        lambda m: m.group(1) + block + m.group(3) if is_shape(m) else m.group(0), fmt)
 
     src = read('workflows/build-and-review.md')
-    block = YAML_BLOCK.search(src).group(2)
-    text = replace_yaml_blocks(read(f'{REFS}/default-workflow.md'), 'schema', {'loopkit/workflow/v2': block})
+    first = YAML_BLOCK.search(src)
+    if not first:
+        raise BuildError('workflows/build-and-review.md has no fenced yaml block')
+    text = replace_yaml_blocks(read(f'{REFS}/default-workflow.md'), 'schema',
+                               {'loopkit/workflow/v2': first.group(2)}, f'{REFS}/default-workflow.md')
     marker = '## Implementation stage evaluator'
+    for rel, body in (('workflows/build-and-review.md', src), (f'{REFS}/default-workflow.md', text)):
+        if marker not in body:
+            raise BuildError(f'{rel} has no "{marker}" heading')
     out[f'{REFS}/default-workflow.md'] = text[:text.index(marker)] + src[src.index(marker):].rstrip() + '\n'
 
     head, current = profile_sections(read(f'{REFS}/evaluators.md'))
@@ -186,8 +210,11 @@ def skill_zip(files):
 
 
 def checksums(overrides):
-    listed = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'],
-                            cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    # Tracked files only: an untracked scratch file or another agent's install directory must not
+    # change the sums, or the build is stale on one machine and fresh on the next. -z keeps paths
+    # with spaces whole. A new file is covered once it is `git add`ed.
+    listed = subprocess.run(['git', 'ls-files', '--cached', '-z'],
+                            cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0')
     paths = sorted({p for p in listed + list(overrides) if p != SUMS and (p in overrides or (ROOT / p).is_file())})
     lines = []
     for p in paths:
@@ -223,6 +250,14 @@ def stale():
 
 
 def main():
+    try:
+        run()
+    except BuildError as exc:
+        print(f'BUILD FAILED: {exc}', file=sys.stderr)
+        sys.exit(1)
+
+
+def run():
     if '--check' in sys.argv[1:]:
         paths = stale()
         for rel in paths:
