@@ -97,7 +97,7 @@ Skills" in `SKILL.md`: ask once, then install with the command shown here.
 | brand web style | `popular-web-designs` | Model | `npx skills add NousResearch/hermes-agent@popular-web-designs` | - |
 | brand static art | `canvas-design` | Model | `npx skills add anthropics/skills@canvas-design` | - |
 | campaign banner | `banner-design` | Model | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill@banner-design` | - |
-| brand landing page | `open-design-landing` | Model | `npx skills add nexu-io/open-design@open-design-landing` | - |
-| brand deck | `open-design-landing-deck` | Model | `npx skills add nexu-io/open-design@open-design-landing-deck` | - |
-| key visual or poster | `image-poster` | Model | `npx skills add nexu-io/open-design@image-poster` | - |
+| brand landing page | `open-design-landing` | Model | `npx skills add nexu-io/open-design@open-design-landing --full-depth` | - |
+| brand deck | `open-design-landing-deck` | Model | `npx skills add nexu-io/open-design@open-design-landing-deck --full-depth` | - |
+| key visual or poster | `image-poster` | Model | `npx skills add nexu-io/open-design@image-poster --full-depth` | - |
 | brand design system | `design-system-patterns` | Model | `npx skills add wshobson/agents@design-system-patterns` | - |

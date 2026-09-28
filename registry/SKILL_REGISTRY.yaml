@@ -211,7 +211,7 @@ external_skills:
     author: nexu-io
     repository: nexu-io/open-design
     skillsmp_url: https://skillsmp.com/categories/design
-    install: npx skills add nexu-io/open-design@open-design-landing
+    install: npx skills add nexu-io/open-design@open-design-landing --full-depth
     stars_observed: 43500
     replaces_or_extends:
     - brand-designer
@@ -222,7 +222,7 @@ external_skills:
     author: nexu-io
     repository: nexu-io/open-design
     skillsmp_url: https://skillsmp.com/categories/design
-    install: npx skills add nexu-io/open-design@open-design-landing-deck
+    install: npx skills add nexu-io/open-design@open-design-landing-deck --full-depth
     stars_observed: 43500
     replaces_or_extends:
     - brand-designer
@@ -232,7 +232,7 @@ external_skills:
     author: nexu-io
     repository: nexu-io/open-design
     skillsmp_url: https://skillsmp.com/categories/design
-    install: npx skills add nexu-io/open-design@image-poster
+    install: npx skills add nexu-io/open-design@image-poster --full-depth
     stars_observed: 43500
     replaces_or_extends:
     - brand-designer
