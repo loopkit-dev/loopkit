@@ -160,7 +160,7 @@ When information is insufficient, still lead with an assumed architecture diagra
 | Frontend, backend, database, API, deployment, engineering implementation | `frontend-patterns` / `backend-patterns` / `api-design` / `fullstack-developer` |
 | Code review, PR review, security, performance, test coverage, refactoring | `code-review-excellence` / `coding-standards` / `code-review` |
 | Find architecture improvements in an existing codebase: shallow modules, leaky seams, hard-to-test code | `/improve-codebase-architecture` / `codebase-design` |
-| Stress-test an idea, plan, or design before building it ("grill me", "poke holes in this") | `grilling` / `/grill-me` |
+| Stress-test an idea, plan, or design before building it ("grill me", "poke holes in this") | `grilling` / `/grill-me`; in a repo, `/grill-with-docs` to record terms and decisions |
 | Find or install a skill ("is there a skill for X"), or no row above fits the request | `find-skills` |
 
 ## 3. Routing rules
@@ -240,7 +240,9 @@ routing_rules:
     condition: User has a loose idea, plan, or design and wants it questioned before acting on it, or asks to be grilled
     use: [grilling]
     external_preferred: grilling
-    user_invoked_alternative: /grill-me
+    user_invoked_alternative:
+      anywhere: /grill-me
+      in_a_repository: /grill-with-docs, which also writes resolved terms to CONTEXT.md and hard-to-reverse decisions to docs/adr/
     output_requirement: Ask the user every decision; never answer one on their behalf. Act on the result only after the user confirms the understanding is shared
     if_not_installed: interview the user directly and mention `npx skills add mattpocock/skills@grilling`
 

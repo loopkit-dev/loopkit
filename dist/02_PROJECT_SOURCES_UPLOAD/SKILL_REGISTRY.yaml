@@ -325,6 +325,24 @@ external_skills:
     replaces_or_extends: []
     use_for: build and sharpen a project's domain model in CONTEXT.md, and record or edit ADRs
     note: Writes CONTEXT.md and docs/adr/ in the repository; offer an ADR before writing one.
+  grill-with-docs:
+    author: mattpocock
+    repository: mattpocock/skills
+    source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md
+    license: MIT
+    install: npx skills add mattpocock/skills@grill-with-docs
+    stars_observed: 270721
+    requires:
+    - grilling
+    - domain-modeling
+    replaces_or_extends: []
+    use_for: >-
+      user-typed /grill-with-docs: the grilling interview pointed at a repository, writing each
+      resolved term to CONTEXT.md and each hard-to-reverse trade-off to an ADR under docs/adr/
+      as it goes
+    note: >-
+      User-invoked only (disable-model-invocation). Its whole body runs grilling and
+      domain-modeling, so install both. It writes files into the repository.
 global_output_conventions:
   response_shape_convention:
     source: i-have-adhd (ayghri/i-have-adhd, MIT)

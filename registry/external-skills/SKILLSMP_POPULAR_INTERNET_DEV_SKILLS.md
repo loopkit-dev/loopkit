@@ -23,6 +23,7 @@ LoopKit owns the workflow and runtime control layer. For domain work, it can rou
 | fullstack-developer | codebase-design | mattpocock / skills | 270,721 | Deep-module vocabulary: module, interface, depth, seam, adapter, leverage, locality; interface and seam design | `npx skills add mattpocock/skills@codebase-design` |
 | (domain model) | domain-modeling | mattpocock / skills | 270,721 | Maintain CONTEXT.md and ADRs | `npx skills add mattpocock/skills@domain-modeling` |
 | (idea stress test) | grilling | mattpocock / skills | 270,721 | Interview that stress-tests an idea, plan or design before building; asks by rounds with recommended answers; the user makes every decision | `npx skills add mattpocock/skills@grilling` |
+| (idea stress test) | grill-with-docs | mattpocock / skills | 270,721 | User-typed `/grill-with-docs`: grilling inside a repo that writes terms to CONTEXT.md and decisions to ADRs; needs grilling and domain-modeling | `npx skills add mattpocock/skills@grill-with-docs` |
 | (idea stress test) | grill-me | mattpocock / skills | 270,721 | User-typed `/grill-me` entry to a grilling session on anything; needs `grilling` installed | `npx skills add mattpocock/skills@grill-me` |
 | (no route matches) | find-skills | vercel-labs / skills | 32,630 | Search the open skills ecosystem when no LoopKit route covers a request or the user asks for a skill; vet by installs, source and stars; install only after the user agrees | `npx skills add vercel-labs/skills@find-skills` |
 
