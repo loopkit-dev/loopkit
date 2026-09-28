@@ -159,6 +159,7 @@ When information is insufficient, still lead with an assumed architecture diagra
 | Figma, design files, Figma-ready spec, component hierarchy | `figma-generate-design` |
 | Frontend, backend, database, API, deployment, engineering implementation | `frontend-patterns` / `backend-patterns` / `api-design` / `fullstack-developer` |
 | Code review, PR review, security, performance, test coverage, refactoring | `code-review-excellence` / `coding-standards` / `code-review` |
+| Find or install a skill ("is there a skill for X"), or no row above fits the request | `find-skills` |
 
 ## 3. Routing rules
 
@@ -224,6 +225,13 @@ routing_rules:
     condition: User asks for code review, PR review, security, performance, refactoring, test coverage, or an architectural check
     use: [code-review-excellence, coding-standards, code-review]
     external_preferred: code-review-excellence
+
+  skill_discovery:
+    condition: User asks to find, compare, or install a skill, or no other rule covers the request
+    use: [find-skills]
+    external_preferred: find-skills
+    output_requirement: Present each candidate's name, source, install count, and install command; install only after the user agrees
+    if_not_installed: answer normally, explain that no specific skill was selected, and mention `npx skills add vercel-labs/skills@find-skills`
 
   full_product_pipeline:
     condition: User asks for the complete path from idea through research, product, UX, UI, Figma, development, and review

@@ -24,7 +24,7 @@ routing_rules:
     require_handoff_summary: true
   fallback:
     if_external_skill_not_installed: use_loopkit_routing_role_and_note_limitation
-    if_no_skill_matches: answer_normally_and_explain_no_specific_skill_was_selected
+    if_no_skill_matches: search_with_find_skills_if_installed_then_answer_normally_and_explain_no_specific_skill_was_selected
     if_skill_missing: use_closest_existing_skill_and_note_limitation
 # NOTE: every `triggers` list below intentionally keeps non-English keywords.
 # They are input-matching patterns, not documentation; translating them would break
@@ -36,6 +36,7 @@ external_skill_policy:
   - Use the external package command in `external_skills` when exact third-party behavior is needed.
   - LoopKit routing names provide project context and handoff expectations; they are not replacements for upstream SkillsMP skills.
   - Do not copy long third-party SKILL.md content into this package unless license and provenance are explicitly reviewed.
+  - When no route covers a request, or the user asks for a skill, use `find-skills` when installed to search for one; install only after the user agrees.
 external_skills:
   i-have-adhd:
     author: ayghri
@@ -237,6 +238,21 @@ external_skills:
     - brand-designer
     - graphic-designer
     use_for: posters, key art, editorial illustrations, brand campaign stills, generated visual assets
+  find-skills:
+    author: vercel-labs
+    repository: vercel-labs/skills
+    source_url: https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md
+    license: MIT
+    install: npx skills add vercel-labs/skills@find-skills
+    stars_observed: 32630
+    replaces_or_extends: []
+    use_for: >-
+      skill discovery - search the open skills ecosystem (npx skills find, skills.sh) when
+      no LoopKit route covers a request or the user asks for a skill, vet candidates by
+      install count, source and stars, and present install commands
+    note: >-
+      Never install a found skill on the user's behalf without asking first. Present the
+      skill name, source, install count and command, and wait for the user's go-ahead.
 global_output_conventions:
   response_shape_convention:
     source: i-have-adhd (ayghri/i-have-adhd, MIT)

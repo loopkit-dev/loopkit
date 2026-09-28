@@ -19,6 +19,7 @@ LoopKit owns the workflow and runtime control layer. For domain work, it can rou
 | graphic-designer | canvas-design | anthropics / skills | 139,595 | Poster design, visual-first static art, PNG/PDF graphic design, design philosophy and composition | `npx skills add anthropics/skills` |
 | graphic-designer | ckmbanner-design | nextlevelbuilder / ui-ux-pro-max-skill | 73,333 | Social banners, ad banners, website hero visuals, campaign assets, event/print banners | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` |
 | graphic-designer | baoyu-infographic | NousResearch / hermes-agent | 114,756 | Infographics, visual summaries, high-density information graphics, publication-ready infographic prompts | `npx skills add NousResearch/hermes-agent` |
+| (no route matches) | find-skills | vercel-labs / skills | 32,630 | Search the open skills ecosystem when no LoopKit route covers a request or the user asks for a skill; vet by installs, source and stars; install only after the user agrees | `npx skills add vercel-labs/skills@find-skills` |
 
 ## Routing Preference
 
