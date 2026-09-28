@@ -11,6 +11,7 @@ Derived files:
   works without this repo
 - dist/01 and dist/02, the flat copies uploaded to a ChatGPT project
 - the Skill zip, identical at every distribution path
+- skills/loopkit/assets/logo.svg, a copy of assets/logo.svg used as the Skill's icon
 - validation/SHA256SUMS.txt
 
 Edit the source, never the copy. validate_project.py fails while anything here is stale.
@@ -117,6 +118,11 @@ def skill_references():
     return out
 
 
+LOGO = 'assets/logo.svg'
+SKILL_LOGO = f'skills/{SKILL}/assets/logo.svg'
+
+
+
 RECOMMENDED_HEAD = """# Recommended Skills
 
 Generated from the LoopKit repository's skill registry. Do not edit by hand.
@@ -193,6 +199,7 @@ def checksums(overrides):
 def build():
     """Return {path: bytes} for every derived file, computed from the sources on disk."""
     out = {rel: text.encode() for rel, text in skill_references().items()}
+    out[SKILL_LOGO] = (ROOT / LOGO).read_bytes()  # the Skill's icon is the project logo
     for dst, src in dist_sources().items():
         out[dst] = (ROOT / src).read_bytes()
 

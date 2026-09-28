@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="96" height="96" alt="LoopKit logo"></p>
+
 # LoopKit
 
 [English](./README.md) | 简体中文
@@ -127,6 +129,7 @@ Evaluate result
 |---|---|
 | `README.md` | 英文 README，也是多语言文档的 source of truth |
 | `README.zh-CN.md` | 从 `README.md` 直接同步的简体中文 README |
+| `assets/` | LoopKit 的 logo `logo.svg`，所有用到 logo 的地方都以它为唯一来源 |
 | `docs/` | 面向开发者的设计说明、changelogs、路由说明、迁移说明和使用文档 |
 | `registry/` | Skill 路由元数据、workflow registry、evaluator mappings 和输出规范 |
 | `registry/external-skills/` | LoopKit 可路由到的上游 SkillsMP Skill 说明 |
@@ -330,6 +333,7 @@ python3 scripts/validate_project.py
 | Workflow 行为 | `workflows/*.md` | `python3 scripts/build.py` |
 | Runtime policies 或 schemas | `runtime/` | `python3 scripts/build.py` |
 | Skill routing metadata | `registry/` | `python3 scripts/build.py` |
+| LoopKit logo | `assets/logo.svg` | `python3 scripts/build.py` |
 
 ## 已安装 Skill 的内容
 

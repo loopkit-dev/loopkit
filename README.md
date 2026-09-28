@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="96" height="96" alt="LoopKit logo"></p>
+
 # LoopKit
 
 English | [简体中文](./README.zh-CN.md)
@@ -137,6 +139,7 @@ a background worker, hosted service, or persistent daemon.
 |---|---|
 | `README.md` | Project overview, installation, repository map, and validation guide |
 | `README.zh-CN.md` | Simplified Chinese README translated directly from `README.md` |
+| `assets/` | The LoopKit logo, `logo.svg`; the only source for every place the logo appears |
 | `docs/` | Human-readable design notes, changelogs, router instructions, migration notes, and usage docs |
 | `registry/` | Skill routing metadata, workflow registry, evaluator mappings, and output conventions |
 | `registry/external-skills/` | Notes about upstream SkillsMP skills that LoopKit can route to |
@@ -352,6 +355,7 @@ script instead.
 | Workflow behaviour | `workflows/*.md` | `python3 scripts/build.py` |
 | Runtime policies or schemas | `runtime/` | `python3 scripts/build.py` |
 | Skill routing metadata | `registry/` | `python3 scripts/build.py` |
+| LoopKit logo | `assets/logo.svg` | `python3 scripts/build.py` |
 
 ## Installed Skill Contents
 
