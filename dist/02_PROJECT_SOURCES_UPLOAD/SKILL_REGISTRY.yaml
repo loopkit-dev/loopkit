@@ -253,6 +253,35 @@ external_skills:
     note: >-
       Never install a found skill on the user's behalf without asking first. Present the
       skill name, source, install count and command, and wait for the user's go-ahead.
+  grilling:
+    author: mattpocock
+    repository: mattpocock/skills
+    source_url: https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md
+    license: MIT
+    install: npx skills add mattpocock/skills@grilling
+    stars_observed: 270721
+    replaces_or_extends: []
+    use_for: >-
+      interview loop that stress-tests an idea, plan or design before anyone acts on it; asks
+      each round's independent questions together with a recommended answer, looks facts up
+      itself, and leaves every decision to the user
+    note: >-
+      Model-invoked. The agent must not answer the user's decisions itself, and must not act
+      on the result until the user confirms the understanding is shared.
+  grill-me:
+    author: mattpocock
+    repository: mattpocock/skills
+    source_url: https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md
+    license: MIT
+    install: npx skills add mattpocock/skills@grill-me
+    stars_observed: 270721
+    requires:
+    - grilling
+    replaces_or_extends: []
+    use_for: user-typed /grill-me front door to a grilling session on anything, code or not; writes no files
+    note: >-
+      User-invoked only (disable-model-invocation), so the router suggests it rather than
+      running it. Its whole body runs grilling, so install grilling as well.
 global_output_conventions:
   response_shape_convention:
     source: i-have-adhd (ayghri/i-have-adhd, MIT)

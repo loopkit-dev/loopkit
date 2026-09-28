@@ -159,6 +159,7 @@ When information is insufficient, still lead with an assumed architecture diagra
 | Figma, design files, Figma-ready spec, component hierarchy | `figma-generate-design` |
 | Frontend, backend, database, API, deployment, engineering implementation | `frontend-patterns` / `backend-patterns` / `api-design` / `fullstack-developer` |
 | Code review, PR review, security, performance, test coverage, refactoring | `code-review-excellence` / `coding-standards` / `code-review` |
+| Stress-test an idea, plan, or design before building it ("grill me", "poke holes in this") | `grilling` / `/grill-me` |
 | Find or install a skill ("is there a skill for X"), or no row above fits the request | `find-skills` |
 
 ## 3. Routing rules
@@ -225,6 +226,14 @@ routing_rules:
     condition: User asks for code review, PR review, security, performance, refactoring, test coverage, or an architectural check
     use: [code-review-excellence, coding-standards, code-review]
     external_preferred: code-review-excellence
+
+  idea_stress_test:
+    condition: User has a loose idea, plan, or design and wants it questioned before acting on it, or asks to be grilled
+    use: [grilling]
+    external_preferred: grilling
+    user_invoked_alternative: /grill-me
+    output_requirement: Ask the user every decision; never answer one on their behalf. Act on the result only after the user confirms the understanding is shared
+    if_not_installed: interview the user directly and mention `npx skills add mattpocock/skills@grilling`
 
   skill_discovery:
     condition: User asks to find, compare, or install a skill, or no other rule covers the request
