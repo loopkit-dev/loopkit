@@ -21,6 +21,8 @@ LoopKit 是面向 AI 编码 Agent 的控制层。它会把开放式请求变成�
 | 你想要... | 去这里 | 第一步 |
 |---|---|---|
 | 在项目中安装 LoopKit | [快速开始](#快速开始) | 运行 `npx skills add loopkit-dev/loopkit` |
+| 更新已安装的 LoopKit | [更新 LoopKit](#更新-loopkit) | 运行 `npx skills update loopkit` |
+| 看 v4.2 改了什么 | [v4.2 更新内容](#v42-更新内容) | 读五项改动 |
 | 让 Codex 或其他 Agent 循环执行任务 | [在 Codex 或其他 Agent 中使用](#2-在-codex-或其他-agent-中使用) | 复制 `$loopkit` prompt |
 | 理解 LoopKit 如何决定下一步 | [核心概念](#核心概念) | 阅读六个 runtime decisions |
 | 维护这个仓库 | [仓库工作流](#仓库工作流) | 运行 `python3 scripts/validate_project.py` |
@@ -50,6 +52,18 @@ implementation  attempt 2  →  pass        validation command passed
 review          attempt 1  →  pass        no blocking findings
                            →  complete
 ```
+
+## v4.2 更新内容
+
+| 改动 | 你会注意到 |
+|---|---|
+| **Skill 自带全部规则** | 安装后的 Skill 自带默认 workflow、evaluator、policy 和输出格式。只给一个目标，它就会选用 `build_and_review`，并在开始前说明各项上限 |
+| **中断后可恢复** | 每进入下一阶段前，状态都会写入 `.loopkit/runs/`。之后再开始时，LoopKit 会先问你要不要接着跑没完成的 run |
+| **上限规则清楚** | 只保留一套 retry 上限。backtrack 之后次数继续累计；用完时停下来问你，而不是悄悄失败 |
+| **输出更好读** | 每个决策一行进度。总结先说现在什么能用了；Human Gate 消息第一行就是问题，推荐选项排在最前 |
+| **可路由 27 个 skill** | 新增 `find-skills`、`grilling`、`grill-me`、`grill-with-docs`、`improve-codebase-architecture`、`codebase-design`、`domain-modeling`，每个都分配到了路由角色 |
+
+在同样的 13 个行为场景上，平均通过率从 66%（v4.1）提升到 95%（v4.2）。完整改动（含一项不兼容的 policy 变更）见 [CHANGELOG_v4_2.md](docs/changelog/CHANGELOG_v4_2.md)。
 
 ## LoopKit 的使用体验
 
@@ -231,11 +245,43 @@ review          attempt 1  →  pass        no blocking findings
 
 该目录记录当前状态、events、evaluations 和 artifact metadata。你可以根据项目策略忽略或提交它。
 
+## 更新 LoopKit
+
+在当初安装的位置更新 Skill：
+
+```bash
+npx skills update loopkit        # 项目内安装，在项目目录里运行
+npx skills update loopkit -g     # 全局安装
+```
+
+如果 `update` 显示没有可更新的内容，但你确定有新版本，就重新安装一次。这条命令会覆盖已安装的文件：
+
+```bash
+npx skills add loopkit-dev/loopkit
+```
+
+用 `npx skills list` 确认结果，并与 [`VERSION`](VERSION) 对照。
+
+更新会保留什么、改变什么：
+
+- **run 状态会保留。** `.loopkit/runs/` 属于你的项目，更新 Skill 不会动它；没完成的 run 更新后可以接着跑。
+- **从 v4.1 升级：** v4.1 不保存 run 状态，所以没有需要迁移的内容。如果你的 workflow 从 `budget/v1` 读取 `max_stage_attempts` 或 `max_backtracks`，请改为从 `retry/v1` 读取 `stage_max_attempts` 和 `workflow_max_backtracks`。
+- **被路由的 skill 要单独更新。** LoopKit 会路由到上游 skill，但不打包它们。已安装的用 `npx skills update` 更新，也可以新装：
+
+| 路由角色 | 推荐 skill | 安装 |
+|---|---|---|
+| 动手前给方案挑毛病 | `grilling`（及 `/grill-me`、`/grill-with-docs`） | `npx skills add mattpocock/skills@grilling` |
+| 架构与模块设计 | `codebase-design`、`domain-modeling`（及 `/improve-codebase-architecture`） | `npx skills add mattpocock/skills@codebase-design` |
+| 找某个阶段缺的 skill | `find-skills` | `npx skills add vercel-labs/skills@find-skills` |
+
+全部 27 个 skill、各自服务的路由角色和安装命令，见 [`registry/SKILL_REGISTRY.yaml`](registry/SKILL_REGISTRY.yaml) 的 `external_skills` 部分。
+
 ## 常见任务
 
 | 任务 | 命令或 prompt |
 |---|---|
 | 安装 Skill | `npx skills add loopkit-dev/loopkit` |
+| 更新 Skill | `npx skills update loopkit`（全局安装加 `-g`） |
 | 验证这个仓库 | `python3 scripts/validate_project.py` |
 | 重新生成派生文件 | `python3 scripts/build.py` |
 | 只检查生成文件是否最新 | `python3 scripts/build.py --check` |
@@ -344,6 +390,7 @@ Changelog 文件：
 - `docs/changelog/CHANGELOG_v3_6.md`
 - `docs/changelog/CHANGELOG_v4_0.md`
 - `docs/changelog/CHANGELOG_v4_1.md`
+- `docs/changelog/CHANGELOG_v4_2.md`
 
 当你修改 runtime rules 时，请在 `evals/loopkit/` 中新增或更新 eval scenarios。当你修改源文档或 workflow 文件时，请在发布前运行 build 和 validation commands。
 

@@ -26,6 +26,8 @@ acceptance signal.
 | You want to... | Go here | First action |
 |---|---|---|
 | Install LoopKit in a project | [Quick Start](#quick-start) | Run `npx skills add loopkit-dev/loopkit` |
+| Update an existing install | [Updating LoopKit](#updating-loopkit) | Run `npx skills update loopkit` |
+| See what changed in v4.2 | [What's New in v4.2](#whats-new-in-v42) | Read the five changes |
 | Ask Codex or another agent to loop on a task | [Use It in Codex or Another Agent](#2-use-it-in-codex-or-another-agent) | Copy the `$loopkit` prompt |
 | Understand how LoopKit decides what happens next | [Core Concepts](#core-concepts) | Read the six runtime decisions |
 | Maintain this repository | [Repository Workflow](#repository-workflow) | Run `python3 scripts/validate_project.py` |
@@ -55,6 +57,20 @@ implementation  attempt 2  →  pass        validation command passed
 review          attempt 1  →  pass        no blocking findings
                            →  complete
 ```
+
+## What's New in v4.2
+
+| Change | What you notice |
+|---|---|
+| **Self-contained Skill** | The installed Skill carries its default workflow, evaluators, policies and output format. Give it a goal and it picks `build_and_review` and states the limits before starting |
+| **Resumable runs** | State is saved under `.loopkit/runs/` before each next stage. Start again later and LoopKit asks whether to resume the unfinished run |
+| **Clear limits** | One set of retry limits. Attempts carry over a backtrack; at a limit LoopKit stops and asks instead of failing silently |
+| **Readable output** | One progress line per decision. Summaries lead with what now works; Human Gate messages lead with the question and the recommended option |
+| **27 routed skills** | Adds `find-skills`, `grilling`, `grill-me`, `grill-with-docs`, `improve-codebase-architecture`, `codebase-design`, `domain-modeling`, each assigned to a routing role |
+
+On the same 13 behaviour scenarios, the average pass rate went from 66% (v4.1) to
+95% (v4.2). Full list, including one breaking policy change:
+[CHANGELOG_v4_2.md](docs/changelog/CHANGELOG_v4_2.md).
 
 ## How LoopKit Feels in Use
 
@@ -244,11 +260,51 @@ If a run is persisted, state is stored under:
 That directory records current state, events, evaluations, and artifact
 metadata. You can ignore or commit it according to your project policy.
 
+## Updating LoopKit
+
+Update the Skill where you installed it:
+
+```bash
+npx skills update loopkit        # project install, run inside the project
+npx skills update loopkit -g     # global install
+```
+
+If `update` reports nothing to do but you expect a newer version, reinstall. The
+command replaces the installed files:
+
+```bash
+npx skills add loopkit-dev/loopkit
+```
+
+Check the result with `npx skills list`, and compare with [`VERSION`](VERSION).
+
+What an update keeps and changes:
+
+- **Run state is kept.** `.loopkit/runs/` belongs to your project; updating the Skill
+  never touches it, and an unfinished run can continue after the update.
+- **Upgrading from v4.1:** v4.1 did not save run state, so there is nothing to migrate.
+  If a workflow of yours reads `max_stage_attempts` or `max_backtracks` from
+  `budget/v1`, read `stage_max_attempts` and `workflow_max_backtracks` from `retry/v1`
+  instead.
+- **Routed skills update separately.** LoopKit routes to upstream skills but does not
+  bundle them. Update the ones you installed with `npx skills update`, or add new ones:
+
+| Routing role | Recommended skills | Install |
+|---|---|---|
+| Stress-test a plan before building | `grilling` (+ `/grill-me`, `/grill-with-docs`) | `npx skills add mattpocock/skills@grilling` |
+| Architecture and module design | `codebase-design`, `domain-modeling` (+ `/improve-codebase-architecture`) | `npx skills add mattpocock/skills@codebase-design` |
+| Find a skill a stage is missing | `find-skills` | `npx skills add vercel-labs/skills@find-skills` |
+
+The full list of 27 skills, with the role each one serves and its install command, is
+in [`registry/SKILL_REGISTRY.yaml`](registry/SKILL_REGISTRY.yaml) under
+`external_skills`.
+
 ## Common Tasks
 
 | Task | Command or prompt |
 |---|---|
 | Install the Skill | `npx skills add loopkit-dev/loopkit` |
+| Update the Skill | `npx skills update loopkit` (add `-g` for a global install) |
 | Validate this repository | `python3 scripts/validate_project.py` |
 | Regenerate derived files | `python3 scripts/build.py` |
 | Check generated files without writing | `python3 scripts/build.py --check` |
@@ -362,6 +418,7 @@ Changelog files:
 - `docs/changelog/CHANGELOG_v3_6.md`
 - `docs/changelog/CHANGELOG_v4_0.md`
 - `docs/changelog/CHANGELOG_v4_1.md`
+- `docs/changelog/CHANGELOG_v4_2.md`
 
 When you change runtime rules, add or update eval scenarios in `evals/loopkit/`.
 When you change source documentation or workflow files, run the build and
