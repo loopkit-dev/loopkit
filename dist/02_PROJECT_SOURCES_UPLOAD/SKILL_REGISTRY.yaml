@@ -444,6 +444,15 @@ skills:
     stage: product-management
     status: active_alias
     external_preferred: product-capability
+    external_preferred_by_subtask:
+      capability_plan: product-capability
+      plan_stress_test: grilling
+      domain_terms: domain-modeling
+    # user_invoked: skills the model cannot invoke (disable-model-invocation); the router
+    # suggests the command to the user instead of running it.
+    user_invoked:
+      stress_test_anywhere: /grill-me
+      stress_test_in_repo: /grill-with-docs
     purpose: product requirements and PRD-to-implementation capability planning using the existing SkillsMP product-capability
       skill when installed
     triggers:
@@ -683,7 +692,10 @@ skills:
     category: design-system
     stage: design-system
     status: active
-    external_secondary: popular-web-designs
+    external_secondary:
+    - popular-web-designs
+    - design-system-patterns
+    - tailwind-design-system
     purpose: DESIGN.md, brand system, design tokens, component rules, accessibility and WCAG checks, enriched by existing
       popular web design system references
     triggers:
@@ -754,6 +766,11 @@ skills:
       api: api-design
       architecture: architecture-diagram
       standards: coding-standards
+      module_design: codebase-design
+      domain_docs: domain-modeling
+    user_invoked:
+      architecture_improvement: /improve-codebase-architecture
+      plan_in_repo: /grill-with-docs
     purpose: frontend, backend, database, API, architecture, deployment, production implementation using existing popular
       engineering SkillsMP skills when installed
     triggers:
@@ -800,7 +817,11 @@ skills:
     stage: quality-assurance
     status: active_alias
     external_preferred: code-review-excellence
-    external_secondary: coding-standards
+    external_secondary:
+    - coding-standards
+    - codebase-design
+    user_invoked:
+      codebase_wide_architecture: /improve-codebase-architecture
     purpose: review code quality, architecture, security, performance, maintainability, tests, pull requests, and implementation
       risks using existing code-review-excellence and coding-standards skills when installed
     triggers:
@@ -837,6 +858,10 @@ skills:
     methodology: loop-engineering
     stage: control-plane
     status: active
+    external_preferred_by_subtask:
+      output_shape: i-have-adhd
+      goal_clarification: grilling
+      missing_stage_skill: find-skills
     purpose: bounded, verifiable multi-stage agent workflows with state, quality gates, retry policies, and human gates
   brand-designer:
     category: design

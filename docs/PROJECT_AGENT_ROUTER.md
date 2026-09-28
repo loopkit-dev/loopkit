@@ -51,13 +51,15 @@ Preferred capability mapping:
 
 | LoopKit routing name | Preferred upstream skill | Used for |
 |---|---|---|
-| `product-manager` | `product-capability` | PRD / roadmap / product discussion to engineering capability plan, constraints, interfaces, open questions |
+| `product-manager` | `product-capability`, `grilling`, `domain-modeling`; user-invoked `/grill-me`, `/grill-with-docs` | PRD / roadmap / product discussion to engineering capability plan, constraints, interfaces, open questions; stress-testing the plan before it is built |
 | `ux-designer`, `ui-designer` | `ui-ux-pro-max` | UX, UI, components, forms, accessibility, responsiveness, visual quality |
 | `graphic-designer` | `canvas-design` / `ckmbanner-design` / `baoyu-infographic` | Posters, banners, social images, ad creatives, print collateral, infographics, visual summaries |
 | `sketch` | `sketch` | Two to three throwaway HTML mockup directions for comparison |
 | `design-md` | `popular-web-designs` + local `design-md` | Real-world design system references plus a DESIGN.md specification |
-| `fullstack-developer` | `frontend-patterns`, `backend-patterns`, `api-design`, `architecture-diagram` | Frontend, backend, API, and architecture |
-| `code-review` | `code-review-excellence` + `coding-standards` | PR review, architecture review, coding standards, security, maintainability |
+| `fullstack-developer` | `frontend-patterns`, `backend-patterns`, `api-design`, `architecture-diagram`, `coding-standards`, `codebase-design`, `domain-modeling`; user-invoked `/improve-codebase-architecture` | Frontend, backend, API, architecture, module and seam design |
+| `code-review` | `code-review-excellence` + `coding-standards` + `codebase-design` | PR review, architecture review, coding standards, security, maintainability |
+| `brand-designer` | `visual-design-foundations`, `popular-web-designs`, `canvas-design`, `ckmbanner-design`, `open-design-landing`, `open-design-landing-deck`, `image-poster` | Brand foundations, brand web style, campaign art, brand landing pages and decks |
+| `loopkit` | `i-have-adhd`, `grilling`, `find-skills` | Output shape during a run, clarifying an unclear goal before the first stage, finding a skill a stage needs but that is not installed |
 
 Sources, star counts, and install commands:
 

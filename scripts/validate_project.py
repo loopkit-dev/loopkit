@@ -197,6 +197,32 @@ try:
 except Exception as exc:
     errors.append(f'policy ownership check: {exc}')
 
+# Every registered external skill must be assigned to at least one routing role, and every
+# skill a role names must be registered; otherwise the router cannot reach it, or names a
+# skill nobody can install.
+try:
+    reg_all = yaml.safe_load((ROOT / 'registry/SKILL_REGISTRY.yaml').read_text())
+    external = set(reg_all['external_skills'])
+    named = set()
+    def _collect(v):
+        if isinstance(v, str): named.add(v.lstrip('/'))
+        elif isinstance(v, dict): [_collect(x) for x in v.values()]
+        elif isinstance(v, list): [_collect(x) for x in v]
+    for role, spec in reg_all['skills'].items():
+        for field in ('external_preferred', 'external_secondary', 'external_preferred_by_subtask', 'user_invoked'):
+            if field in spec:
+                _collect(spec[field])
+    for name in sorted(external - named):
+        errors.append(f'routing: external skill "{name}" is registered but no routing role uses it')
+    for name in sorted(named - external - set(reg_all['skills'])):
+        errors.append(f'routing: a routing role names "{name}", which is not in external_skills')
+    for name, spec in reg_all['external_skills'].items():
+        for dep in spec.get('requires', []):
+            if dep not in external:
+                errors.append(f'routing: external skill "{name}" requires "{dep}", which is not registered')
+except Exception as exc:
+    errors.append(f'routing coverage check: {exc}')
+
 # An installed Skill only has its own directory. Any path it tells the agent to read has to
 # live inside it, or the agent reaches for a file that is not there and improvises the rules.
 SKILL_DIR = ROOT / 'skills/loopkit'

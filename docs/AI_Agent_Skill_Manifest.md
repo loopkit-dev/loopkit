@@ -56,18 +56,21 @@ Preferred upstream integrations:
 
 ```yaml
 preferred_external_skills:
-  product-manager: product-capability
+  product-manager: product-capability + grilling + domain-modeling (user-invoked: /grill-me, /grill-with-docs)
   ux-designer: ui-ux-pro-max
   ui-designer: ui-ux-pro-max
   graphic-designer: canvas-design / ckmbanner-design / baoyu-infographic
   sketch: sketch
-  design-md: popular-web-designs
+  design-md: popular-web-designs / design-system-patterns / tailwind-design-system
+  brand-designer: visual-design-foundations / popular-web-designs / canvas-design / ckmbanner-design / open-design-landing / open-design-landing-deck / image-poster
   architecture: architecture-diagram
+  module-design: codebase-design + domain-modeling (user-invoked: /improve-codebase-architecture)
   frontend: frontend-patterns
   backend: backend-patterns
   api: api-design
   coding-standards: coding-standards
-  code-review: code-review-excellence
+  code-review: code-review-excellence + coding-standards + codebase-design
+  loopkit: i-have-adhd (output shape) + grilling (goal clarification) + find-skills (missing stage skill)
 ```
 
 ## 0.2 Loop Runtime
