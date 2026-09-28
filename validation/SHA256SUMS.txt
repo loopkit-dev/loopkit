@@ -1,4 +1,4 @@
-07645ac4c9f54869acfdfbbc7ea659f556f612a3cb28b93bd1c823aa1c4f9b33  ./.gitignore
+cd1be32e830af69d8891d3dbf487555e105981c4b2bfeaf3bc2546aecfc2e801  ./.gitignore
 880f0d1cf6b40d43345f52421c4cc8844bfebd332a8e48a94f9e7a3e475d71b0  ./LICENSE
 af5e1d013068f2b34fd787d396ecf7d9c30aec91f803d702505b18fe4695162e  ./README.md
 400523e6f945d7584b5c63cb838ba382ed6be8c7ef691c4153eb9cb33a1313a6  ./README.zh-CN.md
@@ -77,7 +77,7 @@ f0a5cb6a8b624fb422a755c7768f317b18be7d4d9640f27040e0480aa2d8ea2c  ./runtime/sche
 6a18e36c1384eaa6ebb01e5690f628727e0a085eced3f155659ec8900d14868d  ./runtime/schemas/stage-contract.yaml
 55b2012b3351fc7f0bb8cd35190c399aeee13076509d9c75fa5fd286b312640c  ./runtime/templates/loop-workflow.yaml
 e443c9e5731b73ec52f27c5728cad77380d4900e86728a5565ddc079bfebc776  ./scripts/build.py
-2e8b0d324a3efbd8e0ab59271eb210312afdc15bede64124989810ff126ed345  ./scripts/validate_project.py
+8cbdaeede7373d1b7753eb3054d72849e333f67956d6f6096c8e9d4f45bf2c07  ./scripts/validate_project.py
 a6cf30bf66dbbcf0af0d2ca6078ad00926a31375c8ab4dd4daf1c5d398724a8a  ./skills/README.md
 57f3993526bcd5a049f75d9871087bde8750c42b68cdf4e8a8dbc535c4a88e73  ./skills/loopkit/SKILL.md
 0ff041ec9e8b481e76c319c83fde2a973b58824fd36a5f5f924385613ca2a49e  ./skills/loopkit/agents/openai.yaml

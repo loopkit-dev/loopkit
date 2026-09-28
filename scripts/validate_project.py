@@ -194,6 +194,10 @@ skill_dirs = sorted(d for d in (ROOT / 'skills').iterdir() if d.is_dir()) if (RO
 if not skill_dirs:
     errors.append('install: skills/ contains no Skill directory, so npx skills add resolves nothing')
 for d in skill_dirs:
+    # Running `npx skills add loopkit-dev/loopkit` inside this repo replaces skills/loopkit with a
+    # symlink into the ignored .agents/ directory; committed, that deletes the Skill's source.
+    if d.is_symlink():
+        errors.append(f'install: skills/{d.name} is a symlink (left by npx skills add); restore the real directory before committing')
     for req in SKILL_PACKAGE_REQUIRED:
         if not (d / req).exists():
             errors.append(f'install: skills/{d.name}/ is missing {req}')

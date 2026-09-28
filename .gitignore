@@ -21,6 +21,8 @@ venv/
 /.claude/
 /.loopkit/
 /skills-lock.json
+# `npx skills add` links the Skill into every agent's directory (.bob/skills/, .trae/skills/, ...)
+/.*/skills/
 
 # Env / secrets
 .env
