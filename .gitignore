@@ -23,6 +23,8 @@ venv/
 /skills-lock.json
 # `npx skills add` links the Skill into every agent's directory (.bob/skills/, .trae/skills/, ...)
 /.*/skills/
+# skills/loopkit is this repo's source, even where a global ignore hides installed copies of it
+!/skills/loopkit/
 
 # Env / secrets
 .env
