@@ -159,6 +159,7 @@ When information is insufficient, still lead with an assumed architecture diagra
 | Figma, design files, Figma-ready spec, component hierarchy | `figma-generate-design` |
 | Frontend, backend, database, API, deployment, engineering implementation | `frontend-patterns` / `backend-patterns` / `api-design` / `fullstack-developer` |
 | Code review, PR review, security, performance, test coverage, refactoring | `code-review-excellence` / `coding-standards` / `code-review` |
+| Find architecture improvements in an existing codebase: shallow modules, leaky seams, hard-to-test code | `/improve-codebase-architecture` / `codebase-design` |
 | Stress-test an idea, plan, or design before building it ("grill me", "poke holes in this") | `grilling` / `/grill-me` |
 | Find or install a skill ("is there a skill for X"), or no row above fits the request | `find-skills` |
 
@@ -226,6 +227,14 @@ routing_rules:
     condition: User asks for code review, PR review, security, performance, refactoring, test coverage, or an architectural check
     use: [code-review-excellence, coding-standards, code-review]
     external_preferred: code-review-excellence
+
+  architecture_improvement:
+    condition: User asks where an existing codebase's architecture should improve, for refactoring candidates, or why code is hard to test or navigate, as opposed to reviewing a specific diff
+    use: [codebase-design, grilling, domain-modeling]
+    user_invoked_alternative: /improve-codebase-architecture
+    external_preferred: codebase-design
+    output_requirement: The chat reply still leads with an ASCII diagram of the top candidate, per architecture_output_convention; the HTML report goes to the OS temp directory, never into the repo. Ask before adding CONTEXT.md terms or writing an ADR
+    if_not_installed: review the architecture directly and mention `npx skills add mattpocock/skills@improve-codebase-architecture` plus its three dependencies
 
   idea_stress_test:
     condition: User has a loose idea, plan, or design and wants it questioned before acting on it, or asks to be grilled

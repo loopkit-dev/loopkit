@@ -282,6 +282,49 @@ external_skills:
     note: >-
       User-invoked only (disable-model-invocation), so the router suggests it rather than
       running it. Its whole body runs grilling, so install grilling as well.
+  improve-codebase-architecture:
+    author: mattpocock
+    repository: mattpocock/skills
+    source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md
+    license: MIT
+    install: npx skills add mattpocock/skills@improve-codebase-architecture
+    stars_observed: 270721
+    requires:
+    - codebase-design
+    - grilling
+    - domain-modeling
+    replaces_or_extends:
+    - fullstack-developer
+    use_for: >-
+      scan an existing codebase, weighted toward recently changed areas, for shallow modules
+      worth deepening; write a before/after HTML report to the OS temp directory; then grill
+      through the candidate the user picks
+    note: >-
+      User-invoked only (disable-model-invocation), so the router suggests
+      /improve-codebase-architecture rather than running it. The report lands outside the
+      repo; domain-modeling may add CONTEXT.md terms and offer ADRs under docs/adr/.
+  codebase-design:
+    author: mattpocock
+    repository: mattpocock/skills
+    source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md
+    license: MIT
+    install: npx skills add mattpocock/skills@codebase-design
+    stars_observed: 270721
+    replaces_or_extends: []
+    use_for: >-
+      shared vocabulary and principles for deep modules (module, interface, depth, seam,
+      adapter, leverage, locality; the deletion test); designing a module's interface or
+      deciding where a seam goes
+  domain-modeling:
+    author: mattpocock
+    repository: mattpocock/skills
+    source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md
+    license: MIT
+    install: npx skills add mattpocock/skills@domain-modeling
+    stars_observed: 270721
+    replaces_or_extends: []
+    use_for: build and sharpen a project's domain model in CONTEXT.md, and record or edit ADRs
+    note: Writes CONTEXT.md and docs/adr/ in the repository; offer an ADR before writing one.
 global_output_conventions:
   response_shape_convention:
     source: i-have-adhd (ayghri/i-have-adhd, MIT)
