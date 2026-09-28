@@ -113,7 +113,58 @@ def skill_references():
         sources.update(profile_sections(p.read_text())[1])
     order = list(current) + [n for n in sources if n not in current]
     out[f'{REFS}/evaluators.md'] = head + '\n'.join(sources[n] for n in order if n in sources)
+    out[f'{REFS}/recommended-skills.md'] = recommended_skills()
     return out
+
+
+RECOMMENDED_HEAD = """# Recommended Skills
+
+Generated from the LoopKit repository's skill registry. Do not edit by hand.
+
+Each LoopKit routing role below lists the upstream Skills that do its work best. None of
+them ships with LoopKit. When a stage needs one that is not installed, follow "Missing
+Skills" in `SKILL.md`: ask once, then install with the command shown here.
+
+- **Model** skills the agent may invoke itself once installed.
+- **User** skills only the user can start, by typing the command; suggest it, never run it.
+- **Needs** lists Skills that must be installed too, because this one calls them.
+"""
+
+
+def recommended_skills():
+    """Render the role-to-skill map, with install commands, from the registry."""
+    reg = yaml.safe_load(read('registry/SKILL_REGISTRY.yaml'))
+    ext = reg['external_skills']
+
+    def row(when, name, user=False):
+        spec = ext[name]
+        needs = ', '.join(f'`{d}`' for d in spec.get('requires', [])) or '-'
+        how = f'User: `/{name}`' if user else 'Model'
+        return f"| {when} | `{name}` | {how} | `{spec['install']}` | {needs} |"
+
+    out = [RECOMMENDED_HEAD]
+    for role, spec in reg['skills'].items():
+        rows = []
+        subtask_skills = set((spec.get('external_preferred_by_subtask') or {}).values())
+        if isinstance(spec.get('external_preferred'), str) and spec['external_preferred'] not in subtask_skills:
+            rows.append(row('default', spec['external_preferred']))
+        for task, name in (spec.get('external_preferred_by_subtask') or {}).items():
+            if name in ext:
+                rows.append(row(task.replace('_', ' '), name))
+        secondary = spec.get('external_secondary') or []
+        for name in [secondary] if isinstance(secondary, str) else secondary:
+            if name in ext:
+                rows.append(row('also', name))
+        for task, cmd in (spec.get('user_invoked') or {}).items():
+            rows.append(row(task.replace('_', ' '), cmd.split()[0].lstrip('/'), user=True))
+        seen, unique = set(), []
+        for r in rows:  # one row per skill; the first, most specific "When" wins
+            key = r.split('|')[2]
+            if key not in seen:
+                seen.add(key); unique.append(r)
+        if unique:
+            out += [f'## {role}', '', '| When | Skill | Invoked by | Install | Needs |', '|---|---|---|---|---|', *unique, '']
+    return '\n'.join(out).rstrip() + '\n'
 
 
 def skill_zip(files):

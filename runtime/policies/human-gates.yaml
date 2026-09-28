@@ -12,6 +12,8 @@ default_gates:
     reason: Production deployment or release action.
   - id: external_publication_or_send
     reason: External publication, message sending, or irreversible submission.
+  - id: skill_install
+    reason: Installing a third-party Skill changes what the agent reads in every later session.
   - id: permission_escalation
     reason: Additional account, system, or secret access is required.
   - id: business_policy_conflict

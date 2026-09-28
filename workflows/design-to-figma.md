@@ -6,7 +6,7 @@ external_first_steps:
   - ui-ux-pro-max / ux-designer
   - sketch
   - ui-ux-pro-max / ui-designer
-  - canvas-design / ckmbanner-design / baoyu-infographic / graphic-designer (when posters, banners, social images, infographics, or other graphic assets are needed)
+  - canvas-design / banner-design / baoyu-infographic / graphic-designer (when posters, banners, social images, infographics, or other graphic assets are needed)
   - popular-web-designs + design-md
   - figma-generate-design
 ```
@@ -22,7 +22,7 @@ Without actionable Figma context, produce a Figma-ready spec and do not claim an
 
 ## Graphic Design Routing
 
-For graphic design work: prefer `canvas-design` for posters and static art, `ckmbanner-design` for banners, social images, ads, and print banners, and `baoyu-infographic` for infographics and visual summaries. When the external skill is not installed, fall back to the local `graphic-designer` alias.
+For graphic design work: prefer `canvas-design` for posters and static art, `banner-design` for banners, social images, ads, and print banners, and `baoyu-infographic` for infographics and visual summaries. When the external skill is not installed, fall back to the local `graphic-designer` alias.
 
 
 ## Brand Designer Routing

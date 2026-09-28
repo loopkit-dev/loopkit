@@ -2,7 +2,7 @@
 
 Two eval sets for the `loopkit` Skill, in the format the `skill-creator` Skill reads.
 
-- `evals.json`: behaviour scenarios. Each one targets a single rule in the Skill (default workflow, repeated failure, changed strategy on retry, cumulative attempts across a backtrack, backtrack from review, production Human Gate, resume prompts, unresolved attempts, unrun checks, no persistence, no fitting evaluator, run summary shape, Human Gate shape). Run each prompt with the Skill installed and grade the reply against its `expectations`. An eval with `files` starts from a project that already contains them: copy `evals/loopkit/<path>` into the project root first.
+- `evals.json`: behaviour scenarios. Each one targets a single rule in the Skill (default workflow, repeated failure, changed strategy on retry, cumulative attempts across a backtrack, backtrack from review, production Human Gate, resume prompts, unresolved attempts, unrun checks, no persistence, no fitting evaluator, run summary shape, Human Gate shape, asking before installing missing Skills). Run each prompt with the Skill installed and grade the reply against its `expectations`. An eval with `files` starts from a project that already contains them: copy `evals/loopkit/<path>` into the project root first.
 - `trigger-evals.json`: should-trigger and near-miss should-not-trigger queries for the Skill's `description`, in English and Chinese.
 - `trigger-evals-holdout.json`: a second trigger set that no description was tuned against. Check a candidate description on both; a gain on the first set alone is overfitting.
 

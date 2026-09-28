@@ -43,7 +43,7 @@ external_skills:
     repository: ayghri/i-have-adhd
     source_url: https://github.com/ayghri/i-have-adhd/blob/main/skills/i-have-adhd/SKILL.md
     license: MIT
-    install: npx skills add ayghri/i-have-adhd
+    install: npx skills add ayghri/i-have-adhd@i-have-adhd
     replaces_or_extends: []
     use_for: response shaping for a reader with ADHD; applied as a global output convention, not routed by intent
     note: >-
@@ -55,7 +55,7 @@ external_skills:
     author: affaan-m
     repository: affaan-m/everything-claude-code
     skillsmp_url: https://skillsmp.com/zh/skills/affaan-m-everything-claude-code-agents-skills-product-capability-skill-md
-    install: npx skills add affaan-m/everything-claude-code
+    install: npx skills add affaan-m/everything-claude-code@product-capability
     stars_observed: 181389
     replaces_or_extends:
     - product-manager
@@ -64,7 +64,7 @@ external_skills:
     author: nextlevelbuilder
     repository: nextlevelbuilder/ui-ux-pro-max-skill
     skillsmp_url: https://skillsmp.com/zh/skills/nextlevelbuilder-ui-ux-pro-max-skill-claude-skills-ui-ux-pro-max-skill-md
-    install: npx skills add nextlevelbuilder/ui-ux-pro-max-skill
+    install: npx skills add nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max
     stars_observed: 75985
     replaces_or_extends:
     - ux-designer
@@ -74,7 +74,7 @@ external_skills:
     author: NousResearch
     repository: NousResearch/hermes-agent
     skillsmp_url: https://skillsmp.com/zh/skills/nousresearch-hermes-agent-skills-creative-sketch-skill-md
-    install: npx skills add NousResearch/hermes-agent
+    install: npx skills add NousResearch/hermes-agent@sketch --full-depth
     stars_observed: 135177
     replaces_or_extends:
     - sketch
@@ -83,7 +83,7 @@ external_skills:
     author: NousResearch
     repository: NousResearch/hermes-agent
     skillsmp_url: https://skillsmp.com/zh/skills/nousresearch-hermes-agent-skills-creative-popular-web-designs-skill-md
-    install: npx skills add NousResearch/hermes-agent
+    install: npx skills add NousResearch/hermes-agent@popular-web-designs
     stars_observed: 129975
     replaces_or_extends:
     - design-md
@@ -93,7 +93,7 @@ external_skills:
     author: NousResearch
     repository: NousResearch/hermes-agent
     skillsmp_url: https://skillsmp.com/zh/skills/nousresearch-hermes-agent-skills-creative-architecture-diagram-skill-md
-    install: npx skills add NousResearch/hermes-agent
+    install: npx skills add NousResearch/hermes-agent@architecture-diagram
     stars_observed: 129975
     replaces_or_extends:
     - fullstack-developer
@@ -102,7 +102,7 @@ external_skills:
     author: affaan-m
     repository: affaan-m/everything-claude-code
     skillsmp_url: https://skillsmp.com/zh/skills/affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md
-    install: npx skills add affaan-m/everything-claude-code
+    install: npx skills add affaan-m/everything-claude-code@frontend-patterns
     stars_observed: 181000
     replaces_or_extends:
     - fullstack-developer
@@ -111,7 +111,7 @@ external_skills:
     author: affaan-m
     repository: affaan-m/everything-claude-code
     skillsmp_url: https://skillsmp.com/zh/skills/affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md
-    install: npx skills add affaan-m/everything-claude-code
+    install: npx skills add affaan-m/everything-claude-code@backend-patterns
     stars_observed: 181000
     replaces_or_extends:
     - fullstack-developer
@@ -120,7 +120,7 @@ external_skills:
     author: affaan-m
     repository: affaan-m/everything-claude-code
     skillsmp_url: https://skillsmp.com/zh/skills/affaan-m-everything-claude-code-agents-skills-api-design-skill-md
-    install: npx skills add affaan-m/everything-claude-code
+    install: npx skills add affaan-m/everything-claude-code@api-design
     stars_observed: 165920
     replaces_or_extends:
     - fullstack-developer
@@ -129,7 +129,7 @@ external_skills:
     author: affaan-m
     repository: affaan-m/everything-claude-code
     skillsmp_url: https://skillsmp.com/zh/skills/affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md
-    install: npx skills add affaan-m/everything-claude-code
+    install: npx skills add affaan-m/everything-claude-code@coding-standards
     stars_observed: 181000
     replaces_or_extends:
     - code-review
@@ -139,7 +139,7 @@ external_skills:
     author: wshobson
     repository: wshobson/agents
     skillsmp_url: https://skillsmp.com/skills/wshobson-agents-plugins-developer-essentials-skills-code-review-excellence-skill-md
-    install: npx skills add wshobson/agents
+    install: npx skills add wshobson/agents@code-review-excellence
     stars_observed: 35842
     replaces_or_extends:
     - code-review
@@ -148,16 +148,16 @@ external_skills:
     author: anthropics
     repository: anthropics/skills
     skillsmp_url: https://skillsmp.com/skills/anthropics-skills-skills-canvas-design-skill-md
-    install: npx skills add anthropics/skills
+    install: npx skills add anthropics/skills@canvas-design
     stars_observed: 139595
     replaces_or_extends:
     - graphic-designer
     use_for: poster, static visual art, print or PDF/PNG graphic design, design philosophy, visual-first composition
-  ckmbanner-design:
+  banner-design:
     author: nextlevelbuilder
     repository: nextlevelbuilder/ui-ux-pro-max-skill
     skillsmp_url: https://skillsmp.com/skills/nextlevelbuilder-ui-ux-pro-max-skill-claude-skills-banner-design-skill-md
-    install: npx skills add nextlevelbuilder/ui-ux-pro-max-skill
+    install: npx skills add nextlevelbuilder/ui-ux-pro-max-skill@banner-design
     stars_observed: 73333
     replaces_or_extends:
     - graphic-designer
@@ -167,7 +167,7 @@ external_skills:
     author: NousResearch
     repository: NousResearch/hermes-agent
     skillsmp_url: https://skillsmp.com/skills/nousresearch-hermes-agent-skills-creative-baoyu-infographic-skill-md
-    install: npx skills add NousResearch/hermes-agent
+    install: npx skills add NousResearch/hermes-agent@baoyu-infographic
     stars_observed: 114756
     replaces_or_extends:
     - graphic-designer
@@ -178,7 +178,7 @@ external_skills:
     author: wshobson
     repository: wshobson/agents
     skillsmp_url: https://skillsmp.com/categories/design
-    install: npx skills add wshobson/agents
+    install: npx skills add wshobson/agents@visual-design-foundations
     stars_observed: 32800
     replaces_or_extends:
     - ui-designer
@@ -189,7 +189,7 @@ external_skills:
     author: wshobson
     repository: wshobson/agents
     skillsmp_url: https://skillsmp.com/categories/design
-    install: npx skills add wshobson/agents
+    install: npx skills add wshobson/agents@design-system-patterns
     stars_observed: 32800
     replaces_or_extends:
     - ui-designer
@@ -200,7 +200,7 @@ external_skills:
     author: wshobson
     repository: wshobson/agents
     skillsmp_url: https://skillsmp.com/categories/design
-    install: npx skills add wshobson/agents
+    install: npx skills add wshobson/agents@tailwind-design-system
     stars_observed: 32800
     replaces_or_extends:
     - ui-designer
@@ -211,7 +211,7 @@ external_skills:
     author: nexu-io
     repository: nexu-io/open-design
     skillsmp_url: https://skillsmp.com/categories/design
-    install: npx skills add nexu-io/open-design
+    install: npx skills add nexu-io/open-design@open-design-landing
     stars_observed: 43500
     replaces_or_extends:
     - brand-designer
@@ -222,7 +222,7 @@ external_skills:
     author: nexu-io
     repository: nexu-io/open-design
     skillsmp_url: https://skillsmp.com/categories/design
-    install: npx skills add nexu-io/open-design
+    install: npx skills add nexu-io/open-design@open-design-landing-deck
     stars_observed: 43500
     replaces_or_extends:
     - brand-designer
@@ -232,7 +232,7 @@ external_skills:
     author: nexu-io
     repository: nexu-io/open-design
     skillsmp_url: https://skillsmp.com/categories/design
-    install: npx skills add nexu-io/open-design
+    install: npx skills add nexu-io/open-design@image-poster
     stars_observed: 43500
     replaces_or_extends:
     - brand-designer
@@ -637,9 +637,9 @@ skills:
     external_preferred: canvas-design
     external_preferred_by_subtask:
       poster_static_art: canvas-design
-      banner_social_ad_print: ckmbanner-design
+      banner_social_ad_print: banner-design
       infographic_visual_summary: baoyu-infographic
-      web_marketing_visual: ckmbanner-design
+      web_marketing_visual: banner-design
     purpose: graphic design for posters, banners, social media images, print visuals, campaign assets, infographics, cover
       graphics, and visual-first static art using existing popular SkillsMP graphic design skills when installed
     triggers:
@@ -871,7 +871,7 @@ skills:
     external_secondary:
     - popular-web-designs
     - canvas-design
-    - ckmbanner-design
+    - banner-design
     - open-design-landing
     - open-design-landing-deck
     - image-poster
@@ -880,7 +880,7 @@ skills:
       brand_foundation: visual-design-foundations
       brand_web_style: popular-web-designs
       brand_static_art: canvas-design
-      campaign_banner: ckmbanner-design
+      campaign_banner: banner-design
       brand_landing_page: open-design-landing
       brand_deck: open-design-landing-deck
       key_visual_or_poster: image-poster
@@ -955,7 +955,7 @@ workflows:
     - ui-ux-pro-max
     - sketch
     - canvas-design
-    - ckmbanner-design
+    - banner-design
     - baoyu-infographic
     - visual-design-foundations
     - design-system-patterns
@@ -988,7 +988,7 @@ workflows:
     - ui-ux-pro-max
     - sketch
     - canvas-design
-    - ckmbanner-design
+    - banner-design
     - baoyu-infographic
     - visual-design-foundations
     - design-system-patterns
@@ -1021,7 +1021,7 @@ workflows:
     - image-poster
     - popular-web-designs
     - canvas-design
-    - ckmbanner-design
+    - banner-design
     - baoyu-infographic
   prd_to_development:
     description: from product requirement to implementation plan, code, and review

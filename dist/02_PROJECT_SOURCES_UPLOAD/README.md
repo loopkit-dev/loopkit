@@ -66,7 +66,7 @@ review          attempt 1  →  pass        no blocking findings
 | **Resumable runs** | State is saved under `.loopkit/runs/` before each next stage. Start again later and LoopKit asks whether to resume the unfinished run |
 | **Clear limits** | One set of retry limits. Attempts carry over a backtrack; at a limit LoopKit stops and asks instead of failing silently |
 | **Readable output** | One progress line per decision. Summaries lead with what now works; Human Gate messages lead with the question and the recommended option |
-| **27 routed skills** | Adds `find-skills`, `grilling`, `grill-me`, `grill-with-docs`, `improve-codebase-architecture`, `codebase-design`, `domain-modeling`, each assigned to a routing role |
+| **27 routed skills** | Adds `find-skills`, `grilling`, `grill-me`, `grill-with-docs`, `improve-codebase-architecture`, `codebase-design`, `domain-modeling`, each assigned to a routing role. Before a run, LoopKit lists the ones its stages need but you lack, and installs them only if you say yes |
 
 On the same 13 behaviour scenarios, the average pass rate went from 66% (v4.1) to
 95% (v4.2). Full list, including one breaking policy change:
@@ -287,7 +287,9 @@ What an update keeps and changes:
   `budget/v1`, read `stage_max_attempts` and `workflow_max_backtracks` from `retry/v1`
   instead.
 - **Routed skills update separately.** LoopKit routes to upstream skills but does not
-  bundle them. Update the ones you installed with `npx skills update`, or add new ones:
+  bundle them. Before a run, it checks which ones the run's stages need, asks once, and
+  installs only the ones you agree to. Update installed ones with `npx skills update`, or
+  add them ahead of time:
 
 | Routing role | Recommended skills | Install |
 |---|---|---|

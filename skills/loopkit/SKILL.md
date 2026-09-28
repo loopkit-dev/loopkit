@@ -34,6 +34,23 @@ unless the user points at them.
 
 Before the first stage, tell the user in one line which workflow, which stages, and which limits apply.
 
+## Missing Skills
+
+LoopKit routes each stage to an upstream Skill but ships none of them. Check once, before the first stage, so the user answers one question instead of one per stage.
+
+1. For each stage this run will execute, look up its routing role in `references/recommended-skills.md`. Take the **Model** skills that fit the stage's work, plus anything listed under **Needs**. Skip **User** skills; suggest their commands where they fit, but never run them.
+2. A Skill counts as installed when the host lists it among available skills, or its `SKILL.md` exists under `.agents/skills/`, `.claude/skills/`, `~/.agents/skills/` or `~/.claude/skills/`.
+3. If any are missing, raise one `skill_install` Human Gate covering all of them, in the Human Gate shape: the question first, then each missing Skill with the stage it serves and its exact install command, then the options:
+   1. Install for this project (recommended)
+   2. Install for all projects, adding `-g`
+   3. Continue without them
+   4. Stop
+   The user may also name a subset.
+4. Install only what the user agreed to, one command at a time, and report each result. A failed install is not retried; that stage runs without it and says so. If the host does not load a newly installed Skill in this session, read its `SKILL.md` from the install path.
+5. Record the answer in the run state and do not ask again in this run. A stage reached later that needs a Skill not covered by the answer, for example after a backtrack, gets the same gate for that Skill only.
+6. Without the Skill, the stage still runs: do its work directly under the routing role and say which Skill was missing. The evaluator and the decision rules apply unchanged.
+7. If the host cannot run shell commands, list the commands for the user to run instead.
+
 ## Execution Contract
 
 1. Read the workflow definition and current run state.
@@ -96,5 +113,6 @@ Read only what the current task needs:
 - For the default workflow when the user gives none, read `references/default-workflow.md`.
 - For an evaluator profile's checks, read `references/evaluators.md`.
 - For retry, budget, and Human Gate limits, read `references/policies.md`.
+- For which upstream Skill serves each stage and how to install it, read `references/recommended-skills.md`.
 - For where run state is stored and how to resume a run, read `references/persistence.md`.
 - Before writing the start line, a Human Gate question, a failure report or the run summary, read `references/output-format.md`.

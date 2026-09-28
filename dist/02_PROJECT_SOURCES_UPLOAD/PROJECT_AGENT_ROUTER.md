@@ -53,12 +53,12 @@ Preferred capability mapping:
 |---|---|---|
 | `product-manager` | `product-capability`, `grilling`, `domain-modeling`; user-invoked `/grill-me`, `/grill-with-docs` | PRD / roadmap / product discussion to engineering capability plan, constraints, interfaces, open questions; stress-testing the plan before it is built |
 | `ux-designer`, `ui-designer` | `ui-ux-pro-max` | UX, UI, components, forms, accessibility, responsiveness, visual quality |
-| `graphic-designer` | `canvas-design` / `ckmbanner-design` / `baoyu-infographic` | Posters, banners, social images, ad creatives, print collateral, infographics, visual summaries |
+| `graphic-designer` | `canvas-design` / `banner-design` / `baoyu-infographic` | Posters, banners, social images, ad creatives, print collateral, infographics, visual summaries |
 | `sketch` | `sketch` | Two to three throwaway HTML mockup directions for comparison |
 | `design-md` | `popular-web-designs` + local `design-md` | Real-world design system references plus a DESIGN.md specification |
 | `fullstack-developer` | `frontend-patterns`, `backend-patterns`, `api-design`, `architecture-diagram`, `coding-standards`, `codebase-design`, `domain-modeling`; user-invoked `/improve-codebase-architecture` | Frontend, backend, API, architecture, module and seam design |
 | `code-review` | `code-review-excellence` + `coding-standards` + `codebase-design` | PR review, architecture review, coding standards, security, maintainability |
-| `brand-designer` | `visual-design-foundations`, `popular-web-designs`, `canvas-design`, `ckmbanner-design`, `open-design-landing`, `open-design-landing-deck`, `image-poster` | Brand foundations, brand web style, campaign art, brand landing pages and decks |
+| `brand-designer` | `visual-design-foundations`, `popular-web-designs`, `canvas-design`, `banner-design`, `open-design-landing`, `open-design-landing-deck`, `image-poster` | Brand foundations, brand web style, campaign art, brand landing pages and decks |
 | `loopkit` | `i-have-adhd`, `grilling`, `find-skills` | Output shape during a run, clarifying an unclear goal before the first stage, finding a skill a stage needs but that is not installed |
 
 Sources, star counts, and install commands:
@@ -156,7 +156,7 @@ When information is insufficient, still lead with an assumed architecture diagra
 | Multiple visual directions, quick sketches, HTML mockups, option comparison | `sketch` |
 | Brand, brand design, VI, logo direction, brand system, brand pages, campaign KV | `visual-design-foundations` / `popular-web-designs` / `brand-designer` |
 | UI, visual design, high fidelity, component visuals, landing page, dashboard, SaaS interface | `ui-ux-pro-max` / `popular-web-designs` / `visual-design-foundations` / `design-system-patterns` / `ui-designer` |
-| Graphic design, posters, banners, social images, ad creatives, covers, infographics, trade show and print collateral | `canvas-design` / `ckmbanner-design` / `baoyu-infographic` / `graphic-designer` |
+| Graphic design, posters, banners, social images, ad creatives, covers, infographics, trade show and print collateral | `canvas-design` / `banner-design` / `baoyu-infographic` / `graphic-designer` |
 | DESIGN.md, design tokens, brand guidelines, component rules, WCAG | `popular-web-designs` + `design-md` |
 | Figma, design files, Figma-ready spec, component hierarchy | `figma-generate-design` |
 | Frontend, backend, database, API, deployment, engineering implementation | `frontend-patterns` / `backend-patterns` / `api-design` / `fullstack-developer` |
@@ -200,10 +200,10 @@ routing_rules:
 
   graphic_design:
     condition: User asks for graphic design, posters, promotional images, key visuals, KV, banners, social images, ad creatives, cover art, infographics, dense visual summaries, trade show material, or print collateral
-    use: [canvas-design, ckmbanner-design, baoyu-infographic, graphic-designer]
+    use: [canvas-design, banner-design, baoyu-infographic, graphic-designer]
     external_preferred_by_subtask:
       poster_static_art: canvas-design
-      banner_social_ad_print: ckmbanner-design
+      banner_social_ad_print: banner-design
       infographic_visual_summary: baoyu-infographic
 
   design_system:
@@ -289,7 +289,7 @@ steps:
     purpose: Quickly compare two to three visual and layout directions
   - skill: ui-ux-pro-max / ui-designer
     purpose: Prefer the existing ui-ux-pro-max skill to define high-fidelity UI, visual hierarchy, and component visual rules
-  - skill: canvas-design / ckmbanner-design / baoyu-infographic / graphic-designer
+  - skill: canvas-design / banner-design / baoyu-infographic / graphic-designer
     purpose: When the project needs posters, banners, social images, ad creatives, infographics, or print collateral, prefer the existing popular graphic design skills
   - skill: popular-web-designs + design-md
     purpose: Reference the existing popular-web-designs skill and capture the result as an AI-readable design system specification
@@ -411,7 +411,7 @@ limitations:
 ```yaml
 brand_design:
   condition: User asks for brand positioning expression, brand design, VI, logo direction, visual identity, a brand system, brand pages, campaign KV, or a brand deck
-  use: [visual-design-foundations, popular-web-designs, canvas-design, ckmbanner-design, open-design-landing, open-design-landing-deck, image-poster, brand-designer]
+  use: [visual-design-foundations, popular-web-designs, canvas-design, banner-design, open-design-landing, open-design-landing-deck, image-poster, brand-designer]
 
 ui_design_enhanced:
   condition: User asks for UI visuals, high-fidelity interfaces, component visuals, a landing page, a dashboard, a SaaS interface, or systematized UI

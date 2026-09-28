@@ -59,10 +59,10 @@ preferred_external_skills:
   product-manager: product-capability + grilling + domain-modeling (user-invoked: /grill-me, /grill-with-docs)
   ux-designer: ui-ux-pro-max
   ui-designer: ui-ux-pro-max
-  graphic-designer: canvas-design / ckmbanner-design / baoyu-infographic
+  graphic-designer: canvas-design / banner-design / baoyu-infographic
   sketch: sketch
   design-md: popular-web-designs / design-system-patterns / tailwind-design-system
-  brand-designer: visual-design-foundations / popular-web-designs / canvas-design / ckmbanner-design / open-design-landing / open-design-landing-deck / image-poster
+  brand-designer: visual-design-foundations / popular-web-designs / canvas-design / banner-design / open-design-landing / open-design-landing-deck / image-poster
   architecture: architecture-diagram
   module-design: codebase-design + domain-modeling (user-invoked: /improve-codebase-architecture)
   frontend: frontend-patterns
@@ -115,7 +115,7 @@ canonical_pipeline:
     role: UI design lead
     purpose: Prefer the existing ui-ux-pro-max skill to deliver high-fidelity visual direction, component visuals, and responsive UI notes
   - step: 6
-    skill: canvas-design / ckmbanner-design / baoyu-infographic / graphic-designer
+    skill: canvas-design / banner-design / baoyu-infographic / graphic-designer
     role: Graphic design lead
     purpose: When posters, banners, social images, ad creatives, infographics, or print collateral are needed, prefer the existing popular SkillsMP graphic design skills
   - step: 7
@@ -226,7 +226,7 @@ routing_rules:
   ux_or_product_design: [ui-ux-pro-max, ux-designer]
   visual_exploration: [sketch]
   ui_design: [ui-ux-pro-max, ui-designer]
-  graphic_design: [canvas-design, ckmbanner-design, baoyu-infographic, graphic-designer]
+  graphic_design: [canvas-design, banner-design, baoyu-infographic, graphic-designer]
   design_system: [popular-web-designs, design-md]
   figma_output: [figma-generate-design]
   development: [frontend-patterns, backend-patterns, api-design, architecture-diagram, fullstack-developer]
@@ -354,7 +354,7 @@ When information is insufficient, still lead with an assumed architecture diagra
   - `visual-design-foundations`
   - `popular-web-designs`
   - `canvas-design`
-  - `ckmbanner-design`
+  - `banner-design`
   - `open-design-landing`
   - `open-design-landing-deck`
   - `image-poster`

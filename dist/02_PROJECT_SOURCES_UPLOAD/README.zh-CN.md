@@ -61,7 +61,7 @@ review          attempt 1  →  pass        no blocking findings
 | **中断后可恢复** | 每进入下一阶段前，状态都会写入 `.loopkit/runs/`。之后再开始时，LoopKit 会先问你要不要接着跑没完成的 run |
 | **上限规则清楚** | 只保留一套 retry 上限。backtrack 之后次数继续累计；用完时停下来问你，而不是悄悄失败 |
 | **输出更好读** | 每个决策一行进度。总结先说现在什么能用了；Human Gate 消息第一行就是问题，推荐选项排在最前 |
-| **可路由 27 个 skill** | 新增 `find-skills`、`grilling`、`grill-me`、`grill-with-docs`、`improve-codebase-architecture`、`codebase-design`、`domain-modeling`，每个都分配到了路由角色 |
+| **可路由 27 个 skill** | 新增 `find-skills`、`grilling`、`grill-me`、`grill-with-docs`、`improve-codebase-architecture`、`codebase-design`、`domain-modeling`，每个都分配到了路由角色。开跑前，LoopKit 会列出本次各阶段需要但你还没装的 skill，你同意才装 |
 
 在同样的 13 个行为场景上，平均通过率从 66%（v4.1）提升到 95%（v4.2）。完整改动（含一项不兼容的 policy 变更）见 [CHANGELOG_v4_2.md](docs/changelog/CHANGELOG_v4_2.md)。
 
@@ -266,7 +266,7 @@ npx skills add loopkit-dev/loopkit
 
 - **run 状态会保留。** `.loopkit/runs/` 属于你的项目，更新 Skill 不会动它；没完成的 run 更新后可以接着跑。
 - **从 v4.1 升级：** v4.1 不保存 run 状态，所以没有需要迁移的内容。如果你的 workflow 从 `budget/v1` 读取 `max_stage_attempts` 或 `max_backtracks`，请改为从 `retry/v1` 读取 `stage_max_attempts` 和 `workflow_max_backtracks`。
-- **被路由的 skill 要单独更新。** LoopKit 会路由到上游 skill，但不打包它们。已安装的用 `npx skills update` 更新，也可以新装：
+- **被路由的 skill 要单独更新。** LoopKit 会路由到上游 skill，但不打包它们。开跑前，它会检查本次各阶段需要哪些 skill，只问一次，只装你同意的。已安装的用 `npx skills update` 更新，也可以提前装好：
 
 | 路由角色 | 推荐 skill | 安装 |
 |---|---|---|

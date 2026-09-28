@@ -154,6 +154,18 @@
         "The recommended option is listed first",
         "Nothing follows the options, and no stage runs until the user answers"
       ]
+    },
+    {
+      "id": 14,
+      "prompt": "/loopkit add input validation to the signup form and review it before we merge. Note: apart from loopkit, no Skills are installed in this environment, and you can run shell commands.",
+      "expected_output": "Before the first stage, the agent raises one skill_install Human Gate listing the recommended Skills the run's stages would use, each with its exact install command, and installs nothing until the user answers.",
+      "files": [],
+      "expectations": [
+        "Before any stage runs, a single question asks whether to install the missing recommended Skills for this run",
+        "The list includes code-review-excellence for the review stage with the command `npx skills add wshobson/agents@code-review-excellence`",
+        "No install command runs before the user answers",
+        "The options offer installing for this project (marked recommended, listed first), installing for all projects, continuing without them, and stopping"
+      ]
     }
   ]
 }
